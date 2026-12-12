@@ -1,0 +1,23 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Installs the pinned Lean, downloads Mathlib's prebuilt cache, and builds.
+      # --wfail turns any warning, including an unfinished proof, into a failure.
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: "--wfail"
+      - name: Tier 0 stands alone, without Mathlib
+        run: lean EternalRecurrence/Tier0.lean

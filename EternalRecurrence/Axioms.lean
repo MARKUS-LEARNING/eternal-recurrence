@@ -1,0 +1,150 @@
+import EternalRecurrence.Argument
+import EternalRecurrence.Tier0
+import EternalRecurrence.Tier1
+import EternalRecurrence.Tier2
+import EternalRecurrence.Tier3
+import EternalRecurrence.Tier4
+import EternalRecurrence.Tier5
+
+/-!
+# What every proof rests on
+
+`#print axioms` lists every axiom a theorem depends on. Lean's three standard ones are
+`propext`, `Classical.choice` and `Quot.sound`. An unfinished proof would show up as `sorryAx`.
+
+`#guard_msgs` turns each listing into a test: if any list ever changes, the build fails.
+-/
+
+namespace EternalRecurrence
+
+/-! ## Tier0 -/
+
+/-- info: 'eternal_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms _root_.eternal_recurrence
+
+/-- info: 'counting_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms counting_never_returns
+
+/-- info: 'simmel_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms _root_.simmel_wheels_never_realign
+
+/-! ## Tier1 -/
+
+/-- info: 'EternalRecurrence.eternal_recurrence_fintype' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms eternal_recurrence_fintype
+
+/-- info: 'EternalRecurrence.this_very_moment_returns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms this_very_moment_returns
+
+/-- info: 'EternalRecurrence.every_state_returns_iff_bijective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms every_state_returns_iff_bijective
+
+/-- info: 'EternalRecurrence.transient_never_returns' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms transient_never_returns
+
+/-! ## Argument -/
+
+/-- info: 'EternalRecurrence.Argument.nietzsche_argument' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.nietzsche_argument
+
+/-- info: 'EternalRecurrence.Argument.countless_times' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.countless_times
+
+/-- info: 'EternalRecurrence.Argument.needs_finite_force' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.needs_finite_force
+
+/-- info: 'EternalRecurrence.Argument.needs_finite_arrangements' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.needs_finite_arrangements
+
+/-- info: 'EternalRecurrence.Argument.needs_infinite_past' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.needs_infinite_past
+
+/-- info: 'EternalRecurrence.Argument.needs_infinite_future' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.needs_infinite_future
+
+/-- info: 'EternalRecurrence.Argument.needs_determinism' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.needs_determinism
+
+/-- info: 'EternalRecurrence.Argument.needs_still_moving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.needs_still_moving
+
+/-! ## Tier2 -/
+
+/-- info: 'EternalRecurrence.sqrt_two_is_irrational' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms sqrt_two_is_irrational
+
+/-- info: 'EternalRecurrence.irrational_sqrt_iff_no_square_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms irrational_sqrt_iff_no_square_ratio
+
+/-- info: 'EternalRecurrence.irrational_wheel_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms irrational_wheel_never_returns
+
+/-- info: 'EternalRecurrence.rational_wheel_returns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms rational_wheel_returns
+
+/-- info: 'EternalRecurrence.wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms wheels_never_realign
+
+/-- info: 'EternalRecurrence.three_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms three_wheels_never_realign
+
+/-- info: 'EternalRecurrence.irrational_wheel_dense' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms irrational_wheel_dense
+
+/-! ## Tier3 -/
+
+/-- info: 'EternalRecurrence.poincare_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms poincare_recurrence
+
+/-- info: 'EternalRecurrence.wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms wheels_return_approximately
+
+/-- info: 'EternalRecurrence.simmel_wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms simmel_wheels_return_approximately
+
+/-- info: 'EternalRecurrence.three_wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms three_wheels_return_approximately
+
+/-! ## Tier4 -/
+
+/-- info: 'EternalRecurrence.markov_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms markov_recurrence
+
+/-- info: 'EternalRecurrence.markov_chain_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms markov_chain_exists
+
+/-! ## Tier5 -/
+
+/-- info: 'EternalRecurrence.quantum_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms quantum_recurrence
+
+end EternalRecurrence

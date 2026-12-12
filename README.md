@@ -1,0 +1,165 @@
+# Eternal Recurrence, checked in Lean
+
+[![Lean](https://github.com/MARKUS-LEARNING/eternal-recurrence/actions/workflows/lean.yml/badge.svg)](https://github.com/MARKUS-LEARNING/eternal-recurrence/actions/workflows/lean.yml)
+
+In 1881 Friedrich Nietzsche wrote down an argument that everything that happens will happen again, forever. This project writes that argument, the main objection to it, and its true modern descendants in Lean 4, a language in which a computer checks every step of a proof.
+
+**What was proved.** Nietzsche's argument is valid: from six explicit premises it follows that every moment returns, infinitely often. Each premise is needed, since dropping any one of them allows a world where the conclusion fails. Georg Simmel's objection is also right: two wheels turning at speeds 1 and √2 never line up again. Henri Poincaré's theorem reconciles the two: the wheels never return *exactly*, but they return *as closely as you like*, infinitely often. The same holds for finite worlds run by chance, with probability 1, and for quantum systems with finitely many energy levels.
+
+## Results
+
+| Tier | Theorem | In words | Status |
+|---|---|---|---|
+| [0](EternalRecurrence/Tier0.lean) | `eternal_recurrence` | A world with `n` states and a fixed rule ends up in a loop. | Proved from scratch |
+| 0 | `counting_never_returns` | Counting 0, 1, 2, … never repeats. | Proved from scratch |
+| 0 | `simmel_wheels_never_realign` | `k² = 2t²` has no solution with `t > 0`. | Proved from scratch |
+| [1](EternalRecurrence/Tier1.lean) | `eternal_recurrence_fintype` | History is a tail, then a loop. Late moments match exactly when they differ by a multiple of the period. | Proved |
+| 1 | `this_very_moment_returns` | If the rule is reversible there is no tail: the first moment itself returns. | Proved |
+| 1 | `every_state_returns_iff_bijective` | In a finite world, every state returns if and only if the rule is reversible. | Proved |
+| 1 | `transient_never_returns` | Without reversibility a moment can be lost for good. | Proved |
+| [Argument](EternalRecurrence/Argument.lean) | `nietzsche_argument` | The six premises imply that every moment returns and the world never rests. | Proved |
+| Argument | `needs_…` (six theorems) | Drop any one premise and the conclusion fails. | Proved |
+| [2](EternalRecurrence/Tier2.lean) | `irrational_sqrt_iff_no_square_ratio` | `√n` is irrational exactly when `k² = nt²` has no solution with `t > 0`. | Proved |
+| 2 | `sqrt_two_is_irrational` | √2 is not a fraction. | Wrapped from Mathlib |
+| 2 | `irrational_wheel_never_returns` | A wheel turning by an irrational step never repeats a position. | Proved |
+| 2 | `rational_wheel_returns` | A wheel turning by `p/q` is back after `q` ticks. | Proved |
+| 2 | `wheels_never_realign`, `three_wheels_never_realign` | Simmel's wheels never realign, at any real time. | Proved |
+| 2 | `irrational_wheel_dense` | The irrational wheel comes arbitrarily close to every position. | Short proof from Mathlib results |
+| [3](EternalRecurrence/Tier3.lean) | `poincare_recurrence` | If the rule preserves a finite total size, almost every state returns to its region infinitely often. | Wrapped from Mathlib |
+| 3 | `wheels_return_approximately` | Any finite set of wheels, at any speeds, nearly realigns infinitely often. | Proved |
+| 3 | `simmel_wheels_return_approximately` | Simmel's two wheels nearly realign infinitely often, and never exactly. | Proved |
+| [4](EternalRecurrence/Tier4.lean) | `markov_recurrence` | In a finite world run by chance, where every state can reach every other, each state is visited infinitely often with probability 1. | Proved |
+| 4 | `markov_chain_exists` | Such random worlds exist for every table of odds. | Proved, using Mathlib's Ionescu-Tulcea theorem |
+| [5](EternalRecurrence/Tier5.lean) | `quantum_recurrence` | A quantum system with finitely many energy levels nearly returns to its starting state infinitely often. | Proved |
+| 5 | Infinitely many energy levels | Bocchieri and Loinger's full 1957 theorem. | Not formalized; see the [note](docs/QuantumRecurrence.md) |
+
+"Proved" means proved in this repository, with Mathlib's general lemmas as tools. "Wrapped" means Mathlib already had the theorem, and it is restated here in plain terms.
+
+## What Lean settled about Nietzsche
+
+**The logic is valid.** [`Argument.lean`](EternalRecurrence/Argument.lean) lists the premises: finite force, finitely many arrangements of that force, an infinite past, an infinite future, a fixed law, and a world not yet at rest. The conclusion follows from exactly these.
+
+**One step is a hidden premise.** Nietzsche infers "finitely many states" from "finite force". That does not follow. `needs_finite_arrangements` gives a world with bounded force and infinitely many states, where nothing returns. This is where Simmel's objection lands.
+
+**The infinite past does real work.** With only an infinite future, a finite world may have a first stretch that never comes back. With an infinite past there is no first stretch, so *every* moment returns. Nietzsche's remark that a final state "would already have been reached" uses the same premise.
+
+**Exact and approximate return are different claims.** With finitely many states, return is exact. With a continuum of states it is generally only approximate, and Poincaré's theorem has its own conditions.
+
+**What Lean cannot settle.** The premises are claims about the physical world. Lean checks that the conclusion follows from them, not that they are true. It cannot say whether the universe is finite, whether time had a beginning, or whether nature is deterministic. It also has nothing to say about eternal recurrence as an ethical test, the question in *The Gay Science* §341 of whether you could will your life to repeat. That question does not depend on the physics.
+
+**Modelling choices.** Time moves in whole ticks in Tiers 0, 1, 4 and the Argument. Every main theorem carries a docstring saying how its Lean statement matches the informal claim and where it is narrower.
+
+## Run it
+
+You need [elan](https://github.com/leanprover/elan), the Lean version manager. It reads `lean-toolchain` and installs the right Lean by itself.
+
+```bash
+git clone https://github.com/MARKUS-LEARNING/eternal-recurrence.git
+cd eternal-recurrence
+lake exe cache get
+lake build
+```
+
+`lake exe cache get` downloads prebuilt Mathlib (the project folder grows to about 7.5 GB). Without it, `lake build` compiles Mathlib from source, which takes hours. "Build completed successfully" means every proof was checked.
+
+Tier 0 needs no Mathlib. Run inside the project folder, this checks it in about a second:
+
+```bash
+lean EternalRecurrence/Tier0.lean
+```
+
+Versions: Lean `v4.37.0-rc2`, Mathlib `v4.37.0-rc2` (commit `0c200c9b`).
+
+## Layout
+
+```
+EternalRecurrence.lean         imports everything below
+EternalRecurrence/
+  Tier0.lean                   from scratch, core Lean only
+  Tier1.lean                   any finite world
+  Argument.lean                Nietzsche's premises, one by one
+  Tier2.lean                   Simmel's wheels on the circle
+  Tier3.lean                   Poincaré recurrence
+  Tier4.lean                   worlds run by chance
+  Tier5.lean                   quantum recurrence
+  Axioms.lean                  tests what each theorem rests on
+docs/QuantumRecurrence.md      the quantum story in words
+.github/workflows/lean.yml     rebuilds everything on each push
+```
+
+New to Lean? Read `Tier0.lean` first, then `Argument.lean`. A `theorem` line states the claim, and everything after `:=` is the proof. You can understand the project by reading only the comments and the claims.
+
+## Axioms
+
+Lean reports every axiom a proof uses. An unfinished proof would show `sorryAx`. None does. [`Axioms.lean`](EternalRecurrence/Axioms.lean) makes these lists part of the build, so a change breaks it.
+
+The three axioms are Lean's standard ones: `propext` (equivalent statements are equal), `Classical.choice` (one can pick an element from any nonempty type) and `Quot.sound` (equivalent things become equal in a quotient).
+
+<details>
+<summary><code>#print axioms</code> output for every headline theorem</summary>
+
+```
+'eternal_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'counting_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'simmel_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.eternal_recurrence_fintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.this_very_moment_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.every_state_returns_iff_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.transient_never_returns' depends on axioms: [propext, Quot.sound]
+'EternalRecurrence.Argument.nietzsche_argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.countless_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.needs_finite_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.needs_finite_arrangements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.needs_infinite_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.needs_infinite_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.needs_determinism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.needs_still_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.sqrt_two_is_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.irrational_sqrt_iff_no_square_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.irrational_wheel_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.rational_wheel_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.three_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.irrational_wheel_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.poincare_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.simmel_wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.three_wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.markov_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.markov_chain_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.quantum_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+</details>
+
+## Glossary
+
+| Term | Meaning here | Where the word comes from |
+|---|---|---|
+| **Recurrence** | Coming back to a state. | Latin *recurrere*, "to run back". Arabic عود *ʿawd*, "return"; eternal recurrence is العود الأبدي *al-ʿawd al-abadī*. |
+| **Orbit** | The sequence of states reached from a start. | Latin *orbita*, "wheel track". Arabic مدار *madār*, from the root *d-w-r*, "to turn". |
+| **Number** | | Latin *numerus*. Arabic عدد *ʿadad*, from *ʿadda*, "to count". |
+| **Pigeonhole principle** | More items than boxes means some box holds two. | The holes are the compartments of a desk. German *Schubfachprinzip*, "drawer principle". |
+| **Bijection** | A rule that pairs things off exactly, so it can be run backwards. | Latin *bi-*, "two", and *iacere*, "to throw". Arabic تقابل *taqābul*, "facing one another". |
+| **Irrational** | Not a ratio of whole numbers. | Latin *ir-*, "not", and *ratio*. Greek *alogos*, "without ratio, unspeakable", became Arabic أصم *aṣamm*, "deaf", then Latin *surdus*, hence the English *surd*. |
+| **Dense** | Coming arbitrarily close to every point. | Latin *densus*, "thick, crowded". |
+| **Measure** | A consistent way to assign size: length, volume or probability. | Latin *mensura*. Arabic قياس *qiyās*, "measuring", which also means reasoning by analogy. |
+| **Measure-preserving** | A rule that moves states around without changing total size. | As above. |
+| **Ergodic** | A system that cannot be split into two separate parts of positive size. Irrational rotation is one. | Coined by Ludwig Boltzmann, usually traced to Greek *ergon*, "work", and *hodos*, "path". |
+| **Markov chain** | A random process whose next state depends only on the present one. | After Andrey Markov (1856–1922). Arabic سلسلة *silsila*, "chain". |
+| **Proof** | An argument in which every step can be checked. | Latin *probare*, "to test". Arabic برهان *burhān*, "demonstration". |
+| **Algebra** | | Arabic الجبر *al-jabr*, "restoring", from the title of al-Khwārizmī's book. |
+
+## Sources
+
+- Friedrich Nietzsche, notebooks of 1881, fragments [11\[190\], 11\[202\] and 11\[245\]](https://projekt-gutenberg.org/authors/friedrich-wilhelm-nietzsche/books/fragmente-anfang-1880-bis-sommer-1882-band-3/chapter/12) (in German). *The Gay Science* §341.
+- Georg Simmel, *Schopenhauer und Nietzsche* (1907). The three-wheel example, with speeds 1, 2 and 1/π, follows the account in Walter Kaufmann, *Nietzsche: Philosopher, Psychologist, Antichrist* (4th ed., 1974), as summarised in [Wikipedia's article](https://en.wikipedia.org/wiki/Eternal_return). The √2 pair is a simplification made for this project.
+- Henri Poincaré, "Sur le problème des trois corps et les équations de la dynamique", *Acta Mathematica* 13 (1890).
+- P. Bocchieri and A. Loinger, "Quantum Recurrence Theorem", *Physical Review* 107, 337–338 (1957), [doi:10.1103/PhysRev.107.337](https://doi.org/10.1103/PhysRev.107.337).
+- [Mathlib](https://github.com/leanprover-community/mathlib4), the Lean community's mathematical library.
+
+The proofs were written with Claude and checked by Lean.
+
+## License
+
+[Apache 2.0](LICENSE), the same license as Mathlib.
