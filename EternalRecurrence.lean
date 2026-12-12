@@ -2,3 +2,4 @@ import EternalRecurrence.Tier0
 import EternalRecurrence.Tier1
 import EternalRecurrence.Argument
 import EternalRecurrence.Tier2
+import EternalRecurrence.Tier3
