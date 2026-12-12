@@ -1,0 +1,19 @@
+name = "EternalRecurrence"
+version = "0.1.0"
+description = "Nietzsche's argument for eternal recurrence, its objections, and its true modern versions, checked in Lean 4."
+keywords = ["math", "philosophy", "dynamical-systems"]
+license = "Apache-2.0"
+defaultTargets = ["EternalRecurrence"]
+# Tier 0 is plain Lean with no module header, so it can be read and run on its own.
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "EternalRecurrence"
