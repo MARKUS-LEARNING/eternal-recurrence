@@ -2,7 +2,10 @@
 
 ## Unreleased
 
-- **Global axiom audit.** `#audit_axioms` in `Axioms.lean` checks every declaration in every project module, not only the headline theorems, against an allowlist of `propext`, `Classical.choice` and `Quot.sound`. A `sorry` or a project-declared axiom now fails the build. `lake build --wfail` and `leanchecker` do not reject declared axioms, so this closes a gap in the trust boundary. Tested against a planted axiom and a planted `sorry`.
+- **Global axiom audit.** New module `Audit.lean`; `#audit_axioms` in `Axioms.lean` runs it.
+  - Every declaration in every project module, helper lemmas and definitions included, is checked through its whole dependency closure against `propext`, `Classical.choice` and `Quot.sound`. A `sorry`, or an axiom declared anywhere and used even indirectly, fails the build. `lake build --wfail` and `leanchecker` do not reject declared axioms, so this closes a gap in the trust boundary.
+  - Negative tests in `test/AuditFixture`: an axiom planted in one helper module and a `sorry` in another must be caught in a third module that only imports them. CI builds them.
+  - An audit trail, `docs/AxiomReport.txt`: every declaration with the axioms in its closure. CI regenerates it with `scripts/AxiomReport.lean` and fails if the committed copy differs.
 
 ## 0.6.0 (2026-12-13)
 

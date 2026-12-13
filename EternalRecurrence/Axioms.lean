@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: MARKUS-LEARNING
 -/
 import EternalRecurrence.Argument
+import EternalRecurrence.Audit
 import EternalRecurrence.Tier0
 import EternalRecurrence.Tier1
 import EternalRecurrence.Tier2
@@ -25,36 +26,9 @@ namespace EternalRecurrence
 
 /-! ## Every declaration
 
-The listings below cover the headline theorems. `#audit_axioms` covers everything else: every
-declaration in every `EternalRecurrence` module, helper lemmas and definitions included, may use
-only Lean's three standard axioms. A declared `axiom` of the project's own, or a `sorry`, fails
-the build. Neither `lake build --wfail` nor `leanchecker` would catch a declared axiom: both
-accept it as a legitimate declaration. -/
-
-open Lean Elab Command in
-/-- Fail unless every declaration from a module named `EternalRecurrence...`, and every
-declaration of the current file in the `EternalRecurrence` namespace, depends only on
-`propext`, `Classical.choice` and `Quot.sound`. On success it reports how many it checked. -/
-elab "#audit_axioms" : command => do
-  let env ← getEnv
-  let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let ours (m : Name) : Bool := m.getRoot == `EternalRecurrence
-  let mut names : Array Name := #[]
-  for h : i in [0:env.header.moduleNames.size] do
-    if ours env.header.moduleNames[i] then
-      names := names ++ (env.header.moduleData[i]!).constNames
-  for (n, _) in env.constants.map₂.toList do
-    if n.getRoot == `EternalRecurrence then names := names.push n
-  let mut bad : Array MessageData := #[]
-  for n in names do
-    let ax ← collectAxioms n
-    let extra := ax.filter (fun a => !allowed.contains a)
-    unless extra.isEmpty do bad := bad.push m!"{n}: {extra.toList}"
-  if names.isEmpty then throwError "#audit_axioms found no declarations to check"
-  unless bad.isEmpty do
-    let listing := MessageData.joinSep bad.toList Format.line
-    throwError "declarations using axioms outside the allowlist:{indentD listing}"
-  logInfo m!"#audit_axioms: all {names.size} declarations use only the standard axioms"
+The listings below cover the headline theorems. `#audit_axioms` (see `Audit.lean`) covers every
+declaration in every `EternalRecurrence` module, through its whole dependency closure: each may
+use only Lean's three standard axioms. -/
 
 #audit_axioms
 

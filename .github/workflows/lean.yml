@@ -30,7 +30,7 @@ jobs:
           # matches every submodule and replays them all at once, each with its own copy of
           # Mathlib, which runs out of memory. The root file only imports, so it has nothing to
           # replay of its own.
-          for m in EternalRecurrence.Tier0 EternalRecurrence.Tier1 \
+          for m in EternalRecurrence.Audit EternalRecurrence.Tier0 EternalRecurrence.Tier1 \
               EternalRecurrence.Argument EternalRecurrence.Tier2 EternalRecurrence.Tier3 \
               EternalRecurrence.Tier4 EternalRecurrence.Tier5 EternalRecurrence.ContinuousTime \
               EternalRecurrence.Axioms; do
@@ -38,3 +38,12 @@ jobs:
             lake env leanchecker "$m"
             echo "::endgroup::"
           done
+      # Negative tests: an axiom and a `sorry` planted in helper modules must be caught in a module
+      # that only imports them. test/AuditFixture/Check.lean fails to build if the audit misses one.
+      - name: The axiom audit catches planted axioms and sorries
+        run: lake build AuditFixture
+      # The audit trail: every declaration with the axioms in its dependency closure.
+      - name: The axiom report is current
+        run: |
+          lake env lean scripts/AxiomReport.lean
+          git diff --exit-code docs/AxiomReport.txt

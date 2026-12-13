@@ -19,3 +19,9 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "EternalRecurrence"
+
+# Negative tests for the axiom audit: not built by default. CI runs `lake build AuditFixture`.
+[[lean_lib]]
+name = "AuditFixture"
+srcDir = "test"
+roots = ["AuditFixture.Check"]
