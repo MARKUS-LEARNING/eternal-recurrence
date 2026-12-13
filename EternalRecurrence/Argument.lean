@@ -922,6 +922,34 @@ theorem possible_states_need_not_occur :
     change (if t % 2 = 0 then (0 : Fin 3) else 1) ≠ 2
     split_ifs <;> decide
 
+/-- **The six premises are consistent, and the conclusion is not vacuous.** A world exists in
+which all six premises hold together, and in it the conclusion holds. So `nietzsche_argument` is
+not true merely because its hypotheses cannot all be met. Each countermodel `needs_…` is likewise
+a world in which the other five premises hold. -/
+theorem premises_consistent :
+    ∃ (T : Set ℤ) (w : ℤ → Fin 3) (force : Fin 3 → ℝ),
+      FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
+      Deterministic T w ∧ StillMoving T w ∧ Recurrence T w := by
+  obtain ⟨T, w, force, h1, h2, h3, h4, h5, h6, -⟩ := possible_states_need_not_occur
+  exact ⟨T, w, force, h1, h2, h3, h4, h5, h6, nietzsche_argument h1 h2 h3 h4 h5 h6⟩
+
+/-- **The equivalence is not vacuous, either way round.** Its two hypotheses, an infinite past
+and a law, can hold together in a world with a great year and finitely many states, and also in
+a world with neither: the counting world, which takes every integer as a state and never
+returns. So `great_year_iff_finite_states` relates two conditions that can each be true or
+false. -/
+theorem great_year_iff_finite_states_nonvacuous :
+    (∃ (T : Set ℤ) (w : ℤ → Fin 3), InfinitePast T ∧ Deterministic T w ∧ GreatYear T w ∧
+      (w '' T).Finite) ∧
+    (∃ (T : Set ℤ) (w : ℤ → ℤ), InfinitePast T ∧ Deterministic T w ∧ ¬ GreatYear T w ∧
+      ¬ (w '' T).Finite) := by
+  refine ⟨?_, Set.univ, id, fun _ _ => trivial, ⟨(· + 1), fun _ _ _ => rfl⟩,
+    counting_no_return.1, ?_⟩
+  · obtain ⟨T, w, -, -, -, h3, -, h5, -, hrec⟩ := premises_consistent
+    exact ⟨T, w, h3, h5, hrec.1, finite_states_of_great_year h3 hrec.1⟩
+  · rw [Set.image_id]
+    exact Set.infinite_univ
+
 /-- Under a law, with an infinite future, the history from any moment `t₀` on is the law applied
 again and again. -/
 private theorem run_forward {T : Set ℤ} {w : ℤ → S} {f : S → S}

@@ -9,6 +9,17 @@ In 1881 Friedrich Nietzsche wrote down an argument that everything that happens 
 
 **What was proved.** Nietzsche's argument is valid: from six explicit premises it follows that every moment returns, infinitely often, and that the world never comes to rest. Each premise is needed: dropping any one of them allows a world where some part of that conclusion fails. The infinite future does the least work: it is needed only for the "infinitely often". The great year and the restlessness follow from the infinite past. His stronger claim, that every *possible* state of the world must occur, does not follow. A further premise rescues it, but one so strong that it does most of the work itself. Georg Simmel's objection is also right: two wheels turning at speeds 1 and √2 never line up again. Henri Poincaré's theorem reconciles the two: the wheels never return *exactly*, but they return *as closely as you like*, infinitely often. The same holds, with probability 1, for finite worlds run by fixed odds in which every state can reach every other, and for quantum systems whose space of states is finite-dimensional.
 
+## Exact return or only approximate
+
+Nietzsche needs exact return: "vollkommen gleicher Zustände", perfectly identical states (11[245]). Whether a world gives it turns on one thing, whether it takes finitely many states.
+
+| | Finitely many states | A continuum of states |
+|---|---|---|
+| **Exact return** | Yes. Given an infinite past and a fixed law, the great year holds exactly when the states are finitely many (`great_year_iff_finite_states`). | Not in general. Two wheels at an irrational speed ratio never show the same configuration twice (`wheels_never_repeat`), and neither does Simmel's machine of 1907 (`three_wheels_never_realign`). |
+| **Approximate return** | Follows from exact return. | Yes. The same wheels come back as close as you like, infinitely often (`wheels_return_approximately`), as do almost all states of a finite-volume system (`poincare_recurrence_nhds`) and every state of a finite-dimensional quantum system (`quantum_recurrence`). |
+
+So the left column proves Nietzsche's claim and the right column shows what replaces it without finiteness. Simmel's objection is the step from left to right, and Poincaré's theorem is what survives it. The note on [kinds of recurrence](docs/KindsOfRecurrence.md) gives every sense of return proved here and which imply which.
+
 ## Results
 
 | Tier | Theorem | In words | Mathematics | Lean proof |
@@ -187,6 +198,8 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 'EternalRecurrence.Argument.great_year_iff_finite_states' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.finite_states_need_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.finite_states_need_infinite_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.premises_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.great_year_iff_finite_states_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.sqrt_two_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_sqrt_iff_no_square_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_wheel_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -234,7 +247,7 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 - Nietzsche, *The Gay Science* §341 (1882), the published, hypothetical form of the thought, and §109, on necessity rather than laws of nature (eKGWB `FW`, [on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/FW)).
 - Nietzsche, *Thus Spoke Zarathustra* III, "The Convalescent" (1884), for the "great year of becoming" (eKGWB `Za-III`, [on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/Za-III)).
 - Rudolf Clausius, "Über verschiedene für die Anwendung bequeme Formen der Hauptgleichungen der mechanischen Wärmetheorie", *Annalen der Physik und Chemie* 125 (1865), 353–400. William Thomson, "On a Universal Tendency in Nature to the Dissipation of Mechanical Energy", *Philosophical Magazine* 4 (1852), 304–306.
-- Each premise beside Nietzsche's words, with KSA citations and the rival readings (Danto, Magnus, Nehamas, Clark, Loeb): [docs/Premises.md](docs/Premises.md).
+- Each premise beside Nietzsche's words, with KSA citations and the rival readings (Löwith, Danto, Soll, Magnus, Nehamas, Clark, Loeb): [docs/Premises.md](docs/Premises.md).
 - Related work: Paul E. Oppenheimer and Edward N. Zalta, "A Computationally-Discovered Simplification of the Ontological Argument", *Australasian Journal of Philosophy* 89 (2011), 333–349; Christoph Benzmüller and Bruno Woltzenlogel Paleo, "Automating Gödel's Ontological Proof of God's Existence with Higher-order Automated Theorem Provers", *ECAI 2014*, Frontiers in Artificial Intelligence and Applications 263, 93–98, [doi:10.3233/978-1-61499-419-0-93](https://doi.org/10.3233/978-1-61499-419-0-93).
 - Secondary literature: Neil Sinhababu, [*Nietzsche on the Eternal Recurrence*](https://doi.org/10.1017/9781009443180) (Cambridge Elements, 2024), a recent survey; Paul S. Loeb, *The Death of Nietzsche's Zarathustra* (Cambridge University Press, 2010), a reading of the eternal recurrence in *Thus Spoke Zarathustra*; Joe Krueger, "Nietzschean Recurrence as a Cosmological Hypothesis", *Journal of the History of Philosophy* 16 (1978), 435–444.
 - Georg Simmel, *Schopenhauer und Nietzsche: Ein Vortragszyklus* (Leipzig: Duncker & Humblot, 1907), lecture VIII, footnote on pp. 250–251: three equal wheels on one axle, the second turning twice as fast as the first and the third at 1/π of the first's speed. Simmel only checks the moments when the first wheel has made whole turns; `three_wheels_never_realign` covers every moment. Walter Kaufmann, *Nietzsche: Philosopher, Psychologist, Antichrist* (4th ed., Princeton University Press, 1974), gives the example in English. The 1 : √2 pair is a simplification made for this project.

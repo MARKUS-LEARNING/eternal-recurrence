@@ -30,6 +30,8 @@ P. Bocchieri and A. Loinger, "Quantum Recurrence Theorem", *Physical Review* 107
 | Infinitely many discrete levels | Not formalized |
 | Continuous spectrum, such as a free particle | The theorem does not apply. A wave packet can spread out and never return. |
 
+Whether any of this applies to our universe is an open question in cosmology. With a positive cosmological constant, L. Dyson, M. Kleban and L. Susskind argue, under contested assumptions about horizons, that the universe behaves like a finite system that recurs, and they draw severe paradoxes from that conclusion ("Disturbing Implications of a Cosmological Constant", *JHEP* 0210 (2002) 011, [arXiv:hep-th/0208013](https://arxiv.org/abs/hep-th/0208013)).
+
 The step from finitely to infinitely many levels is short on paper. The probabilities add up to 1, so all but finitely many levels carry less than any given amount. Ignore those, and apply the finite case to the rest. In Lean it needs an energy operator on an infinite-dimensional space, which is usually unbounded, so it was left out.
 
 The Lean proof takes a shortcut. The evolution operators of a finite-dimensional system are *unitary* (they preserve length), and the unitary operators form a *compact* space (closed and bounded). In a compact group the powers of any element come back near the identity infinitely often, which Mathlib already knows.
