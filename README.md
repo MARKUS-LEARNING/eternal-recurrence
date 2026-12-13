@@ -5,7 +5,7 @@
 
 In 1881 Friedrich Nietzsche wrote down an argument that everything that happens will happen again, forever. This project writes that argument, the main objection to it, and its true modern descendants in Lean 4, a language in which a computer checks every step of a proof.
 
-**What was proved.** Nietzsche's argument is valid: from six explicit premises it follows that every moment returns, infinitely often. Each premise is needed, since dropping any one of them allows a world where the conclusion fails. His stronger claim, that every *possible* state of the world must occur, does not follow. A further premise rescues it, but one so strong that it does most of the work itself. Georg Simmel's objection is also right: two wheels turning at speeds 1 and √2 never line up again. Henri Poincaré's theorem reconciles the two: the wheels never return *exactly*, but they return *as closely as you like*, infinitely often. The same holds, with probability 1, for finite worlds run by fixed odds in which every state can reach every other, and for quantum systems whose space of states is finite-dimensional.
+**What was proved.** Nietzsche's argument is valid: from six explicit premises it follows that every moment returns, infinitely often, and that the world never comes to rest. Each premise is needed: dropping any one of them allows a world where some part of that conclusion fails. His stronger claim, that every *possible* state of the world must occur, does not follow. A further premise rescues it, but one so strong that it does most of the work itself. Georg Simmel's objection is also right: two wheels turning at speeds 1 and √2 never line up again. Henri Poincaré's theorem reconciles the two: the wheels never return *exactly*, but they return *as closely as you like*, infinitely often. The same holds, with probability 1, for finite worlds run by fixed odds in which every state can reach every other, and for quantum systems whose space of states is finite-dimensional.
 
 ## Results
 
@@ -171,23 +171,24 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 |---|---|---|
 | **Recurrence** | Coming back to a state. | Latin *recurrere*, "to run back". Arabic عود *ʿawd*, "return"; eternal recurrence is العود الأبدي *al-ʿawd al-abadī*. |
 | **Orbit** | The sequence of states reached from a start. | Latin *orbita*, "wheel track". Arabic مدار *madār*, from the root *d-w-r*, "to turn". |
-| **Number** | | Latin *numerus*. Arabic عدد *ʿadad*, from *ʿadda*, "to count". |
+| **Number** | A quantity. Here mostly whole numbers (`ℕ`, `ℤ`) and real numbers (`ℝ`). | Latin *numerus*. Arabic عدد *ʿadad*, from *ʿadda*, "to count". |
 | **Pigeonhole principle** | More items than boxes means some box holds two. | The holes are the compartments of a desk. German *Schubfachprinzip*, "drawer principle". |
 | **Bijection** | A rule that pairs things off exactly, so it can be run backwards. | Latin *bi-*, "two", and *iacere*, "to throw". Arabic تقابل *taqābul*, "facing one another". |
 | **Irrational** | Not a ratio of whole numbers. | Latin *ir-*, "not", and *ratio*. Greek *alogos*, "without ratio, unspeakable", became Arabic أصم *aṣamm*, "deaf", then Latin *surdus*, hence the English *surd*. |
 | **Dense** | Coming arbitrarily close to every point. | Latin *densus*, "thick, crowded". |
 | **Measure** | A consistent way to assign size: length, volume or probability. | Latin *mensura*. Arabic قياس *qiyās*, "measuring", which also means reasoning by analogy. |
 | **Measure-preserving** | A rule that moves states around without changing total size. | As above. |
-| **Ergodic** | A system that cannot be split into two separate parts of positive size. Irrational rotation is one. | Coined by Ludwig Boltzmann, usually traced to Greek *ergon*, "work", and *hodos*, "path". |
+| **Ergodic** | A system that cannot be split into two separate parts of positive size. Irrational rotation is one. No theorem here uses the word; it is listed for context. | Coined by Ludwig Boltzmann, usually traced to Greek *ergon*, "work", and *hodos*, "path". |
 | **Markov chain** | A random process whose next state depends only on the present one. | After Andrey Markov (1856–1922). Arabic سلسلة *silsila*, "chain". |
 | **Proof** | An argument in which every step can be checked. | Latin *probare*, "to test". Arabic برهان *burhān*, "demonstration". |
-| **Algebra** | | Arabic الجبر *al-jabr*, "restoring", from the title of al-Khwārizmī's book. |
+| **Algebra** | Calculating with symbols that stand for numbers or other objects. | Arabic الجبر *al-jabr*, "restoring", from the title of al-Khwārizmī's book. |
 
 ## Sources
 
 - Friedrich Nietzsche, notebooks of 1881, fragments 11[190], 11[202] and 11[245] (KSA 9). In the digital critical edition, eKGWB, they are `NF-1881,11[190]`, `NF-1881,11[202]` and `NF-1881,11[245]` ([notebook 11 on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/NF-1881,11)). The German text is also on [Projekt Gutenberg](https://projekt-gutenberg.org/authors/friedrich-wilhelm-nietzsche/books/fragmente-anfang-1880-bis-sommer-1882-band-3/chapter/12).
 - Nietzsche, note 14[188] of spring 1888 (KSA 13, p. 374; eKGWB `NF-1888,14[188]`, [notebook 14 on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/NF-1888,14)), published as *The Will to Power* §1066 (tr. Kaufmann and Hollingdale, 1968). Version 0.2.0 of this project wrongly gave this note as 38[12] of 1885.
 - Nietzsche, *The Gay Science* §341 (1882), the published, hypothetical form of the thought.
+- Secondary literature: Neil Sinhababu, [*Nietzsche on the Eternal Recurrence*](https://doi.org/10.1017/9781009443180) (Cambridge Elements, 2024), a recent survey; Paul S. Loeb, *The Death of Nietzsche's Zarathustra* (Cambridge University Press, 2010), which answers Simmel's objection; Joe Krueger, "Nietzschean Recurrence as a Cosmological Hypothesis", *Journal of the History of Philosophy* 16 (1978), 435–444.
 - Georg Simmel, *Schopenhauer und Nietzsche* (Leipzig: Duncker & Humblot, 1907). The three-wheel example, with speeds 1, 2 and 1/π, follows Walter Kaufmann, *Nietzsche: Philosopher, Psychologist, Antichrist* (4th ed., Princeton University Press, 1974). The 1 : √2 pair is a simplification made for this project.
 - Henri Poincaré, "Sur le problème des trois corps et les équations de la dynamique", *Acta Mathematica* 13 (1890), 1–270.
 - P. Bocchieri and A. Loinger, "Quantum Recurrence Theorem", *Physical Review* 107, 337–338 (1957), [doi:10.1103/PhysRev.107.337](https://doi.org/10.1103/PhysRev.107.337).

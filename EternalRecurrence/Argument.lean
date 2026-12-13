@@ -472,7 +472,9 @@ A premise that does rescue it is a law leading from each possible arrangement to
 (`LawConnectsAllStates`). But that premise is very strong. Together with a fixed quantity of force
 and an infinite future it gives the claim alone (`every_possible_state_recurs`): finitely many
 arrangements, an infinite past and "not yet at rest" are not needed, because the law already
-forces each amount of force to have finitely many arrangements, visited in a single cycle. So this
+forces the world's own amount of force to have finitely many arrangements, all visited in a single
+cycle. (To show that every possible arrangement *occurs*, without the "infinitely often", even the
+fixed quantity of force is not needed: `every_possible_state_occurs`.) So this
 shows only that *some* extra premise suffices. Which is the weakest one, and whether anything in
 Nietzsche's text supplies it, is left open here. -/
 
@@ -510,6 +512,20 @@ theorem possible_states_need_not_occur :
     change (if t % 2 = 0 then (0 : Fin 3) else 1) ≠ 2
     split_ifs <;> decide
 
+/-- Under a law, with an infinite future, the history from any moment `t₀` on is the law applied
+again and again. -/
+private theorem run_forward {T : Set ℤ} {w : ℤ → S} {f : S → S}
+    (hf : ∀ t ∈ T, t + 1 ∈ T → w (t + 1) = f (w t)) (h_future : InfiniteFuture T) {t₀ : ℤ}
+    (ht₀ : t₀ ∈ T) : ∀ k : ℕ, t₀ + k ∈ T ∧ w (t₀ + k) = f^[k] (w t₀) := by
+  intro k
+  induction k with
+  | zero => simpa using ht₀
+  | succ k ih =>
+    have hk1 : t₀ + ((k + 1 : ℕ) : ℤ) ∈ T := by simpa [add_assoc] using h_future _ ih.1
+    refine ⟨hk1, ?_⟩
+    rw [iterate_succ_apply', ← ih.2, Nat.cast_succ, ← add_assoc]
+    exact hf _ ih.1 (by simpa [add_assoc] using hk1)
+
 /-- **With the extra premise, the stronger claim follows**, and it needs only two of Nietzsche's six
 premises besides: every possible arrangement occurs, and occurs after any time you name, so
 infinitely often.
@@ -525,20 +541,9 @@ theorem every_possible_state_recurs {T : Set ℤ} {w : ℤ → S} {force : S →
   obtain ⟨f, hf, hconn⟩ := h_law
   obtain ⟨c, hc⟩ := h_force
   rintro s ⟨t₀, ht₀, hs⟩ N
-  have hfut : ∀ k : ℕ, t₀ + k ∈ T := by
-    intro k
-    induction k with
-    | zero => simpa using ht₀
-    | succ k ih => simpa [add_assoc] using h_future _ ih
-  have hrun : ∀ k : ℕ, w (t₀ + k) = f^[k] (w t₀) := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      rw [iterate_succ_apply', ← ih, Nat.cast_succ, ← add_assoc]
-      exact hf _ (hfut k) (by simpa [add_assoc] using hfut (k + 1))
+  have hrun := run_forward hf h_future ht₀
   have hsame : force (f (w t₀)) = force (w t₀) := by
-    rw [← iterate_one f, ← hrun 1, hc _ ht₀, hc _ (by simpa using hfut 1)]
+    rw [← iterate_one f, ← (hrun 1).2, hc _ ht₀, hc _ (hrun 1).1]
   obtain ⟨m, hm⟩ := hconn _ _ hsame
   have hloop : f^[m + 1] (w t₀) = w t₀ := by rw [iterate_succ_apply]; exact hm
   obtain ⟨n, hn⟩ := hconn (w t₀) s hs
@@ -548,16 +553,18 @@ theorem every_possible_state_recurs {T : Set ℤ} {w : ℤ → S} {force : S →
     have h2 : N - t₀ < (j : ℤ) := by simp only [j]; push_cast; omega
     push_cast at h1 ⊢
     omega
-  refine ⟨_, hfut _, hj, ?_⟩
-  rw [hrun, iterate_add_apply, iterate_mul, iterate_fixed hloop, hn]
+  refine ⟨_, (hrun _).1, hj, ?_⟩
+  rw [(hrun _).2, iterate_add_apply, iterate_mul, iterate_fixed hloop, hn]
 
-/-- In particular, with the extra premise every possible arrangement occurs. -/
+/-- **Every possible arrangement occurs**, given the law and an infinite future alone: follow the
+law from any moment to the arrangement wanted. -/
 theorem every_possible_state_occurs {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
-    (h_force : FixedForce T w force) (h_future : InfiniteFuture T)
-    (h_law : LawConnectsAllStates T w force) :
+    (h_future : InfiniteFuture T) (h_law : LawConnectsAllStates T w force) :
     EveryPossibleStateOccurs T w force := by
-  intro s hs
-  obtain ⟨t, ht, -, he⟩ := every_possible_state_recurs h_force h_future h_law s hs 0
-  exact ⟨t, ht, he⟩
+  obtain ⟨f, hf, hconn⟩ := h_law
+  rintro s ⟨t₀, ht₀, hs⟩
+  obtain ⟨n, hn⟩ := hconn _ _ hs
+  have hrun := run_forward hf h_future ht₀ n
+  exact ⟨_, hrun.1, hrun.2.trans hn⟩
 
 end EternalRecurrence.Argument
