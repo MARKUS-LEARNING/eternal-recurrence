@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 (2026-12-13)
+
+The premise table is complete.
+
+- **The two open cells are settled.** Without an infinite future, the great year and "never at rest" still follow: `great_year_without_infinite_future` (from four premises) and `never_at_rest_without_infinite_future`. The argument was worked out by MARKUS-LEARNING and formalized with Claude.
+- **Smallest premise sets.** Each conclusion now has a single smallest set of premises that gives it, which settles all 64 combinations of the six premises. The infinite future is needed only for "returns forever".
+- **Backward returns.** `returns_backward_forever`: with an infinite past, a great year also runs backwards, so if time stops, the last moments repeat earlier ones.
+- **Sources.** The new results are tied to Nietzsche's notebooks 11[190], 11[245] and 36[15] (*The Will to Power* §1062), checked against eKGWB; 36[15] is added to the sources. The README notes that the past/future asymmetry comes from the law running forward.
+- **README.** "Follows from exactly these" corrected; `every_possible_state_occurs` added to the results table; the description of Loeb (2010) made more cautious.
+
 ## 0.2.3 (2026-12-13)
 
 Changes from a third outside review.

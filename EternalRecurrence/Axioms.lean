@@ -112,6 +112,22 @@ namespace EternalRecurrence
 #guard_msgs in
 #print axioms Argument.returns_without_still_moving
 
+/-- info: 'EternalRecurrence.Argument.great_year_without_infinite_future' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.great_year_without_infinite_future
+
+/-- info: 'EternalRecurrence.Argument.never_at_rest_without_infinite_future' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.never_at_rest_without_infinite_future
+
+/-- info: 'EternalRecurrence.Argument.returns_backward_forever' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.returns_backward_forever
+
 /-! ## Tier2 -/
 
 /-- info: 'EternalRecurrence.sqrt_two_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound] -/

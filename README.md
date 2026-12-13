@@ -5,7 +5,7 @@
 
 In 1881 Friedrich Nietzsche wrote down an argument that everything that happens will happen again, forever. This project writes that argument, the main objection to it, and its true modern descendants in Lean 4, a language in which a computer checks every step of a proof.
 
-**What was proved.** Nietzsche's argument is valid: from six explicit premises it follows that every moment returns, infinitely often, and that the world never comes to rest. Each premise is needed: dropping any one of them allows a world where some part of that conclusion fails. His stronger claim, that every *possible* state of the world must occur, does not follow. A further premise rescues it, but one so strong that it does most of the work itself. Georg Simmel's objection is also right: two wheels turning at speeds 1 and √2 never line up again. Henri Poincaré's theorem reconciles the two: the wheels never return *exactly*, but they return *as closely as you like*, infinitely often. The same holds, with probability 1, for finite worlds run by fixed odds in which every state can reach every other, and for quantum systems whose space of states is finite-dimensional.
+**What was proved.** Nietzsche's argument is valid: from six explicit premises it follows that every moment returns, infinitely often, and that the world never comes to rest. Each premise is needed: dropping any one of them allows a world where some part of that conclusion fails. The infinite future does the least work: it is needed only for the "infinitely often". The great year and the restlessness follow from the infinite past. His stronger claim, that every *possible* state of the world must occur, does not follow. A further premise rescues it, but one so strong that it does most of the work itself. Georg Simmel's objection is also right: two wheels turning at speeds 1 and √2 never line up again. Henri Poincaré's theorem reconciles the two: the wheels never return *exactly*, but they return *as closely as you like*, infinitely often. The same holds, with probability 1, for finite worlds run by fixed odds in which every state can reach every other, and for quantum systems whose space of states is finite-dimensional.
 
 ## Results
 
@@ -22,8 +22,12 @@ In 1881 Friedrich Nietzsche wrote down an argument that everything that happens 
 | Argument | `needs_…` (six theorems) | Drop any one premise: a world where the other five hold and the conclusion fails. | This project's model | Proved |
 | Argument | `rest_without_fixed_force`, `rest_without_finite_arrangements` | Without either of the first two premises, the world may come to rest. | This project's model | Proved |
 | Argument | `returns_without_still_moving` | Without "not yet at rest", the great year and the returns still follow. | This project's model | Proved |
+| Argument | `great_year_without_infinite_future` | Without an infinite future the great year still follows, from four premises. | This project's model | Proved |
+| Argument | `never_at_rest_without_infinite_future` | Without an infinite future the world still never rests. | This project's model | Proved |
+| Argument | `returns_backward_forever` | With an infinite past, a great year also runs backwards: every moment repeats as far back as you like. | This project's model | Proved |
 | Argument | `possible_states_need_not_occur` | The six premises do not imply that every possible state occurs. | This project's model | Proved |
 | Argument | `every_possible_state_recurs` | A law connecting all possible states makes every one of them recur forever, given only a fixed force and an infinite future besides. | This project's model | Proved |
+| Argument | `every_possible_state_occurs` | The same law, with an infinite future alone, makes every possible state occur. | This project's model | Proved |
 | [2](EternalRecurrence/Tier2.lean) | `irrational_sqrt_iff_no_square_ratio` | `√n` is irrational exactly when `k² = nt²` has no solution with `t > 0`. | Classical | Proved |
 | 2 | `irrational_wheel_never_returns` | A wheel turning by an irrational step never repeats a position. | Classical | Proved |
 | 2 | `rational_wheel_returns` | A wheel turning by `p/q` is back after `q` ticks. | Classical | Proved |
@@ -46,7 +50,7 @@ In 1881 Friedrich Nietzsche wrote down an argument that everything that happens 
 
 ## What Lean settled about Nietzsche
 
-**The logic is valid.** [`Argument.lean`](EternalRecurrence/Argument.lean) lists the premises: a fixed quantity of force, finitely many arrangements of that force, an infinite past, an infinite future, a fixed law, and a world not yet at rest. The conclusion follows from exactly these. It has three parts: a *great year* (one period brings every moment back), *returns forever* (each moment comes back after any time you name), and *never at rest*.
+**The logic is valid.** [`Argument.lean`](EternalRecurrence/Argument.lean) lists the premises: a fixed quantity of force, finitely many arrangements of that force, an infinite past, an infinite future, a fixed law, and a world not yet at rest. The conclusion follows from these, and each premise is needed for some part of it. It has three parts: a *great year* (one period brings every moment back; if time stops, the last moments repeat earlier ones), *returns forever* (each moment comes back after any time you name), and *never at rest*.
 
 **Each premise does a specific job.** Drop one premise and ask which parts of the conclusion still follow from the other five. A world where a part fails shows it does not follow (✗). Showing that a part does follow (✓) takes a proof about every world. Every ✓ and ✗ below is a theorem:
 
@@ -55,15 +59,25 @@ In 1881 Friedrich Nietzsche wrote down an argument that everything that happens 
 | fixed force | ✗ | ✗ | ✗ |
 | finitely many arrangements | ✗ | ✗ | ✗ |
 | infinite past | ✗ | ✗ | ✗ |
-| infinite future | ? | ✗ | ? |
+| infinite future | ✓ | ✗ | ✓ |
 | determinism | ✗ | ✗ | ✗ |
 | not yet at rest | ✓ | ✓ | ✗ |
 
-The two cells marked ? are not settled yet. Without an infinite future, time may stop at a last moment, and whether the great year and the restlessness still follow is open here. The infinite future is at least what lets the returns happen infinitely often.
+Every ✗ world satisfies all five other premises, so each conclusion has exactly one smallest set of premises that gives it, and every larger set gives it too. This settles all 64 combinations of the six premises:
+
+| Conclusion | Smallest set of premises | Proved by |
+|---|---|---|
+| Great year | fixed force, finitely many arrangements, infinite past, determinism | `great_year_without_infinite_future` |
+| Returns forever | the same four, plus the infinite future | `returns_without_still_moving` |
+| Never at rest | the same four, plus "not yet at rest" | `never_at_rest_without_infinite_future` |
+
+**The infinite future does the least work.** The two infinite-future cells stayed open until version 0.3.0. Even if time stops at a last moment, an infinite past is enough for the great year and the restlessness. Some state must have occurred ever further back in time, since there are infinitely many past moments and finitely many arrangements; so every moment lies on one loop of the law. And if the world ever stood still, the law would hold it still, so it would never have moved at all. Only "returns forever" needs the future. This is the argument of Nietzsche's notebooks. In 11[245] (1881) an equilibrium, once reached, would still last; and since "counted backwards from every moment an infinity has already elapsed", the present state has already been here "a second, a third time". In 36[15] (1885, *The Will to Power* §1062), had the world been able to stand still "for only one moment", all becoming would long since have ended. The argument for these two cells was worked out by MARKUS-LEARNING and formalized with Claude.
+
+The asymmetry has a source: the law runs forward, each state fixing the next one. With a law running backward, the infinite past and the infinite future would trade roles.
 
 **One step is a hidden premise.** Nietzsche infers "finitely many states" from "a fixed quantity of force". That does not follow. `needs_finite_arrangements` gives a world whose force never changes, with infinitely many states, where nothing returns. This is where Simmel's objection lands.
 
-**The infinite past does real work.** With only an infinite future, a finite world may have a first stretch that never comes back. With an infinite past there is no first stretch, so *every* moment returns. Nietzsche's remark that a final state "would already have been reached" uses the same premise.
+**The infinite past does real work.** With only an infinite future, a finite world may have a first stretch that never comes back. With an infinite past there is no first stretch, so *every* moment returns. Nietzsche's remark that a final state "would already have been reached" (11[190]: "if standstill were possible, it would have happened") uses the same premise.
 
 **The stronger claim fails.** In the 1888 note published as *The Will to Power* §1066, Nietzsche says that every *possible* combination of the world's force must occur, infinitely often. The six premises do not give this: `possible_states_need_not_occur` is a world with three possible states that only ever alternates between two. A further premise does give it: the law must lead from every possible state to every other (`every_possible_state_recurs`). But that premise is too strong to be an interesting repair. With it, a fixed force and an infinite future suffice, and the other four premises are not needed, because the law alone forces the world through a single cycle of all its states. Nothing in his notes argues for it, and the weakest premise that would rescue his claim is an open question.
 
@@ -147,6 +161,9 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 'EternalRecurrence.Argument.rest_without_fixed_force' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.rest_without_finite_arrangements' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.returns_without_still_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.great_year_without_infinite_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.never_at_rest_without_infinite_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.returns_backward_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.sqrt_two_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_sqrt_iff_no_square_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_wheel_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -190,14 +207,15 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 
 - Friedrich Nietzsche, notebooks of 1881, fragments 11[190], 11[202] and 11[245] (KSA 9). In the digital critical edition, eKGWB, they are `NF-1881,11[190]`, `NF-1881,11[202]` and `NF-1881,11[245]` ([notebook 11 on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/NF-1881,11)). The German text is also on [Projekt Gutenberg](https://projekt-gutenberg.org/authors/friedrich-wilhelm-nietzsche/books/fragmente-anfang-1880-bis-sommer-1882-band-3/chapter/12).
 - Nietzsche, note 14[188] of spring 1888 (KSA 13, p. 374; eKGWB `NF-1888,14[188]`, [notebook 14 on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/NF-1888,14)), published as *The Will to Power* §1066 (tr. Kaufmann and Hollingdale, 1968). Version 0.2.0 of this project wrongly gave this note as 38[12] of 1885.
+- Nietzsche, note 36[15] of June–July 1885 (KSA 11; eKGWB `NF-1885,36[15]`, [notebook 36 on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/NF-1885,36)), published as *The Will to Power* §1062.
 - Nietzsche, *The Gay Science* §341 (1882), the published, hypothetical form of the thought.
-- Secondary literature: Neil Sinhababu, [*Nietzsche on the Eternal Recurrence*](https://doi.org/10.1017/9781009443180) (Cambridge Elements, 2024), a recent survey; Paul S. Loeb, *The Death of Nietzsche's Zarathustra* (Cambridge University Press, 2010), which answers Simmel's objection; Joe Krueger, "Nietzschean Recurrence as a Cosmological Hypothesis", *Journal of the History of Philosophy* 16 (1978), 435–444.
+- Secondary literature: Neil Sinhababu, [*Nietzsche on the Eternal Recurrence*](https://doi.org/10.1017/9781009443180) (Cambridge Elements, 2024), a recent survey; Paul S. Loeb, *The Death of Nietzsche's Zarathustra* (Cambridge University Press, 2010), a reading of the eternal recurrence in *Thus Spoke Zarathustra*; Joe Krueger, "Nietzschean Recurrence as a Cosmological Hypothesis", *Journal of the History of Philosophy* 16 (1978), 435–444.
 - Georg Simmel, *Schopenhauer und Nietzsche: Ein Vortragszyklus* (Leipzig: Duncker & Humblot, 1907), lecture VIII, footnote on pp. 250–251: three equal wheels on one axle, the second turning twice as fast as the first and the third at 1/π of the first's speed. Simmel only checks the moments when the first wheel has made whole turns; `three_wheels_never_realign` covers every moment. Walter Kaufmann, *Nietzsche: Philosopher, Psychologist, Antichrist* (4th ed., Princeton University Press, 1974), gives the example in English. The 1 : √2 pair is a simplification made for this project.
 - Henri Poincaré, "Sur le problème des trois corps et les équations de la dynamique", *Acta Mathematica* 13 (1890), 1–270.
 - P. Bocchieri and A. Loinger, "Quantum Recurrence Theorem", *Physical Review* 107, 337–338 (1957), [doi:10.1103/PhysRev.107.337](https://doi.org/10.1103/PhysRev.107.337).
 - [Mathlib](https://github.com/leanprover-community/mathlib4), the Lean community's mathematical library.
 
-The proofs were written with Claude and checked by Lean.
+The proofs were written with Claude and checked by Lean. The argument settling the two infinite-future cells (`great_year_without_infinite_future`, `never_at_rest_without_infinite_future`) was worked out by MARKUS-LEARNING and formalized with Claude.
 
 ## Citing
 

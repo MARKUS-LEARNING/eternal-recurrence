@@ -1,5 +1,5 @@
 name = "EternalRecurrence"
-version = "0.2.3"
+version = "0.3.0"
 description = "Nietzsche's argument for eternal recurrence, its objections, and its true modern versions, checked in Lean 4."
 keywords = ["math", "philosophy", "dynamical-systems"]
 license = "Apache-2.0"

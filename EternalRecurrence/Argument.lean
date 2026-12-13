@@ -395,12 +395,27 @@ follow, as the next two theorems show. The settled table is:
 | fixed force            | ✗ | ✗ | ✗ |
 | finite arrangements    | ✗ | ✗ | ✗ |
 | infinite past          | ✗ | ✗ | ✗ |
-| infinite future        | ? | ✗ | ? |
+| infinite future        | ✓ | ✗ | ✓ |
 | determinism            | ✗ | ✗ | ✗ |
 | not yet at rest        | ✓ | ✓ | ✗ |
 
 ✗: a theorem gives a world with the other five premises in which that part fails. ✓: a theorem
-proves that part from the other five. ?: not settled here yet. -/
+proves that part from the other five.
+
+Each ✗ world satisfies all five other premises, so any set of premises that leaves out a premise
+marked ✗ for a conclusion fails to give it. Each conclusion therefore has exactly one smallest set
+of premises that gives it, and every set containing it gives it too:
+
+| Conclusion       | Smallest set of premises                             |
+|------------------|------------------------------------------------------|
+| `GreatYear`      | force, arrangements, past, determinism               |
+| `ReturnsForever` | force, arrangements, past, future, determinism       |
+| `NeverAtRest`    | force, arrangements, past, determinism, still moving |
+
+Proved by `great_year_without_infinite_future`, `returns_without_still_moving` and
+`never_at_rest_without_infinite_future`.
+
+The infinite future is needed only for the "forever"; "not yet at rest" only for "never at rest". -/
 
 /-- A world that counts up to `0` and then stops: `w t = min t 0`. It is still moving at `-1`,
 and at rest from `0` on. -/
@@ -466,6 +481,178 @@ theorem returns_without_still_moving {T : Set ℤ} {w : ℤ → S} {force : S �
   refine ⟨t + ((N - t).toNat + 1 : ℕ), hT _, ?_, hk _⟩
   push_cast
   omega
+
+/-! ### Without an infinite future
+
+The two cells left open until version 0.3.0. If time may stop at a last moment, the great year and
+"never at rest" still follow; only "returns forever" needs the infinite future. The argument was
+worked out by MARKUS-LEARNING and formalized with Claude. It follows Nietzsche's notebooks closely:
+in 11[245] (1881) an equilibrium once reached would still last, and since "counted backwards from
+every moment an infinity has already elapsed", the present state has already been here "a second,
+a third time"; in 36[15] (1885, *The Will to Power* §1062), had the world been able to stand still
+"for only one moment", all becoming would long since have ended.
+
+The asymmetry between past and future comes from the law running forward: `Deterministic` makes
+each state fix the *next* one. With a law running backward, the roles of the infinite past and the
+infinite future would swap. -/
+
+/-- With an infinite past, every moment before an existing moment exists. -/
+private theorem mem_of_le_of_infinitePast {T : Set ℤ} (h_past : InfinitePast T) {t : ℤ}
+    (ht : t ∈ T) : ∀ u ≤ t, u ∈ T := by
+  have hback : ∀ k : ℕ, t - k ∈ T := by
+    intro k
+    induction k with
+    | zero => simpa using ht
+    | succ k ih => simpa [sub_add_eq_sub_sub] using h_past _ ih
+  intro u hu
+  have e : t - ((t - u).toNat : ℤ) = u := by omega
+  rw [← e]
+  exact hback _
+
+/-- With an infinite past, the law runs forward from any moment: `k` ticks after `a`, the world
+shows the law applied `k` times to the state at `a`. -/
+private theorem run_of_infinitePast {T : Set ℤ} {w : ℤ → S} {f : S → S}
+    (h_past : InfinitePast T) (hf : ∀ t ∈ T, t + 1 ∈ T → w (t + 1) = f (w t)) (a : ℤ) :
+    ∀ k : ℕ, a + k ∈ T → w (a + k) = f^[k] (w a) := by
+  intro k
+  induction k with
+  | zero => intro _; simp
+  | succ k ih =>
+    intro hk
+    have hk' : a + k ∈ T := mem_of_le_of_infinitePast h_past hk _ (by push_cast; omega)
+    rw [iterate_succ_apply', ← ih hk', Nat.cast_succ, ← add_assoc]
+    exact hf _ hk' (by simpa [add_assoc] using hk)
+
+/-- The core of the argument without an infinite future: some state `s` occurs before any time
+you name, and the law brings `s` back to itself after `p > 0` steps. The first part is the
+infinite pigeonhole principle: infinitely many past moments, finitely many arrangements. -/
+private theorem recurring_loop {T : Set ℤ} {w : ℤ → S} {force : S → ℝ} {f : S → S}
+    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
+    (h_past : InfinitePast T) (hf : ∀ t ∈ T, t + 1 ∈ T → w (t + 1) = f (w t))
+    (hne : T.Nonempty) :
+    ∃ s, (∀ N : ℤ, ∃ a ∈ T, a < N ∧ w a = s) ∧ ∃ p : ℕ, 0 < p ∧ f^[p] s = s := by
+  obtain ⟨c, hc⟩ := h_force
+  obtain ⟨now, hnow⟩ := hne
+  have hback : ∀ k : ℕ, now - k ∈ T :=
+    fun k => mem_of_le_of_infinitePast h_past hnow _ (by omega)
+  -- Each past moment is a letter, posted to the mailbox of its state.
+  have : Finite {s // force s = c} := (h_arr c).to_subtype
+  let letter : ℕ → {s // force s = c} := fun k => ⟨w (now - k), hc _ (hback k)⟩
+  obtain ⟨s, hs⟩ := Finite.exists_infinite_fiber letter
+  have hocc : ∀ N : ℤ, ∃ a ∈ T, a < N ∧ w a = s.1 := by
+    intro N
+    obtain ⟨k, hk, hlt⟩ := (Set.infinite_coe_iff.mp hs).exists_gt (now - N).toNat
+    exact ⟨now - k, hback k, by omega, congrArg Subtype.val hk⟩
+  refine ⟨s.1, hocc, ?_⟩
+  -- Two occurrences `a < b` of `s`: the law carries `s` at `a` to `s` at `b`.
+  obtain ⟨b, hb, -, hwb⟩ := hocc 0
+  obtain ⟨a, -, hab, hwa⟩ := hocc b
+  refine ⟨(b - a).toNat, by omega, ?_⟩
+  have e : a + ((b - a).toNat : ℤ) = b := by omega
+  have h := run_of_infinitePast h_past hf a (b - a).toNat (by rw [e]; exact hb)
+  rw [e, hwb, hwa] at h
+  exact h.symm
+
+/-- **Without an infinite future, the great year still follows**, from four premises alone.
+
+*Informal claim.* A fixed quantity of force, finitely many arrangements of it, time without
+beginning and a fixed law: therefore one period brings every moment back, even if time stops.
+
+*How the statement matches.* The hypotheses are four of the six premises: neither the infinite
+future nor "not yet at rest" is assumed. Some state recurs ever further back in time
+(`recurring_loop`), so every moment lies on one loop of the law, and its length is the period.
+
+*Where it is narrower.* If time stops at a last moment, the last moments of the great year look
+backwards: they repeat earlier moments rather than later ones (`returns_backward_forever`). With
+no moments at all (`T = ∅`) the statement holds trivially. -/
+theorem great_year_without_infinite_future {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
+    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
+    (h_past : InfinitePast T) (h_det : Deterministic T w) : GreatYear T w := by
+  obtain ⟨f, hf⟩ := h_det
+  rcases T.eq_empty_or_nonempty with hT | hne
+  · exact ⟨1, one_pos, fun t ht _ => by simp [hT] at ht⟩
+  obtain ⟨s, hocc, p, hp, hloop⟩ := recurring_loop h_force h_arr h_past hf hne
+  refine ⟨p, by exact_mod_cast hp, fun t ht htp => ?_⟩
+  -- Reach `t` and `t + p` from an occurrence of `s` before `t`; the extra `p` steps are a loop.
+  obtain ⟨a, -, hat, hwa⟩ := hocc t
+  obtain ⟨m, e1⟩ : ∃ m : ℕ, a + (m : ℤ) = t := ⟨(t - a).toNat, by omega⟩
+  have e2 : a + ((m + p : ℕ) : ℤ) = t + p := by push_cast; omega
+  have h1 := run_of_infinitePast h_past hf a m (by rw [e1]; exact ht)
+  have h2 := run_of_infinitePast h_past hf a (m + p) (by rw [e2]; exact htp)
+  rw [e1] at h1
+  rw [e2] at h2
+  rw [h2, h1, iterate_add_apply, hwa, hloop]
+
+/-- **Without an infinite future, the world still never rests.**
+
+*Informal claim.* A fixed quantity of force, finitely many arrangements, time without beginning,
+a fixed law and a world that is not at rest now: therefore the world was never and will never be
+at rest, even if time stops.
+
+*How the statement matches.* The hypotheses are the six premises without the infinite future. If
+the world rested at one moment, that state would be fixed by the law; the state that recurs ever
+further back is carried to it, and comes back to itself, so it is that fixed state; then every
+moment shows it, and the world never changed at all. This is Nietzsche's thought in 36[15]: had
+the world been able to stand still for one moment, all becoming would long since have ended.
+
+*Where it is narrower.* "At rest" means no change from one moment to the next (`NeverAtRest`),
+not physical equilibrium. -/
+theorem never_at_rest_without_infinite_future {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
+    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
+    (h_past : InfinitePast T) (h_det : Deterministic T w) (h_moving : StillMoving T w) :
+    NeverAtRest T w := by
+  obtain ⟨f, hf⟩ := h_det
+  obtain ⟨now, hnow, hnow1, hmove⟩ := h_moving
+  obtain ⟨s, hocc, p, hp, hloop⟩ := recurring_loop h_force h_arr h_past hf ⟨now, hnow⟩
+  -- Every moment is reached from an occurrence of `s` before it.
+  have reach : ∀ u ∈ T, ∃ m : ℕ, w u = f^[m] s := by
+    intro u hu
+    obtain ⟨a, -, hau, hwa⟩ := hocc u
+    obtain ⟨m, e⟩ : ∃ m : ℕ, a + (m : ℤ) = u := ⟨(u - a).toNat, by omega⟩
+    have h := run_of_infinitePast h_past hf a m (by rw [e]; exact hu)
+    rw [e, hwa] at h
+    exact ⟨m, h⟩
+  intro t ht ht1 hrest
+  -- The resting state is fixed by the law.
+  have hfix : f (w t) = w t := by rw [← hf t ht ht1]; exact hrest
+  -- So `s` is the resting state: going round the loop `m` times passes through it.
+  obtain ⟨m, hm⟩ := reach t ht
+  have hsr : s = w t := by
+    have hpm : m ≤ p * m := Nat.le_mul_of_pos_left m hp
+    calc s = f^[p * m] s := by rw [iterate_mul, iterate_fixed hloop]
+      _ = f^[p * m - m] (f^[m] s) := by rw [← iterate_add_apply, Nat.sub_add_cancel hpm]
+      _ = w t := by rw [← hm, iterate_fixed hfix]
+  -- Then every moment shows it, but the world is still moving.
+  have hconst : ∀ u ∈ T, w u = w t := by
+    intro u hu
+    obtain ⟨k, hk⟩ := reach u hu
+    rw [hk, hsr, iterate_fixed hfix]
+  exact hmove (by rw [hconst _ hnow1, hconst _ hnow])
+
+/-- **With an infinite past, a great year also runs backwards.** Every moment, including the last
+ones if time stops, repeats at moments as early as you like. This is the "forwards and backwards"
+of 11[245]. -/
+theorem returns_backward_forever {T : Set ℤ} {w : ℤ → S} (h_past : InfinitePast T)
+    (h_gy : GreatYear T w) : ∀ t ∈ T, ∀ N : ℤ, ∃ t' ∈ T, t' < N ∧ w t' = w t := by
+  obtain ⟨p, hp, hgy⟩ := h_gy
+  intro t ht N
+  -- `k` periods back, the world shows the same state.
+  have key : ∀ k : ℕ, w (t - k * p) = w t := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have hk : (0 : ℤ) ≤ k * p := by positivity
+      have hmem : t - ((k + 1 : ℕ) : ℤ) * p ∈ T :=
+        mem_of_le_of_infinitePast h_past ht _ (by push_cast; nlinarith)
+      have e : t - ((k + 1 : ℕ) : ℤ) * p + p = t - k * p := by push_cast; ring
+      have hnext : t - (k : ℤ) * p ∈ T := mem_of_le_of_infinitePast h_past ht _ (by linarith)
+      rw [← ih, ← e, hgy _ hmem (by rw [e]; exact hnext)]
+  set k : ℕ := (t - N).toNat + 1
+  have hkp : (k : ℤ) ≤ k * p := le_mul_of_one_le_right (by positivity) hp
+  refine ⟨t - k * p, mem_of_le_of_infinitePast h_past ht _ (by linarith), ?_, key k⟩
+  have : t - N < k := by simp only [k]; push_cast; omega
+  linarith
 
 /-! ## The stronger claim: every possible arrangement
 
