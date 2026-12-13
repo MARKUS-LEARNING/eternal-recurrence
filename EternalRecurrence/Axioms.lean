@@ -100,7 +100,23 @@ namespace EternalRecurrence
 #guard_msgs in
 #print axioms Argument.every_possible_state_occurs
 
+/-- info: 'EternalRecurrence.Argument.rest_without_fixed_force' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.rest_without_fixed_force
+
+/-- info: 'EternalRecurrence.Argument.rest_without_finite_arrangements' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.rest_without_finite_arrangements
+
+/-- info: 'EternalRecurrence.Argument.returns_without_still_moving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.returns_without_still_moving
+
 /-! ## Tier2 -/
+
+/-- info: 'EternalRecurrence.sqrt_two_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms sqrt_two_wheels_never_realign
 
 /-- info: 'EternalRecurrence.irrational_sqrt_iff_no_square_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

@@ -12,17 +12,18 @@ import EternalRecurrence.Tier1
 # Nietzsche's argument, premise by premise
 
 In his notebooks of 1881 (fragments 11[202], on a fixed quantity of force and finitely many states,
-and 11[190] and 11[245], on equilibrium; eKGWB `NF-1881,11[202]` and so on), and again in 1885 (note
-38[12], eKGWB `NF-1885,38[12]`, published as *The Will to Power* §1066), Nietzsche argues roughly
-like this: the quantity of force in the world is fixed; so it has only finitely many arrangements;
-time is infinite, behind us as well as ahead; each arrangement determines the next; and the world
-has not come to rest, though it has had forever to do so. Therefore every moment returns, again and
-again.
+and 11[190] and 11[245], on equilibrium; eKGWB `NF-1881,11[202]` and so on), and again in spring
+1888 (note 14[188], eKGWB `NF-1888,14[188]`, published as *The Will to Power* §1066), Nietzsche
+argues roughly like this: the quantity of force in the world is fixed; so it has only finitely many
+arrangements; time is infinite, behind us as well as ahead; each arrangement determines the next;
+and the world has not come to rest, though it has had forever to do so. Therefore every moment
+returns, again and again.
 
 This file writes each premise as a separate Lean hypothesis and proves the conclusion from exactly
 those six. It then drops them **one at a time**. For each dropped premise it exhibits a world in
-which the other five hold, and states exactly which parts of the conclusion survive and which
-fail. Finally it tests Nietzsche's stronger claim, that every *possible* arrangement occurs.
+which the other five hold and the conclusion fails, and it settles, for most parts of the
+conclusion, whether that part still follows from the other five.
+Finally it tests Nietzsche's stronger claim, that every *possible* arrangement occurs.
 
 ## The model
 
@@ -226,7 +227,9 @@ theorem countless_times {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
 /-! ## Dropping one premise at a time
 
 Each theorem below gives a world where the other five premises hold, and says which parts of the
-conclusion survive. The result, with ✓ for "holds" and ✗ for "fails":
+conclusion hold in that world (✓) and which fail (✗). A ✗ shows that the part does not follow
+from the other five. A ✓ says only what happens in that one world; the next section settles which
+parts really follow.
 
 | Premise dropped        | `GreatYear` | `ReturnsForever` | `NeverAtRest` |
 |------------------------|:-:|:-:|:-:|
@@ -236,8 +239,7 @@ conclusion survive. The result, with ✓ for "holds" and ✗ for "fails":
 | infinite future        | ✓ | ✗ | ✓ |
 | determinism            | ✗ | ✗ | ✗ |
 | not yet at rest        | ✓ | ✓ | ✗ |
-
-The infinite future does only one job: it gives the returns room to happen infinitely often. -/
+-/
 
 /-- In the counting world, nothing returns. -/
 private theorem counting_no_return :
@@ -375,20 +377,113 @@ theorem needs_still_moving :
   · rintro ⟨_, _, _, h⟩; exact h rfl
   · intro h; exact h 0 trivial trivial rfl
 
+/-! ## What follows from the other five premises
+
+A single world in which a part of the conclusion fails shows that this part does *not* follow from
+the other five premises. Showing that a part *does* follow takes a proof about every world. The
+worlds above settle every ✗ below. The table in the previous section records what happens *in
+those particular worlds*; in two of them the world never rests, yet "never at rest" still does not
+follow, as the next two theorems show. The settled table is:
+
+| Premise dropped        | `GreatYear` | `ReturnsForever` | `NeverAtRest` |
+|------------------------|:-:|:-:|:-:|
+| fixed force            | ✗ | ✗ | ✗ |
+| finite arrangements    | ✗ | ✗ | ✗ |
+| infinite past          | ✗ | ✗ | ✗ |
+| infinite future        | ? | ✗ | ? |
+| determinism            | ✗ | ✗ | ✗ |
+| not yet at rest        | ✓ | ✓ | ✗ |
+
+✗: a theorem gives a world with the other five premises in which that part fails. ✓: a theorem
+proves that part from the other five. ?: not settled here yet. -/
+
+/-- A world that counts up to `0` and then stops: `w t = min t 0`. It is still moving at `-1`,
+and at rest from `0` on. -/
+private theorem count_to_zero_premises :
+    InfinitePast (Set.univ : Set ℤ) ∧ InfiniteFuture (Set.univ : Set ℤ) ∧
+      Deterministic Set.univ (fun t : ℤ => min t 0) ∧
+      StillMoving Set.univ (fun t : ℤ => min t 0) ∧
+      ¬ NeverAtRest Set.univ (fun t : ℤ => min t 0) :=
+  ⟨fun _ _ => trivial, fun _ _ => trivial,
+    ⟨fun s => min (s + 1) 0, fun t _ _ => by simp only; omega⟩,
+    ⟨-1, trivial, trivial, by decide⟩, fun h => h 0 trivial trivial (by decide)⟩
+
+/-- **Without fixed force, the world may come to rest.** Count up to `0` and stop, with each
+state's force equal to the state itself. Each amount of force has one arrangement, the other
+four premises hold, and yet the world rests from `0` on. -/
+theorem rest_without_fixed_force :
+    ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
+      ¬ FixedForce T w force ∧ FiniteArrangements force ∧ InfinitePast T ∧ InfiniteFuture T ∧
+      Deterministic T w ∧ StillMoving T w ∧ ¬ NeverAtRest T w := by
+  obtain ⟨h3, h4, h5, h6, h7⟩ := count_to_zero_premises
+  refine ⟨Set.univ, fun t => min t 0, fun s => s, ?_, ?_, h3, h4, h5, h6, h7⟩
+  · rintro ⟨c, hc⟩
+    have h0 := hc 0 trivial
+    have h1 := hc (-1) trivial
+    norm_num at h0 h1
+    linarith
+  · intro c
+    refine (Set.finite_singleton ⌊c⌋).subset ?_
+    rintro s (hs : (s : ℝ) = c)
+    simp [← hs]
+
+/-- **Without finitely many arrangements, the world may come to rest.** The same counting world,
+now with no force at all in any state: force is fixed, but the amount `0` has infinitely many
+arrangements. -/
+theorem rest_without_finite_arrangements :
+    ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
+      FixedForce T w force ∧ ¬ FiniteArrangements force ∧ InfinitePast T ∧ InfiniteFuture T ∧
+      Deterministic T w ∧ StillMoving T w ∧ ¬ NeverAtRest T w := by
+  obtain ⟨h3, h4, h5, h6, h7⟩ := count_to_zero_premises
+  refine ⟨Set.univ, fun t => min t 0, fun _ => 0, ⟨0, fun _ _ => rfl⟩, ?_, h3, h4, h5, h6, h7⟩
+  intro h
+  exact Set.infinite_univ (by simpa using h 0)
+
+/-- **Without "not yet at rest", the returns still follow.** If the world is still moving, this is
+`nietzsche_argument`. If it is not, it never changes, so every moment returns at once. Only "never
+at rest" is lost (`needs_still_moving`). -/
+theorem returns_without_still_moving {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
+    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
+    (h_past : InfinitePast T) (h_future : InfiniteFuture T) (h_det : Deterministic T w) :
+    GreatYear T w ∧ ReturnsForever T w := by
+  by_cases hm : StillMoving T w
+  · obtain ⟨hgy, hrf, -⟩ := nietzsche_argument h_force h_arr h_past h_future h_det hm
+    exact ⟨hgy, hrf⟩
+  have hstill : ∀ t ∈ T, t + 1 ∈ T → w (t + 1) = w t :=
+    fun t ht ht1 => by_contra fun h => hm ⟨t, ht, ht1, h⟩
+  refine ⟨⟨1, one_pos, hstill⟩, fun t ht N => ?_⟩
+  have hT := all_of_time h_past h_future ht
+  have hk : ∀ k : ℕ, w (t + k) = w t := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih => rw [Nat.cast_succ, ← add_assoc, hstill _ (hT _) (hT _), ih]
+  refine ⟨t + ((N - t).toNat + 1 : ℕ), hT _, ?_, hk _⟩
+  push_cast
+  omega
+
 /-! ## The stronger claim: every possible arrangement
 
-In the 1885 note (*The Will to Power* §1066) Nietzsche goes further: in infinite time *every
-possible* combination of the world's force must be realised, and realised infinitely often. That
-does not follow from the six premises. It needs a seventh, which he never states: the law must
-lead from each possible arrangement to every other. -/
+In the 1888 note 14[188] (*The Will to Power* §1066) Nietzsche goes further: in infinite time
+*every possible* combination of the world's force must be realised, and realised infinitely often.
+That does not follow from the six premises (`possible_states_need_not_occur`).
+
+A premise that does rescue it is a law leading from each possible arrangement to every other
+(`LawConnectsAllStates`). But that premise is very strong. Together with a fixed quantity of force
+and an infinite future it gives the claim alone (`every_possible_state_recurs`): finitely many
+arrangements, an infinite past and "not yet at rest" are not needed, because the law already
+forces each amount of force to have finitely many arrangements, visited in a single cycle. So this
+shows only that *some* extra premise suffices. Which is the weakest one, and whether anything in
+Nietzsche's text supplies it, is left open here. -/
 
 /-- **Every possible state occurs.** Each arrangement of the world's amount of force is, at some
 moment, the actual state of the world. -/
 def EveryPossibleStateOccurs (T : Set ℤ) (w : ℤ → S) (force : S → ℝ) : Prop :=
   ∀ s, (∃ t ∈ T, force (w t) = force s) → ∃ t ∈ T, w t = s
 
-/-- **A seventh premise, not Nietzsche's.** The world obeys a law `f` that leads from every
-arrangement to every other arrangement of the same amount of force. -/
+/-- **An extra premise, not Nietzsche's.** The world obeys a law `f` (so this includes
+determinism) that leads from every arrangement to every other arrangement of the same amount of
+force. -/
 def LawConnectsAllStates (T : Set ℤ) (w : ℤ → S) (force : S → ℝ) : Prop :=
   ∃ f : S → S, (∀ t ∈ T, t + 1 ∈ T → w (t + 1) = f (w t)) ∧
     ∀ s s', force s = force s' → ∃ n : ℕ, f^[n] s = s'
@@ -415,32 +510,54 @@ theorem possible_states_need_not_occur :
     change (if t % 2 = 0 then (0 : Fin 3) else 1) ≠ 2
     split_ifs <;> decide
 
-/-- **With the seventh premise, the stronger claim follows**: every possible arrangement occurs,
-and occurs after any time you name, so infinitely often. -/
+/-- **With the extra premise, the stronger claim follows**, and it needs only two of Nietzsche's six
+premises besides: every possible arrangement occurs, and occurs after any time you name, so
+infinitely often.
+
+*How the proof goes.* The state after `t₀` has the same force as the state at `t₀`, so the law
+leads back from it to the state at `t₀`: the history from `t₀` on is a loop. The law also leads
+from the state at `t₀` to any arrangement `s` of the same force. Go round the loop often enough to
+pass the time `N`, then on to `s`. -/
 theorem every_possible_state_recurs {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
-    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
-    (h_past : InfinitePast T) (h_future : InfiniteFuture T)
-    (h_moving : StillMoving T w) (h_law : LawConnectsAllStates T w force) :
+    (h_force : FixedForce T w force) (h_future : InfiniteFuture T)
+    (h_law : LawConnectsAllStates T w force) :
     ∀ s, (∃ t ∈ T, force (w t) = force s) → ∀ N : ℤ, ∃ t ∈ T, N < t ∧ w t = s := by
   obtain ⟨f, hf, hconn⟩ := h_law
-  obtain ⟨now, hnow, -⟩ := id h_moving
-  have hT := all_of_time h_past h_future hnow
-  have hf' : ∀ t, w (t + 1) = f (w t) := fun t => hf t (hT t) (hT _)
-  obtain ⟨-, hret, -⟩ := nietzsche_argument h_force h_arr h_past h_future ⟨f, hf⟩ h_moving
-  rintro s ⟨t₀, -, hs⟩ N
-  obtain ⟨n, hn⟩ := hconn _ _ hs
-  obtain ⟨t', ht', hlate, he⟩ := hret (t₀ + n) (hT _) N
-  exact ⟨t', ht', hlate, by rw [he, run_rule hf', hn]⟩
+  obtain ⟨c, hc⟩ := h_force
+  rintro s ⟨t₀, ht₀, hs⟩ N
+  have hfut : ∀ k : ℕ, t₀ + k ∈ T := by
+    intro k
+    induction k with
+    | zero => simpa using ht₀
+    | succ k ih => simpa [add_assoc] using h_future _ ih
+  have hrun : ∀ k : ℕ, w (t₀ + k) = f^[k] (w t₀) := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [iterate_succ_apply', ← ih, Nat.cast_succ, ← add_assoc]
+      exact hf _ (hfut k) (by simpa [add_assoc] using hfut (k + 1))
+  have hsame : force (f (w t₀)) = force (w t₀) := by
+    rw [← iterate_one f, ← hrun 1, hc _ ht₀, hc _ (by simpa using hfut 1)]
+  obtain ⟨m, hm⟩ := hconn _ _ hsame
+  have hloop : f^[m + 1] (w t₀) = w t₀ := by rw [iterate_succ_apply]; exact hm
+  obtain ⟨n, hn⟩ := hconn (w t₀) s hs
+  set j : ℕ := (N - t₀).toNat + 1
+  have hj : N < t₀ + ((n + (m + 1) * j : ℕ) : ℤ) := by
+    have h1 : (j : ℤ) ≤ ((m + 1) * j : ℕ) := by push_cast; nlinarith
+    have h2 : N - t₀ < (j : ℤ) := by simp only [j]; push_cast; omega
+    push_cast at h1 ⊢
+    omega
+  refine ⟨_, hfut _, hj, ?_⟩
+  rw [hrun, iterate_add_apply, iterate_mul, iterate_fixed hloop, hn]
 
-/-- In particular, under all seven premises every possible arrangement occurs. -/
+/-- In particular, with the extra premise every possible arrangement occurs. -/
 theorem every_possible_state_occurs {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
-    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
-    (h_past : InfinitePast T) (h_future : InfiniteFuture T)
-    (h_moving : StillMoving T w) (h_law : LawConnectsAllStates T w force) :
+    (h_force : FixedForce T w force) (h_future : InfiniteFuture T)
+    (h_law : LawConnectsAllStates T w force) :
     EveryPossibleStateOccurs T w force := by
   intro s hs
-  obtain ⟨t, ht, -, he⟩ :=
-    every_possible_state_recurs h_force h_arr h_past h_future h_moving h_law s hs 0
+  obtain ⟨t, ht, -, he⟩ := every_possible_state_recurs h_force h_future h_law s hs 0
   exact ⟨t, ht, he⟩
 
 end EternalRecurrence.Argument

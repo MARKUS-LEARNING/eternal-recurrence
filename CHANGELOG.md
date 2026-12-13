@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1 (2026-12-12)
+
+Corrections after an outside review. Three claims in 0.2.0 were wrong.
+
+- **The premise table.** 0.2.0 marked "never at rest" as surviving when fixed force or finitely many arrangements is dropped, and called every cell a theorem. A single example world cannot show that something follows. New `rest_without_fixed_force` and `rest_without_finite_arrangements` show that the world may come to rest without either premise. New `returns_without_still_moving` proves that the great year and the returns do follow without "not yet at rest". Two cells, for the infinite future, are now marked open.
+- **The extra premise.** `every_possible_state_recurs` and `every_possible_state_occurs` now assume only a fixed force, an infinite future and the law connecting all states. The other four premises were never needed, which shows how strong that law is. The documentation no longer presents it as a modest seventh premise.
+- **The source of *The Will to Power* §1066.** It is note 14[188] of spring 1888 (KSA 13), not 38[12] of 1885.
+- **Wording.** `poincare_recurrence_nhds` needs more than `poincare_recurrence`; Tier 5 assumes a finite-dimensional space of states; Tier 4's chains need fixed odds that let every state reach every other; `IsMarkovChain` is documented as meant for probability measures.
+- **Checks.** `leanchecker` now covers every module, including Tier 0, `Axioms` and the root. The axiom guard adds `sqrt_two_wheels_never_realign` and the three new theorems. The weekly Mathlib job also checks Tier 0 on its own.
+- **Citation.** The Zenodo DOI is in `CITATION.cff` and the README.
+
 ## 0.2.0 (2026-12-12)
 
 Every claim in the documentation now matches what is proved, and the project follows Mathlib's conventions and style linters.

@@ -17,7 +17,8 @@ is described by a table `P`, where `P i j` is the probability of stepping from `
 
 If there are finitely many states, and every state can be reached from every other one
 (the chain is *irreducible*), then with probability 1 every state is visited infinitely often.
-Determinism was not essential. Finiteness was.
+Determinism was not essential. What mattered was finitely many states, with the same table of odds
+at every step, letting every state reach every other.
 
 ## How the proof goes
 
@@ -175,7 +176,11 @@ which, whatever the history so far, the next state is `j` with probability `P (c
 
 The textbook form is `Prob(X (n+1) = j | X 0 = h 0, …, X n = h n) = P (h n) j`. Here it is
 multiplied out, `Prob(past and next) = Prob(past) * P (h n) j`, which says the same thing and
-avoids dividing by zero when the past in question is impossible. -/
+avoids dividing by zero when the past in question is impossible.
+
+The definition is meant for a probability measure `μ`. With a measure of infinite size, `μ.real`
+reads infinite probabilities as `0` and the condition can hold for meaningless tables. Every
+theorem below assumes `[IsProbabilityMeasure μ]`. -/
 structure IsMarkovChain (P : Matrix S S ℝ) (X : ℕ → Ω → S) (μ : Measure Ω) : Prop where
   measurable : ∀ n, Measurable (X n)
   step : ∀ n h j, μ.real (Past X n h ∩ {ω | X (n + 1) ω = j}) = μ.real (Past X n h) * P (h n) j

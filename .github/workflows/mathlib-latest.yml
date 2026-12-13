@@ -30,3 +30,5 @@ jobs:
         run: lake exe cache get
       - name: Build
         run: lake build --wfail
+      - name: Tier 0 stands alone, without Mathlib
+        run: lean EternalRecurrence/Tier0.lean
