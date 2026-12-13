@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 MARKUS-LEARNING. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: MARKUS-LEARNING
+-/
 import Mathlib.Analysis.Real.Pi.Irrational
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Topology.Algebra.Group.SubmonoidClosure
@@ -10,8 +15,8 @@ import EternalRecurrence.Tier0
 
 Georg Simmel (1907) answered Nietzsche with a machine: wheels on one axle, turning at speeds
 whose ratio is irrational. Even this tiny, deterministic, perfectly regular world never shows
-the same configuration twice (`wheels_never_repeat`). What it lacks is finitely many states: a wheel can point in
-infinitely many directions.
+the same configuration twice (`wheels_never_repeat`). What it lacks is finitely many states:
+a wheel can point in infinitely many directions.
 
 A wheel's position is a point of `UnitAddCircle`, the real line wrapped around so that `0` and
 `1` are the same point. Position `0` is the starting mark, `1/2` is half a turn away. A wheel
@@ -31,7 +36,8 @@ open Function Filter Topology
 
 /-! ## √2, twice -/
 
-/-- **√2 is irrational.** Wrapped from Mathlib. -/
+/-- √2 is irrational. Use Mathlib's `irrational_sqrt_two`, which this only renamed. -/
+@[deprecated irrational_sqrt_two (since := "2026-12-13")]
 theorem sqrt_two_is_irrational : Irrational (√2) := irrational_sqrt_two
 
 /-- **The whole-number statement and the real-number statement are the same**, for every `n`.
@@ -153,8 +159,9 @@ theorem sqrt_two_wheels_never_realign {t : ℝ} (ht : t ≠ 0) :
     ¬ (wheel 1 t = 0 ∧ wheel (√2) t = 0) :=
   wheels_never_realign (by simpa using irrational_sqrt_two) ht
 
-/-- The same machine with three wheels at speeds `1`, `2` and `1/π`, which is how
-Walter Kaufmann (*Nietzsche*, 1974) reports Simmel's own example. The first and third wheel alone already prevent a return. -/
+/-- **Simmel's own machine never realigns.** Three wheels at speeds `1`, `2` and `1/π`, as
+Walter Kaufmann (*Nietzsche*, 1974) reports Simmel's example. The first and third wheels alone
+already prevent a return. -/
 theorem three_wheels_never_realign {t : ℝ} (ht : t ≠ 0) :
     ¬ (wheel 1 t = 0 ∧ wheel 2 t = 0 ∧ wheel (1 / Real.pi) t = 0) := fun ⟨h1, _, h3⟩ =>
   wheels_never_realign (by simp [irrational_pi]) ht ⟨h1, h3⟩

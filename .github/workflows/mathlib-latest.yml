@@ -1,0 +1,32 @@
+name: Latest Mathlib
+
+# Once a week, try the project against Mathlib's newest commit, so that upstream renames
+# show up here as a failed run long before the pinned version has to move.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install elan, Lean's version manager
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Move to Mathlib master and its Lean version
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain \
+            -o lean-toolchain
+          sed -i 's/^rev = .*/rev = "master"/' lakefile.toml
+          lake update mathlib
+      - name: Fetch Mathlib's prebuilt cache
+        run: lake exe cache get
+      - name: Build
+        run: lake build --wfail

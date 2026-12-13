@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 MARKUS-LEARNING. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: MARKUS-LEARNING
+-/
 import EternalRecurrence.Argument
 import EternalRecurrence.Tier0
 import EternalRecurrence.Tier1
@@ -97,10 +102,6 @@ namespace EternalRecurrence
 
 /-! ## Tier2 -/
 
-/-- info: 'EternalRecurrence.sqrt_two_is_irrational' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms sqrt_two_is_irrational
-
 /-- info: 'EternalRecurrence.irrational_sqrt_iff_no_square_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms irrational_sqrt_iff_no_square_ratio
@@ -143,9 +144,9 @@ namespace EternalRecurrence
 #guard_msgs in
 #print axioms wheels_return_approximately
 
-/-- info: 'EternalRecurrence.simmel_wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'EternalRecurrence.sqrt_two_wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms simmel_wheels_return_approximately
+#print axioms sqrt_two_wheels_return_approximately
 
 /-- info: 'EternalRecurrence.three_wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

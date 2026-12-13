@@ -13,11 +13,21 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      # Actions are pinned by commit hash, so a moved tag cannot change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # Installs the pinned Lean, downloads Mathlib's prebuilt cache, and builds.
-      # --wfail turns any warning, including an unfinished proof, into a failure.
-      - uses: leanprover/lean-action@v1
+      # --wfail turns any warning, including an unfinished proof or a style lint, into a failure.
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           build-args: "--wfail"
       - name: Tier 0 stands alone, without Mathlib
         run: lean EternalRecurrence/Tier0.lean
+      # leanchecker replays every declaration through Lean's kernel, independently of the
+      # elaborator that produced it.
+      - name: Independent check with leanchecker
+        run: |
+          for m in Tier1 Argument Tier2 Tier3 Tier4 Tier5; do
+            echo "::group::EternalRecurrence.$m"
+            lake env leanchecker "EternalRecurrence.$m"
+            echo "::endgroup::"
+          done

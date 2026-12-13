@@ -22,16 +22,15 @@ In 1881 Friedrich Nietzsche wrote down an argument that everything that happens 
 | Argument | `possible_states_need_not_occur` | The six premises do not imply that every possible state occurs. | Proved |
 | Argument | `every_possible_state_recurs` | A seventh premise, a law connecting all possible states, makes every one of them recur forever. | Proved |
 | [2](EternalRecurrence/Tier2.lean) | `irrational_sqrt_iff_no_square_ratio` | `√n` is irrational exactly when `k² = nt²` has no solution with `t > 0`. | Proved |
-| 2 | `sqrt_two_is_irrational` | √2 is not a fraction. | Wrapped from Mathlib |
 | 2 | `irrational_wheel_never_returns` | A wheel turning by an irrational step never repeats a position. | Proved |
 | 2 | `rational_wheel_returns` | A wheel turning by `p/q` is back after `q` ticks. | Proved |
-| 2 | `wheels_never_realign`, `three_wheels_never_realign` | Simmel's wheels never realign, at any real time. | Proved |
+| 2 | `wheels_never_realign`, `sqrt_two_wheels_never_realign`, `three_wheels_never_realign` | Wheels at an irrational speed ratio never realign, at any real time; this covers the 1 : √2 pair and Simmel's own three wheels (speeds 1, 2, 1/π). | Proved |
 | 2 | `wheels_never_repeat` | Two wheels at an irrational speed ratio never show the same configuration twice. | Proved |
 | 2 | `irrational_wheel_dense` | The irrational wheel comes arbitrarily close to every position. | Short proof from Mathlib results |
 | [3](EternalRecurrence/Tier3.lean) | `poincare_recurrence` | If the rule preserves a finite total size, almost every state returns to its region infinitely often. | Wrapped from Mathlib |
 | 3 | `poincare_recurrence_nhds` | Under the same conditions, almost every state comes back arbitrarily close to itself. | Wrapped from Mathlib |
 | 3 | `wheels_return_approximately` | Any finite set of wheels, at any speeds, nearly realigns infinitely often. | Proved |
-| 3 | `simmel_wheels_return_approximately` | Simmel's two wheels nearly realign infinitely often, and never exactly. | Proved |
+| 3 | `sqrt_two_wheels_return_approximately`, `three_wheels_return_approximately` | The 1 : √2 pair, and Simmel's three wheels, nearly realign infinitely often, and never exactly. | Proved |
 | [4](EternalRecurrence/Tier4.lean) | `markov_recurrence` | In a finite world run by chance, where every state can reach every other, each state is visited infinitely often with probability 1. | Proved |
 | 4 | `markov_chain_exists` | Such random worlds exist for every table of odds. | Proved, using Mathlib's Ionescu-Tulcea theorem |
 | 4 | `swap_chain_periodic` | Chance does not rule out a loop: an irreducible chain can be exactly periodic. | Proved |
@@ -107,11 +106,13 @@ docs/QuantumRecurrence.md      the quantum story in words
 .github/workflows/lean.yml     rebuilds everything on each push
 ```
 
+**Names.** Tier 0 is kept byte-for-byte as first written, so its names (`orbit`, `eternal_recurrence`, …) sit outside any namespace, and its two `#print axioms` lines print on every build. Everything else lives in the `EternalRecurrence` namespace and follows [Mathlib's naming conventions](https://mathlib.org/contribute/naming.html), except the premise-dropping theorems in `Argument.lean` (`needs_fixed_force`, …), which are named for the reader. Renamed theorems keep their old name as a deprecated alias for a while.
+
 New to Lean? Read `Tier0.lean` first, then `Argument.lean`. A `theorem` line states the claim, and everything after `:=` is the proof. You can understand the project by reading only the comments and the claims.
 
 ## Axioms
 
-Lean reports every axiom a proof uses. An unfinished proof would show `sorryAx`. None does. [`Axioms.lean`](EternalRecurrence/Axioms.lean) makes these lists part of the build, so a change breaks it.
+Lean reports every axiom a proof uses. An unfinished proof would show `sorryAx`. None does. [`Axioms.lean`](EternalRecurrence/Axioms.lean) makes these lists part of the build, so a change breaks it. It covers the headline theorems only. Helper lemmas are covered in two other ways: `lake build --wfail` fails on any unfinished proof anywhere, and CI re-checks every declaration with `leanchecker`, Lean's independent proof checker.
 
 The three axioms are Lean's standard ones: `propext` (equivalent statements are equal), `Classical.choice` (one can pick an element from any nonempty type) and `Quot.sound` (equivalent things become equal in a quotient).
 
@@ -120,8 +121,8 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 
 ```
 'eternal_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
-'counting_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'simmel_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'counting_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.eternal_recurrence_fintype' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.this_very_moment_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.every_state_returns_iff_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -137,7 +138,6 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 'EternalRecurrence.Argument.possible_states_need_not_occur' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.every_possible_state_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.every_possible_state_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EternalRecurrence.sqrt_two_is_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_sqrt_iff_no_square_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_wheel_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.rational_wheel_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -148,7 +148,7 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 'EternalRecurrence.poincare_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.poincare_recurrence_nhds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EternalRecurrence.simmel_wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.sqrt_two_wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.three_wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.markov_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.markov_chain_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -178,9 +178,11 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 
 ## Sources
 
-- Friedrich Nietzsche, notebooks of 1881, fragments [11\[190\], 11\[202\] and 11\[245\]](https://projekt-gutenberg.org/authors/friedrich-wilhelm-nietzsche/books/fragmente-anfang-1880-bis-sommer-1882-band-3/chapter/12) (in German). Note 38\[12\] of 1885, published as *The Will to Power* §1066 (tr. Kaufmann and Hollingdale, 1968); the concordance is from [Sinhababu](https://philarchive.org/archive/SINNOT-9). *The Gay Science* §341.
-- Georg Simmel, *Schopenhauer und Nietzsche* (1907). The three-wheel example, with speeds 1, 2 and 1/π, follows the account in Walter Kaufmann, *Nietzsche: Philosopher, Psychologist, Antichrist* (4th ed., 1974), as summarised in [Wikipedia's article](https://en.wikipedia.org/wiki/Eternal_return). The √2 pair is a simplification made for this project.
-- Henri Poincaré, "Sur le problème des trois corps et les équations de la dynamique", *Acta Mathematica* 13 (1890).
+- Friedrich Nietzsche, notebooks of 1881, fragments 11[190], 11[202] and 11[245] (KSA 9). In the digital critical edition, [eKGWB](http://www.nietzschesource.org/#eKGWB/NF-1881,11[202]), they are `NF-1881,11[190]`, `NF-1881,11[202]` and `NF-1881,11[245]`. The German text is also on [Projekt Gutenberg](https://projekt-gutenberg.org/authors/friedrich-wilhelm-nietzsche/books/fragmente-anfang-1880-bis-sommer-1882-band-3/chapter/12).
+- Nietzsche, note 38[12] of 1885 (KSA 11; eKGWB [`NF-1885,38[12]`](http://www.nietzschesource.org/#eKGWB/NF-1885,38[12])), published as *The Will to Power* §1066 (tr. Kaufmann and Hollingdale, 1968). The concordance is from Neil Sinhababu, [*Nietzsche on the Eternal Recurrence*](https://doi.org/10.1017/9781009443180) (Cambridge Elements, 2024).
+- Nietzsche, *The Gay Science* §341 (1882), the published, hypothetical form of the thought.
+- Georg Simmel, *Schopenhauer und Nietzsche* (Leipzig: Duncker & Humblot, 1907). The three-wheel example, with speeds 1, 2 and 1/π, follows Walter Kaufmann, *Nietzsche: Philosopher, Psychologist, Antichrist* (4th ed., Princeton University Press, 1974). The 1 : √2 pair is a simplification made for this project.
+- Henri Poincaré, "Sur le problème des trois corps et les équations de la dynamique", *Acta Mathematica* 13 (1890), 1–270.
 - P. Bocchieri and A. Loinger, "Quantum Recurrence Theorem", *Physical Review* 107, 337–338 (1957), [doi:10.1103/PhysRev.107.337](https://doi.org/10.1103/PhysRev.107.337).
 - [Mathlib](https://github.com/leanprover-community/mathlib4), the Lean community's mathematical library.
 

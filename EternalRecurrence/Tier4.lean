@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 MARKUS-LEARNING. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: MARKUS-LEARNING
+-/
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.LinearAlgebra.Matrix.Stochastic
 import Mathlib.Probability.Kernel.IonescuTulcea.Traj
@@ -307,10 +312,11 @@ theorem markov_recurrence (hP : P ∈ Matrix.rowStochastic ℝ S) (hirr : P.IsIr
 A table of odds may give some transitions probability `1`. Then chance does no work, and the
 chain can be exactly periodic, like Nietzsche's world. -/
 
-omit [MeasurableSingletonClass S] in
+omit [Fintype S] [DecidableEq S] [MeasurableSingletonClass S] in
 /-- A transition of probability `0` never happens. -/
-theorem step_null (hX : IsMarkovChain P X μ) {i j : S} (hij : P i j = 0) (n : ℕ) :
+theorem step_null [Finite S] (hX : IsMarkovChain P X μ) {i j : S} (hij : P i j = 0) (n : ℕ) :
     μ {ω | X n ω = i ∧ X (n + 1) ω = j} = 0 := by
+  have := Fintype.ofFinite S
   let ext (g : Fin (n + 1) → S) : ℕ → S := fun k => if hk : k < n + 1 then g ⟨k, hk⟩ else i
   have hcover : {ω | X n ω = i ∧ X (n + 1) ω = j} ⊆ ⋃ g : Fin (n + 1) → S,
       (Past X n (ext g) ∩ {ω | X (n + 1) ω = j}) ∩ {ω | X n ω = i} := by

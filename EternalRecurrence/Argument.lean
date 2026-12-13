@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 MARKUS-LEARNING. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: MARKUS-LEARNING
+-/
 import Mathlib.Tactic
 import Mathlib.Data.Int.Interval
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -6,12 +11,13 @@ import EternalRecurrence.Tier1
 /-!
 # Nietzsche's argument, premise by premise
 
-In his notebooks of 1881 (fragments 11[202], on a fixed quantity of force and finitely many
-states, and 11[190] and 11[245], on equilibrium), and again in 1885 (note 38[12], published as
-*The Will to Power* §1066), Nietzsche argues roughly like this: the quantity of force in the
-world is fixed; so it has only finitely many arrangements; time is infinite, behind us as well as
-ahead; each arrangement determines the next; and the world has not come to rest, though it has
-had forever to do so. Therefore every moment returns, again and again.
+In his notebooks of 1881 (fragments 11[202], on a fixed quantity of force and finitely many states,
+and 11[190] and 11[245], on equilibrium; eKGWB `NF-1881,11[202]` and so on), and again in 1885 (note
+38[12], eKGWB `NF-1885,38[12]`, published as *The Will to Power* §1066), Nietzsche argues roughly
+like this: the quantity of force in the world is fixed; so it has only finitely many arrangements;
+time is infinite, behind us as well as ahead; each arrangement determines the next; and the world
+has not come to rest, though it has had forever to do so. Therefore every moment returns, again and
+again.
 
 This file writes each premise as a separate Lean hypothesis and proves the conclusion from exactly
 those six. It then drops them **one at a time**. For each dropped premise it exhibits a world in
@@ -406,7 +412,7 @@ theorem possible_states_need_not_occur :
   · intro h
     obtain ⟨t, -, ht⟩ := h 2 ⟨0, trivial, rfl⟩
     revert ht
-    show (if t % 2 = 0 then (0 : Fin 3) else 1) ≠ 2
+    change (if t % 2 = 0 then (0 : Fin 3) else 1) ≠ 2
     split_ifs <;> decide
 
 /-- **With the seventh premise, the stronger claim follows**: every possible arrangement occurs,
