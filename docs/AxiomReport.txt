@@ -1,6 +1,6 @@
 # Axiom report
 # Allowed: [propext, Classical.choice, Quot.sound]
-# Declarations: 443
+# Declarations: 446
 counting_never_returns : [propext, Quot.sound]
 eternal_recurrence : [propext, Quot.sound]
 no_double_square : [propext, Quot.sound]
@@ -181,6 +181,9 @@ EternalRecurrence.ContinuousTime.Covers : [propext, Classical.choice, Quot.sound
 EternalRecurrence.ContinuousTime.clock_needs_repeating_durations : [propext, Classical.choice, Quot.sound]
 EternalRecurrence.ContinuousTime.clock_period_of_repeating_durations : [propext, Classical.choice, Quot.sound]
 EternalRecurrence.ContinuousTime.clock_recurrence_of_lawful_tempo : [propext, Classical.choice, Quot.sound]
+EternalRecurrence.ContinuousTime.finite_admissible_world_cannot_flow : [propext, Classical.choice, Quot.sound]
+EternalRecurrence.ContinuousTime.finite_level_in_flowing_space : [propext, Classical.choice, Quot.sound]
+EternalRecurrence.ContinuousTime.finite_world_can_flow_without_separation : [propext, Classical.choice, Quot.sound]
 EternalRecurrence.ContinuousTime.finite_world_cannot_flow : [propext, Classical.choice, Quot.sound]
 EternalRecurrence.ContinuousTime.infinite_time_one_transition : [propext, Classical.choice, Quot.sound]
 EternalRecurrence.ContinuousTime.infinitely_many_states_can_flow : [propext, Classical.choice, Quot.sound]

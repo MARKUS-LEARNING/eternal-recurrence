@@ -56,7 +56,7 @@ What counts as the complete state decides both autonomy and finitude.
 - *Time left out.* Autonomy is then a substantive assumption about the forces.
 - *A periodic clock.* If the law depends on time only through `t mod N`, the augmented state `(t mod N, w t)` is finite and autonomous, and a great year follows (`great_year_of_periodic_time_dependence`).
 
-So the clock theorem does not show that laws depending on time need infinitely many states. It shows that an *unbounded* clock does. The boundary is between bounded and unbounded dependence on time.
+So the clock theorem does not show that laws depending on time need infinitely many states. It shows that an *unbounded* clock in the state does. For this construction, putting the clock into the state, the boundary is between a clock that cycles and one that does not. It is not a boundary for every law that depends on time: a law that is not periodic in time may still be compatible with a great year, by another finite encoding or because the history never reaches the states on which it varies.
 
 ### Possible, admissible and actual states
 
@@ -78,7 +78,7 @@ Conservation does not imply finitely many admissible states (`needs_finite_arran
 
 All three follow from the six premises (`nietzsche_argument`). The six premises can all hold together, so this is not vacuous (`premises_consistent`). Each premise is needed for some part (`needs_fixed_force`, `needs_finite_arrangements` and the rest). The great year and the restlessness need only the infinite past, not the infinite future (`great_year_without_infinite_future`, `never_at_rest_without_infinite_future`). That is the shape of his own reasoning in 11[245] and 36[15], which runs backwards from the present.
 
-**The great year is exactly a finite world.** In 11[245] Nietzsche describes the recurrence as all becoming moving "in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (in the repetition of a determinate number of perfectly identical states): recurrence and a finite number of states in one breath. Given an infinite past and a law, the two are the same thing: the great year holds if and only if the world only ever takes finitely many states (`great_year_iff_finite_states`). Neither hypothesis can be dropped (`finite_states_need_law`, `finite_states_need_infinite_past`), and both sides can be true or false (`great_year_iff_finite_states_nonvacuous`). *Proved.*
+**Given an infinite past and an autonomous law, the great year is exactly a finite world.** In 11[245] Nietzsche describes the recurrence as all becoming moving "in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (in the repetition of a determinate number of perfectly identical states): recurrence and a finite number of states in one breath. Given an infinite past and a law, the two are the same thing: the great year holds if and only if the world only ever takes finitely many states (`great_year_iff_finite_states`). Neither hypothesis can be dropped (`finite_states_need_law`, `finite_states_need_infinite_past`), and both sides can be true or false (`great_year_iff_finite_states_nonvacuous`). *Proved.*
 
 ## The modelling choices
 
@@ -93,11 +93,11 @@ A formal model has to fix some things the notes leave open. Each choice below is
 
 If time is something the world exists in, "die Zeit, in der das All seine Kraft übt" (11[202]), the formal argument can be read in clock time (`ContinuousTime.lean`).
 
-Finitely many separate arrangements rule out continuous change. They do not force the world to move in ticks. The tick model adds three assumptions of its own: change happens by jumps; each arrangement lasts a finite, positive time; and those times have a positive lower bound. With finitely many arrangements, the third follows if each arrangement fixes its own duration.
+A history that keeps a force with finitely many admissible arrangements cannot change continuously, if distinct arrangements are separated in a topology on the states (`finite_admissible_world_cannot_flow`). The separation is a *formal assumption*: Nietzsche says nothing about which arrangements are near which, and without it even finitely many states can flow (`finite_world_can_flow_without_separation`). 11[202]'s "zwei verschiedene Gesammtlagen [können] nichts Gleiches haben" motivates it, but speaks of what arrangements share, not of nearness. Premise 2 makes only one level of the force finite, not the whole state space, which may be infinite and allow flow at another level (`finite_level_in_flowing_space`). The admissible arrangements do not force the world to move in ticks. The tick model adds three assumptions of its own: change happens by jumps; each arrangement lasts a finite, positive time; and those times have a positive lower bound. With finitely many arrangements, the third follows if each arrangement fixes its own duration.
 
 | Way the world could move | Status |
 |---|---|
-| Continuous trajectories | Ruled out for finitely many separate states: *proved* (`finite_world_cannot_flow`) |
+| Continuous trajectories | Ruled out for a history that keeps a force with finitely many admissible arrangements, if arrangements are separated: *proved* (`finite_admissible_world_cannot_flow`); the separation is a *formal assumption* (`finite_world_can_flow_without_separation`) |
 | Jumps between arrangements | *Formal assumption* |
 | Discrete time | *Formal assumption* (`Argument.lean`) |
 | Piecewise-constant histories in clock time | *Formal assumption* (`ClockHistory`) |
