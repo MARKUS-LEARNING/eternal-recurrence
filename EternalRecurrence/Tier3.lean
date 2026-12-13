@@ -7,8 +7,12 @@ import EternalRecurrence.Tier2
 
 Henri Poincaré (1890) proved the statement that survives Simmel's objection. Drop "finitely many
 states". Ask instead that the space of states have finite total *size*, and that the rule
-neither squeeze nor stretch it. Then almost every state comes back *arbitrarily close* to where
-it was, infinitely often.
+neither squeeze nor stretch it. Then almost every state that starts in a region comes back to that
+region infinitely often (`poincare_recurrence`). If the space also has a notion of nearness,
+almost every state comes back *arbitrarily close* to itself (`poincare_recurrence_nhds`).
+
+Time still moves in ticks here: the rule is applied once per tick. What changed from Tier 1 is
+that the space of states may be infinite.
 
 "Size" is made precise by a *measure* `μ`: length, area, volume, or probability.
 
@@ -38,6 +42,24 @@ theorem poincare_recurrence {X : Type*} [MeasurableSpace X] {μ : Measure X} [Is
     {f : X → X} (hf : MeasurePreserving f μ μ) {s : Set X} (hs : MeasurableSet s) :
     ∀ᵐ x ∂μ, x ∈ s → ∃ᶠ n in atTop, f^[n] x ∈ s :=
   hf.conservative.ae_mem_imp_frequently_image_mem hs.nullMeasurableSet
+
+/-- **Poincaré recurrence, "arbitrarily close" form.**
+
+*Informal claim.* In a world of finite total size whose rule preserves size, almost every state
+comes back as close as you like to itself, infinitely often.
+
+*How the statement matches.* `U ∈ 𝓝 x` says `U` is a neighbourhood of `x`: it contains every
+state close enough to `x`. The conclusion holds for all of them at once, for almost every `x`.
+
+*Where it is narrower.* The space must have a countable basis of open sets (true of every space in
+this project), and the open sets must be measurable.
+
+*Source.* Wrapped from Mathlib. -/
+theorem poincare_recurrence_nhds {X : Type*} [TopologicalSpace X] [SecondCountableTopology X]
+    [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
+    {f : X → X} (hf : MeasurePreserving f μ μ) :
+    ∀ᵐ x ∂μ, ∀ U ∈ 𝓝 x, ∃ᶠ n in atTop, f^[n] x ∈ U :=
+  hf.conservative.ae_frequently_mem_of_mem_nhds
 
 /-- A region of positive size really does contain a state that keeps returning. -/
 theorem poincare_recurrence_exists {X : Type*} [MeasurableSpace X] {μ : Measure X}

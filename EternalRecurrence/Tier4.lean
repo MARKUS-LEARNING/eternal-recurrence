@@ -289,8 +289,8 @@ with probability 1.
 probability 1", and `∃ᶠ n in atTop` means "for infinitely many times `n`". The set of exceptional
 histories does not depend on the state `j`. The starting state may be random or fixed.
 
-*Where it is narrower.* Single states recur, but the *order* of events need not. Unlike
-Nietzsche's loop, history is not periodic. -/
+*Where it is narrower.* Single states recur, but the *order* of events need not, so history
+need not be periodic. It can be: `swap_chain_periodic` gives an irreducible chain that is. -/
 theorem markov_recurrence (hP : P ∈ Matrix.rowStochastic ℝ S) (hirr : P.IsIrreducible)
     (hX : IsMarkovChain P X μ) :
     ∀ᵐ ω ∂μ, ∀ j, ∃ᶠ n in atTop, X n ω = j := by
@@ -301,6 +301,62 @@ theorem markov_recurrence (hP : P ∈ Matrix.rowStochastic ℝ S) (hirr : P.IsIr
   refine frequently_atTop.2 fun n => ?_
   obtain ⟨m, hm⟩ := not_forall.1 (hω n)
   exact ⟨n + 1 + m, by omega, not_not.1 hm⟩
+
+/-! ## Chance does not rule out a loop
+
+A table of odds may give some transitions probability `1`. Then chance does no work, and the
+chain can be exactly periodic, like Nietzsche's world. -/
+
+omit [MeasurableSingletonClass S] in
+/-- A transition of probability `0` never happens. -/
+theorem step_null (hX : IsMarkovChain P X μ) {i j : S} (hij : P i j = 0) (n : ℕ) :
+    μ {ω | X n ω = i ∧ X (n + 1) ω = j} = 0 := by
+  let ext (g : Fin (n + 1) → S) : ℕ → S := fun k => if hk : k < n + 1 then g ⟨k, hk⟩ else i
+  have hcover : {ω | X n ω = i ∧ X (n + 1) ω = j} ⊆ ⋃ g : Fin (n + 1) → S,
+      (Past X n (ext g) ∩ {ω | X (n + 1) ω = j}) ∩ {ω | X n ω = i} := by
+    intro ω hω
+    refine Set.mem_iUnion.2 ⟨fun k => X k ω, ⟨⟨fun k hk => ?_, hω.2⟩, hω.1⟩⟩
+    simp only [ext, dite_eq_left (Nat.lt_succ_of_le hk)]
+  refine measure_mono_null hcover (measure_iUnion_null fun g => ?_)
+  by_cases hg : ext g n = i
+  · refine measure_mono_null Set.inter_subset_left ?_
+    rw [← measureReal_eq_zero_iff, hX.step, hg, hij, mul_zero]
+  · refine measure_mono_null (fun ω hω => ?_) measure_empty
+    exact hg ((hω.1.1 n le_rfl).symm.trans hω.2)
+
+/-- The table "always switch": from either of two states, go to the other. -/
+def swapTable : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 1, 0]
+
+theorem swapTable_mem_rowStochastic : swapTable ∈ Matrix.rowStochastic ℝ (Fin 2) := by
+  rw [Matrix.mem_rowStochastic_iff_sum]
+  refine ⟨fun i j => ?_, fun i => ?_⟩
+  · fin_cases i <;> fin_cases j <;> simp [swapTable]
+  · fin_cases i <;> simp [swapTable, Fin.sum_univ_two]
+
+theorem swapTable_isIrreducible : swapTable.IsIrreducible := by
+  rw [Matrix.isIrreducible_iff_exists_pow_pos swapTable_mem_rowStochastic.1]
+  intro i j
+  fin_cases i <;> fin_cases j
+  · exact ⟨2, by norm_num, by simp [swapTable, sq, Matrix.mul_apply, Fin.sum_univ_two]⟩
+  · exact ⟨1, by norm_num, by simp [swapTable]⟩
+  · exact ⟨1, by norm_num, by simp [swapTable]⟩
+  · exact ⟨2, by norm_num, by simp [swapTable, sq, Matrix.mul_apply, Fin.sum_univ_two]⟩
+
+/-- **An irreducible chain with a perfectly periodic history.** Every chain that follows
+`swapTable` repeats with period `2`, with probability `1`. So `markov_recurrence` cannot promise
+that history is aperiodic. -/
+theorem swap_chain_periodic {X : ℕ → Ω → Fin 2} (hX : IsMarkovChain swapTable X μ) :
+    ∀ᵐ ω ∂μ, ∀ n, X (n + 2) ω = X n ω := by
+  have hmove : ∀ m, ∀ᵐ ω ∂μ, X (m + 1) ω ≠ X m ω := by
+    intro m
+    have hnull : μ (⋃ i : Fin 2, {ω | X m ω = i ∧ X (m + 1) ω = i}) = 0 :=
+      measure_iUnion_null fun i => step_null hX (by fin_cases i <;> rfl) m
+    filter_upwards [measure_eq_zero_iff_ae_notMem.1 hnull] with ω hω h
+    exact hω (Set.mem_iUnion.2 ⟨X m ω, rfl, h⟩)
+  refine ae_all_iff.2 fun n => ?_
+  filter_upwards [hmove n, hmove (n + 1)] with ω h1 h2
+  have key : ∀ a b c : Fin 2, b ≠ a → c ≠ b → c = a := by decide
+  exact key _ _ _ h1 h2
 
 /-! ## Such worlds exist -/
 

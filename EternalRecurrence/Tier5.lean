@@ -12,10 +12,11 @@ In quantum mechanics the state of a system is a vector `ψ`, and time acts on it
 units where `ħ = 1`. Bocchieri and Loinger (1957) showed that when the energy levels are
 discrete, the state returns arbitrarily close to where it began.
 
-This file proves the case of a finite-dimensional state space. Each energy level is then a wheel
-turning at its own speed, and the argument is Simmel's machine once more: finitely many wheels
-always nearly realign. See `docs/QuantumRecurrence.md` for the story in words, and for what the
-1957 theorem covers beyond this.
+This file proves the case of a finite-dimensional state space. Physically, each energy level is a
+wheel turning at its own speed, so this is Simmel's machine once more (see
+`docs/QuantumRecurrence.md`). The proof takes a shorter route: the evolution operators are
+unitary, the unitary operators form a compact group, and in a compact group the powers of any
+element come back near the identity infinitely often.
 -/
 
 namespace EternalRecurrence

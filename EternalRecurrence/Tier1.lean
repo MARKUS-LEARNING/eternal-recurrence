@@ -9,7 +9,7 @@ import EternalRecurrence.Tier0
 Tier 0 worked with the concrete state space `Fin n`. Here the states can be any
 finite type `α`, and the results say exactly *what shape* a history has:
 
-* in general it looks like the Greek letter ρ: a tail that is walked once, then a loop
+* in general it looks like the Greek letter ρ: a tail whose moments never return, then a loop
   that is walked forever (`eternal_recurrence_fintype`);
 * if the rule is a bijection there is no tail, and *this very moment* returns
   (`this_very_moment_returns`);
@@ -30,8 +30,8 @@ theorem orbit_eq_iterate {α : Type} (f : α → α) (s : α) (t : ℕ) : orbit 
   | zero => rfl
   | succ t ih => rw [iterate_succ_apply', ← ih]; rfl
 
-/-- The pigeonhole step: among the moments `0, 1, …, card α` two show the same state. -/
-theorem exists_first_repeat [Fintype α] (f : α → α) (s : α) :
+/-- The pigeonhole step: among the moments `0, 1, …, card α` some two show the same state. -/
+theorem exists_repeat [Fintype α] (f : α → α) (s : α) :
     ∃ i j, i < j ∧ j ≤ Fintype.card α ∧ f^[i] s = f^[j] s := by
   obtain ⟨i, j, hne, he⟩ := Fintype.exists_ne_map_eq_of_card_lt
     (fun t : Fin (Fintype.card α + 1) => f^[t] s) (by simp)
@@ -41,41 +41,77 @@ theorem exists_first_repeat [Fintype α] (f : α → α) (s : α) :
 
 /-- **Eternal recurrence in any finite deterministic world, with the exact shape of history.**
 
-*Informal claim.* A world with finitely many states and a fixed rule eventually runs around
-one loop forever, and the loop has at most as many steps as there are states.
+*Informal claim.* A world with finitely many states and a fixed rule first runs through a tail of
+moments that never come back, then around one loop forever. Tail and loop together take at most
+as many steps as there are states.
 
-*How the statement matches.* There is a time `N` (the end of the tail) and a period `p > 0`,
-with `N + p ≤ card α`, such that two moments `a, b ≥ N` show the same state **exactly when**
-they differ by a multiple of `p`. Read right to left, every late moment returns after each
-multiple of `p`. Read left to right, those are the *only* returns, so any later return time is
-divisible by `p`.
+*How the statement matches.* `N` is the length of the tail and `p > 0` the length of the loop.
+1. Two moments `a, b ≥ N` show the same state **exactly when** they differ by a multiple of `p`.
+   Read right to left: every late moment returns after each multiple of `p`. Read left to right:
+   those are the *only* returns, so every later return time is divisible by `p`.
+2. A moment `a < N` shows a state seen at no other moment, before or after.
+3. `N + p ≤ card α`.
 
-*Where it is narrower.* Moments before `N` are not claimed to return; see
-`transient_never_returns` for why they cannot be. -/
+Part 2 makes `N` the true tail length, the smallest that works, and not just some time after
+which the loop has begun. -/
 theorem eternal_recurrence_fintype [Fintype α] (f : α → α) (s : α) :
     ∃ N p, 0 < p ∧ N + p ≤ Fintype.card α ∧
-      ∀ a b, N ≤ a → N ≤ b → (f^[a] s = f^[b] s ↔ a ≡ b [MOD p]) := by
-  obtain ⟨i, j, hij, hj, he⟩ := exists_first_repeat f s
-  have hper : IsPeriodicPt f (j - i) (f^[i] s) := by
+      (∀ a b, N ≤ a → N ≤ b → (f^[a] s = f^[b] s ↔ a ≡ b [MOD p])) ∧
+      (∀ a b, a < N → a ≠ b → f^[a] s ≠ f^[b] s) := by
+  classical
+  -- Some moment lies on a loop, by pigeonhole. Let `N` be the first such moment.
+  have hex : ∃ n, f^[n] s ∈ periodicPts f := by
+    obtain ⟨i, j, hij, -, he⟩ := exists_repeat f s
+    refine ⟨i, j - i, by omega, ?_⟩
     rw [IsPeriodicPt, IsFixedPt, ← iterate_add_apply, Nat.sub_add_cancel hij.le]
     exact he.symm
-  refine ⟨i, minimalPeriod f (f^[i] s), hper.minimalPeriod_pos (by omega), ?_, ?_⟩
-  · have := hper.minimalPeriod_le (by omega)
-    omega
-  · intro a b ha hb
+  set N := Nat.find hex
+  have hN : f^[N] s ∈ periodicPts f := Nat.find_spec hex
+  set p := minimalPeriod f (f^[N] s)
+  have hp : 0 < p := minimalPeriod_pos_of_mem_periodicPts hN
+  -- Late moments: equal exactly when congruent mod `p`.
+  have late : ∀ a b, N ≤ a → N ≤ b → (f^[a] s = f^[b] s ↔ a ≡ b [MOD p]) := by
+    intro a b ha hb
     obtain ⟨a, rfl⟩ := Nat.exists_eq_add_of_le ha
     obtain ⟨b, rfl⟩ := Nat.exists_eq_add_of_le hb
-    have hpos := hper.minimalPeriod_pos (by omega)
-    rw [Nat.add_comm i a, Nat.add_comm i b, iterate_add_apply, iterate_add_apply,
+    rw [Nat.add_comm N a, Nat.add_comm N b, iterate_add_apply, iterate_add_apply,
       ← iterate_mod_minimalPeriod_eq, ← iterate_mod_minimalPeriod_eq (n := b),
-      iterate_eq_iterate_iff_of_lt_minimalPeriod (Nat.mod_lt _ hpos) (Nat.mod_lt _ hpos)]
-    exact ⟨fun h => Nat.ModEq.add_right i h, fun h => Nat.ModEq.add_right_cancel' i h⟩
+      iterate_eq_iterate_iff_of_lt_minimalPeriod (Nat.mod_lt _ hp) (Nat.mod_lt _ hp)]
+    exact ⟨fun h => Nat.ModEq.add_right N h, fun h => Nat.ModEq.add_right_cancel' N h⟩
+  -- Early moments: a repeat would put an earlier moment on a loop.
+  have early : ∀ a b, a < N → a ≠ b → f^[a] s ≠ f^[b] s := by
+    intro a b ha hab he
+    have onloop : ∀ x y, x < y → f^[x] s = f^[y] s → f^[x] s ∈ periodicPts f := by
+      intro x y hxy hxy'
+      refine ⟨y - x, by omega, ?_⟩
+      rw [IsPeriodicPt, IsFixedPt, ← iterate_add_apply, Nat.sub_add_cancel hxy.le]
+      exact hxy'.symm
+    rcases lt_or_gt_of_ne hab with h | h
+    · exact Nat.find_min hex ha (onloop a b h he)
+    · exact Nat.find_min hex (h.trans ha) (onloop b a h he.symm)
+  refine ⟨N, p, hp, ?_, late, early⟩
+  -- The first `N + p` moments are all different, so there are at least `N + p` states.
+  have hinj : Function.Injective (fun t : Fin (N + p) => f^[t] s) := by
+    intro x y hxy
+    by_contra hne
+    have hne' : (x : ℕ) ≠ y := fun h => hne (Fin.ext h)
+    by_cases hx : (x : ℕ) < N
+    · exact early x y hx hne' hxy
+    by_cases hy : (y : ℕ) < N
+    · exact early y x hy hne'.symm hxy.symm
+    have hmod := (late x y (by omega) (by omega)).1 hxy
+    have hx' := x.isLt; have hy' := y.isLt
+    have h1 : (x - N) + N ≡ (y - N) + N [MOD p] := by
+      rwa [Nat.sub_add_cancel (by omega), Nat.sub_add_cancel (by omega)]
+    have h2 := Nat.ModEq.eq_of_lt_of_lt (Nat.ModEq.add_right_cancel' N h1) (by omega) (by omega)
+    omega
+  simpa using Fintype.card_le_of_injective _ hinj
 
 /-- The weaker, more familiar form: from some time on, every moment recurs after
 `p, 2p, 3p, …` ticks. This is Tier 0's `eternal_recurrence` for an arbitrary finite type. -/
 theorem eternal_recurrence_forever [Fintype α] (f : α → α) (s : α) :
     ∃ N p, 0 < p ∧ N + p ≤ Fintype.card α ∧ ∀ m, N ≤ m → ∀ r, f^[m + r * p] s = f^[m] s := by
-  obtain ⟨N, p, hp, hle, h⟩ := eternal_recurrence_fintype f s
+  obtain ⟨N, p, hp, hle, h, -⟩ := eternal_recurrence_fintype f s
   exact ⟨N, p, hp, hle, fun m hm r => (h _ _ (by omega) hm).2 (by simp [Nat.ModEq])⟩
 
 /-- **"This very moment returns."**
