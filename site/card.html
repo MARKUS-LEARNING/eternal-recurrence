@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Source of og.png, the 1200 × 630 social card. Regenerate with:
+     firefox --headless --window-size=1200,630 --screenshot site/og.png file://$PWD/site/card.html -->
+<html lang="en"><head><meta charset="utf-8"><style>
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #EDEBE6; color: #2A2A2A; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.wrap { position: absolute; inset: 0 0 96px 0; padding: 56px 80px 0; display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; }
+.eyebrow { font: 600 20px "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #6E6C68; margin-bottom: 22px; }
+h1 { font-size: 66px; line-height: 1.04; letter-spacing: -.02em; margin: 0 0 28px; }
+.lines { display: grid; gap: 10px; font-size: 25px; }
+.lines div { display: flex; gap: 14px; align-items: center; }
+.lines i { width: 14px; height: 14px; border-radius: 3px; background: #E8601C; flex: none; }
+.foot { position: absolute; left: 80px; right: 80px; bottom: 40px; display: flex; justify-content: space-between; font: 18px "SF Mono", Menlo, monospace; white-space: nowrap; color: #6E6C68; border-top: 2px solid #D6D3CD; padding-top: 18px; }
+</style></head><body><div class="wrap">
+<div>
+  <div class="eyebrow">Nietzsche · notebooks of 1881</div>
+  <h1>Eternal recurrence, checked in Lean</h1>
+  <div class="lines">
+    <div><i></i>The logic is valid.</div>
+    <div><i></i>Each of the six premises is needed.</div>
+    <div><i></i>"Every possible state occurs" does not follow.</div>
+  </div>
+</div>
+<svg viewBox="0 0 240 240" width="300" height="300">
+  <circle cx="120" cy="120" r="92" fill="none" stroke="#D6D3CD" stroke-width="3"/>
+  <g id="dots"></g>
+  <text x="120" y="116" text-anchor="middle" font-size="15" fill="#6E6C68">one period</text>
+  <text x="120" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#2A2A2A">and again</text>
+</svg>
+</div>
+<div class="foot"><span>Lean 4 · Mathlib · every step machine-checked</span><span>markus-learning.github.io/eternal-recurrence</span></div>
+<script>
+const g = document.getElementById('dots');
+for (let i = 0; i < 12; i++) {
+  const a = -Math.PI / 2 + i * Math.PI / 6;
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', 120 + 92 * Math.cos(a)); c.setAttribute('cy', 120 + 92 * Math.sin(a)); c.setAttribute('r', 10);
+  c.setAttribute('fill', i === 4 ? '#E8601C' : '#F6F5F2'); c.setAttribute('stroke', i === 4 ? '#E8601C' : '#2A2A2A'); c.setAttribute('stroke-width', 2.5);
+  g.appendChild(c);
+}
+</script></body></html>

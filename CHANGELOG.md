@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **A guided abstract on GitHub Pages** (`site/`). A visual, interactive tour of the project: the premise switchboard (every combination of the six premises, each answer named by its theorem), a finite world's loop, the autonomy countermodel, possible, admissible and actual states, Simmel's wheels with Poincaré's near returns, the sampled oscillator, clock time and equilibrium, the claim register, and the checks. The page reads the claim register and the axiom report from the repository at build time, loads nothing from other sites, and its German quotations are covered by `scripts/check_quotes.py`. `og.png` is the social card, rendered from `site/card.html`.
+
 - **PR F: premise 2 and continuous paths.** Corrections from an outside review.
   - `finite_admissible_world_cannot_flow`: the continuous-time result stated on premise 2 as the model states it, finitely many arrangements at the world's force, for a history that keeps that force. `finite_world_cannot_flow` assumed a finite state space, which is stronger; the earlier wording, that finitely many separate arrangements rule out continuous change, did not follow from premise 2 alone.
   - `finite_level_in_flowing_space`: one level of the force finite, another infinite, and a world flowing at the infinite level. Premise 2 is weaker than a finite state space.

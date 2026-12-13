@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eternal Recurrence, checked in Lean</title>
+<meta name="description" content="Nietzsche's 1881 notebook argument for eternal recurrence, each premise only as strong as his own words, checked step by step in Lean 4: what follows, what each premise does, and what Lean cannot settle.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://markus-learning.github.io/eternal-recurrence/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eternal Recurrence, checked in Lean">
+<meta property="og:title" content="Eternal Recurrence, checked in Lean">
+<meta property="og:description" content="Nietzsche's 1881 argument, checked step by step in Lean 4. The logic is valid, each of the six premises is needed, and his claim that every possible state must occur does not follow.">
+<meta property="og:url" content="https://markus-learning.github.io/eternal-recurrence/">
+<meta property="og:image" content="https://markus-learning.github.io/eternal-recurrence/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eternal Recurrence, checked in Lean: a ring of states with one lit, the six premises, and the line: the logic is valid; each premise is needed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eternal Recurrence, checked in Lean">
+<meta name="twitter:description" content="Nietzsche's 1881 argument, checked step by step in Lean 4. The logic is valid, each of the six premises is needed, and his claim that every possible state must occur does not follow.">
+<meta name="twitter:image" content="https://markus-learning.github.io/eternal-recurrence/og.png">
+<meta name="twitter:image:alt" content="Eternal Recurrence, checked in Lean: a ring of states with one lit, the six premises, and the line: the logic is valid; each premise is needed.">
+<style>
+:root {
+  --bg: #EDEBE6; --surface: #F6F5F2; --panel: #C9C7C2; --ink: #2A2A2A; --muted: #6E6C68;
+  --line: #D6D3CD; --accent: #E8601C; --r: 10px; --u: 8px;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --amber: #FFB000; --amber-bg: #140D05; --amber-dim: #A86F00;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+code, .mono { font-family: var(--mono); font-size: .86em; }
+code { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; overflow-wrap: break-word; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.01em; line-height: 1.15; margin: 0; }
+p { margin: 0 0 calc(var(--u) * 2); }
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+[hidden] { display: none !important; }
+
+/* Layout: a rail of numbered stations beside the main column */
+.page { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: calc(var(--u) * 5); max-width: 1160px; margin: 0 auto; padding: 0 calc(var(--u) * 3); }
+.rail { position: sticky; top: 0; align-self: start; height: 100vh; padding: calc(var(--u) * 4) 0; display: flex; flex-direction: column; gap: calc(var(--u) * 3); }
+.wordmark { font-weight: 700; font-size: 15px; letter-spacing: .01em; text-decoration: none; display: flex; align-items: center; gap: var(--u); }
+.wordmark svg { flex: none; }
+.rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.rail a.st-link { display: grid; grid-template-columns: 28px 1fr; gap: var(--u); padding: 6px var(--u); border-radius: var(--r); text-decoration: none; font-size: 14px; color: var(--muted); }
+.rail a.st-link .n { font-family: var(--mono); font-size: 12px; padding-top: 2px; }
+.rail a.st-link[aria-current="true"] { background: var(--surface); color: var(--ink); }
+.rail a.st-link[aria-current="true"] .n { color: var(--accent); }
+.rail .rail-foot { margin-top: auto; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+main { padding: calc(var(--u) * 4) 0 calc(var(--u) * 10); min-width: 0; }
+
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; gap: 0; padding: 0; }
+  .rail { position: sticky; top: 0; z-index: 10; height: auto; flex-direction: row; align-items: center; gap: var(--u); padding: var(--u) calc(var(--u) * 2); background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .wordmark span, .rail .rail-foot, .rail a.st-link .t { display: none; }
+  .rail ol { flex-direction: row; }
+  .rail a.st-link { grid-template-columns: auto; padding: 6px 10px; }
+  main { padding: calc(var(--u) * 3) calc(var(--u) * 2) calc(var(--u) * 8); }
+}
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: calc(var(--u) * 4); align-items: center; padding: calc(var(--u) * 4) 0 calc(var(--u) * 6); border-bottom: 1px solid var(--line); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: calc(var(--u) * 2); }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); margin-bottom: calc(var(--u) * 3); }
+.lede { font-size: 19px; line-height: 1.5; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--u); margin: calc(var(--u) * 3) 0; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: calc(var(--u) * 1.5) calc(var(--u) * 2); }
+.fact b { display: block; font-size: 15px; margin-bottom: 2px; }
+.fact span { font-size: 13px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--u); }
+.btn { display: inline-flex; align-items: center; gap: var(--u); font: 600 14px var(--font); padding: 10px 16px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { color: #fff; filter: brightness(1.05); }
+.btn:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hero-fig { width: 100%; max-width: 280px; justify-self: center; }
+.hero-fig figcaption { font-size: 13px; color: var(--muted); text-align: center; margin-top: var(--u); }
+@media (max-width: 700px) { .hero { grid-template-columns: minmax(0, 1fr); padding-top: 8px; } .hero-fig { max-width: 190px; } .facts { grid-template-columns: 1fr; } .lede { font-size: 17px; } }
+
+/* Stations */
+.station { padding: calc(var(--u) * 7) 0 calc(var(--u) * 2); border-bottom: 1px solid var(--line); }
+.station:last-of-type { border-bottom: 0; }
+.st-head { display: flex; align-items: baseline; gap: calc(var(--u) * 2); margin-bottom: calc(var(--u) * 2); }
+.st-head .n { font-family: var(--mono); font-size: 14px; color: var(--accent); flex: none; }
+.st-head h2 { font-size: clamp(24px, 3.4vw, 32px); }
+.st-intro { font-size: 17px; max-width: 68ch; }
+.prose { max-width: 68ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: calc(var(--u) * 2.5); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 2); }
+@media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.field { background: var(--panel); border-radius: var(--r); padding: var(--u); box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
+.controls { display: flex; flex-wrap: wrap; gap: var(--u); align-items: center; margin: calc(var(--u) * 1.5) 0; }
+.seg { display: inline-flex; flex-wrap: wrap; background: var(--panel); border-radius: var(--r); padding: 3px; gap: 3px; box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
+.seg button { font: 600 13px var(--font); border: 0; background: transparent; color: var(--ink); padding: 7px 11px; border-radius: 8px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 1px rgba(0,0,0,.1); }
+.seg button[aria-pressed="true"]::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: 6px; vertical-align: 1px; }
+label.range { display: inline-flex; align-items: center; gap: var(--u); font-size: 14px; }
+input[type="range"] { accent-color: var(--accent); }
+
+/* Status vocabulary */
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 2px 9px 2px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); box-sizing: border-box; flex: none; }
+.status.direct::before { background: var(--ink); }
+.status.inference::before { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.status.formal::before { background: transparent; }
+.status.proved::before { background: var(--accent); border-color: var(--accent); border-radius: 2px; }
+.status.physical::before { border-radius: 2px; transform: rotate(45deg); width: 8px; height: 8px; background: var(--muted); border-color: var(--muted); }
+.status.open::before { border-style: dashed; }
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--u) calc(var(--u) * 2); margin: calc(var(--u) * 2) 0 0; padding: 0; list-style: none; }
+.legend li { font-size: 14px; color: var(--muted); }
+.legend li .status { margin-bottom: 4px; }
+
+/* Switchboard */
+.board { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: calc(var(--u) * 2); margin-top: calc(var(--u) * 3); }
+@media (max-width: 900px) { .board { grid-template-columns: minmax(0, 1fr); } }
+.premises { display: flex; flex-direction: column; gap: 4px; }
+.prem { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: calc(var(--u) * 1.5); align-items: center; background: var(--surface); border-radius: 8px; padding: 10px 12px; }
+.prem .pname { font-size: 15px; line-height: 1.3; }
+.prem .pname small { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.prem .why { font: 600 12.5px var(--font); border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 5px 9px; cursor: pointer; color: var(--ink); white-space: nowrap; }
+.prem .why[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.switch { position: relative; width: 46px; height: 26px; border-radius: 13px; border: 0; background: #A9A6A0; cursor: pointer; flex: none; transition: background .15s; box-shadow: inset 0 1px 2px rgba(0,0,0,.25); }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .15s; }
+.switch[aria-checked="true"] { background: var(--ink); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); }
+.quote { margin: 4px 0 6px; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 8px 8px 0; font-size: 14.5px; }
+.quote .de { font-style: italic; margin-bottom: 6px; }
+.quote .en { color: var(--muted); margin-bottom: 8px; }
+.quote .src { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.out { display: flex; flex-direction: column; gap: var(--u); }
+.lamp { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+.lamp .bulb { width: 22px; height: 22px; border-radius: 50%; background: #CFCCC6; box-shadow: inset 0 1px 2px rgba(0,0,0,.25); margin-top: 1px; transition: background .2s, box-shadow .2s; }
+.lamp.on .bulb { background: var(--accent); box-shadow: 0 0 0 4px rgba(232,96,28,.18); }
+.lamp h3 { font-size: 16px; margin-bottom: 2px; }
+.lamp .verdict { font-weight: 600; font-size: 14px; }
+.lamp p { font-size: 14px; margin: 4px 0 0; color: var(--muted); }
+.board-foot { display: flex; flex-wrap: wrap; gap: var(--u); align-items: center; margin-top: var(--u); font-size: 13px; color: var(--muted); }
+.mini { font: 600 12.5px var(--font); border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 10px; cursor: pointer; color: var(--ink); }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.c { text-align: center; font-size: 16px; }
+td.yes { color: var(--ink); } td.no { color: var(--accent); }
+.reg td:first-child { white-space: nowrap; }
+.reg td:first-child code { white-space: nowrap; }
+.reg tr.sec td { background: var(--bg); font-weight: 700; font-size: 13px; }
+
+/* Figures */
+figure { margin: 0; }
+.figcap { font-size: 13.5px; color: var(--muted); margin-top: var(--u); }
+.readout { font-family: var(--mono); font-size: 13px; display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; padding: 12px 14px; background: var(--surface); border: 1px dashed var(--panel); border-radius: var(--r); margin-top: var(--u); }
+.readout dt { color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-size: 11.5px; padding-top: 2px; }
+.readout dd { margin: 0; text-align: right; }
+svg text { font-family: var(--font); }
+canvas { display: block; width: 100%; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.strip { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 3px; margin: calc(var(--u) * 2) 0 4px; }
+.cell { aspect-ratio: 1; border-radius: 6px; display: grid; place-items: center; font: 600 14px var(--mono); background: var(--surface); border: 1px solid var(--line); position: relative; transition: outline-color .2s; outline: 2px solid transparent; outline-offset: 1px; }
+.cell.s1 { background: var(--panel); border-color: var(--panel); }
+.cell.s2 { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.cell.hl { outline-color: var(--accent); }
+.strip-axis { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 3px; font: 11px var(--mono); color: var(--muted); text-align: center; }
+.callout { margin-top: var(--u); font-size: 14.5px; padding: 12px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+
+/* Two notes from the notebooks */
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: calc(var(--u) * 2); align-items: stretch; margin-top: calc(var(--u) * 2); }
+.versus .vs { align-self: center; font: 700 13px var(--mono); color: var(--accent); }
+@media (max-width: 700px) { .versus { grid-template-columns: minmax(0, 1fr); } .versus .vs { justify-self: center; } }
+
+/* Amber terminal: the one place this page shows what the machine said */
+.terminal { background: var(--amber-bg); color: var(--amber); border-radius: var(--r); padding: 18px 20px; font: 13px/1.6 var(--mono); text-shadow: 0 0 6px rgba(255,176,0,.35); overflow-x: auto; }
+.terminal .dim { color: var(--amber-dim); }
+.terminal .bar { background: var(--amber); color: var(--amber-bg); text-shadow: none; padding: 0 6px; margin: -18px -20px 12px; padding: 6px 20px; border-radius: var(--r) var(--r) 0 0; font-weight: 700; letter-spacing: .06em; font-size: 11.5px; }
+.terminal pre { margin: 0; white-space: pre-wrap; }
+.checks { list-style: none; padding: 0; margin: calc(var(--u) * 2) 0 0; display: grid; gap: var(--u); }
+.checks li { display: grid; grid-template-columns: 22px 1fr; gap: var(--u); font-size: 15px; }
+.checks li::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--accent); margin-top: 7px; }
+.search { font: 15px var(--font); padding: 9px 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); width: min(100%, 320px); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { cursor: pointer; }
+.chips button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.cite { font: 13px/1.5 var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; white-space: pre-wrap; overflow-x: auto; margin: 0; }
+footer.colophon { margin-top: calc(var(--u) * 6); padding-top: calc(var(--u) * 3); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+noscript p { padding: 12px; background: var(--surface); border-radius: var(--r); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="rail" aria-label="Guide">
+  <a class="wordmark" href="#top" aria-label="Eternal Recurrence, checked in Lean: top">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="3" r="3" fill="#E8601C"/></svg>
+    <span>eternal recurrence</span>
+  </a>
+  <ol>
+    <li><a class="st-link" href="#argument"><span class="n">01</span><span class="t">The argument</span></a></li>
+    <li><a class="st-link" href="#loop"><span class="n">02</span><span class="t">Why a finite world loops</span></a></li>
+    <li><a class="st-link" href="#law"><span class="n">03</span><span class="t">Autonomy, not determinism</span></a></li>
+    <li><a class="st-link" href="#possible"><span class="n">04</span><span class="t">Possible, admissible, actual</span></a></li>
+    <li><a class="st-link" href="#simmel"><span class="n">05</span><span class="t">Simmel's wheels</span></a></li>
+    <li><a class="st-link" href="#oscillator"><span class="n">06</span><span class="t">A spring that recurs</span></a></li>
+    <li><a class="st-link" href="#time"><span class="n">07</span><span class="t">Clock time and rest</span></a></li>
+    <li><a class="st-link" href="#status"><span class="n">08</span><span class="t">How strong is each claim</span></a></li>
+    <li><a class="st-link" href="#checked"><span class="n">09</span><span class="t">How it is checked</span></a></li>
+    <li><a class="st-link" href="#limits"><span class="n">10</span><span class="t">What Lean cannot settle</span></a></li>
+  </ol>
+  <div class="rail-foot">
+    <a href="https://github.com/MARKUS-LEARNING/eternal-recurrence">Source on GitHub</a>
+    <a href="https://doi.org/10.5281/zenodo.25139608">DOI 10.5281/zenodo.25139608</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Lean 4 · Mathlib · notebooks of 1881–1888</div>
+    <h1>Eternal recurrence, checked in Lean</h1>
+    <p class="lede">In 1881 Friedrich Nietzsche wrote down an argument that everything that happens will happen again, forever. This project states that argument in Lean 4, a language in which a computer checks every step of a proof. Each premise is only as strong as his own words. Where one of his inferences fails, the project says so instead of changing his premises.</p>
+    <div class="facts">
+      <div class="fact"><b>The logic is valid.</b><span>Six premises give a great year, returns without end, and a world that never rests.</span></div>
+      <div class="fact"><b>Each premise is needed.</b><span>Drop any one, and a world exists where part of the conclusion fails.</span></div>
+      <div class="fact"><b>One claim fails.</b><span>That every <em>possible</em> state must occur does not follow from the six.</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#argument">Start the guide</a>
+      <a class="btn" href="https://github.com/MARKUS-LEARNING/eternal-recurrence">Read the proofs</a>
+    </div>
+  </div>
+  <figure class="hero-fig">
+    <svg id="heroRing" viewBox="0 0 240 240" role="img" aria-label="Twelve states on a ring; a lit marker steps from each to the next and comes round again."></svg>
+    <figcaption>Finitely many states, one law, no beginning: the world runs round one loop.</figcaption>
+  </figure>
+</header>
+
+<noscript><p>The figures and switches on this page need JavaScript. Everything they show is also stated in the text and in the <a href="https://github.com/MARKUS-LEARNING/eternal-recurrence">repository</a>.</p></noscript>
+
+<!-- 01 -->
+<section class="station" id="argument" aria-labelledby="h-argument">
+  <div class="st-head"><span class="n">01</span><h2 id="h-argument">The argument, premise by premise</h2></div>
+  <p class="st-intro">Nietzsche's notebooks give six premises. The conclusion has three parts: a <b>great year</b>, one period that brings every moment back; <b>returns forever</b>, each moment coming back after any time you name; and <b>never at rest</b>. Switch premises off to see which parts still follow. Each answer is a theorem: a proof for every world, or a world where the other premises hold and the part fails.</p>
+
+  <div class="board">
+    <div>
+      <div class="field premises" id="premises" role="group" aria-label="The six premises"></div>
+      <div class="board-foot"><button class="mini" id="allOn" type="button">All six on</button><span>"Why" shows his words and how strongly they support the premise.</span></div>
+      <div id="quotes">
+        <div class="quote" data-for="P1" hidden>
+          <div class="de" lang="de">"Das Maaß der All-Kraft ist bestimmt, nichts „Unendliches“: hüten wir uns vor solchen Ausschweifungen des Begriffs!"</div>
+          <div class="en">The measure of the all-force is determinate, nothing "infinite": let us beware of such excesses of the concept!</div>
+          <div class="src">11[202] · <span class="status direct">Direct textual statement</span></div>
+        </div>
+        <div class="quote" data-for="P2" hidden>
+          <div class="de" lang="de">"Folglich ist die Zahl der Lagen Veränderungen Combinationen und Entwicklungen dieser Kraft, zwar ungeheuer groß und praktisch „unermeßlich“, aber jedenfalls auch bestimmt und nicht unendlich."</div>
+          <div class="en">Consequently the number of positions, changes, combinations and developments of this force is, though enormously large and practically "immeasurable", in any case also determinate and not infinite.</div>
+          <div class="src">11[202] · <span class="status direct">Direct textual statement</span> His "consequently", deriving it from premise 1, is not valid: a fixed quantity can be arranged in infinitely many ways (<code>needs_finite_arrangements</code>).</div>
+        </div>
+        <div class="quote" data-for="P3" hidden>
+          <div class="de" lang="de">"bis diesen Augenblick ist schon eine Unendlichkeit abgelaufen"</div>
+          <div class="en">Up to this moment an infinity has already elapsed.</div>
+          <div class="src">11[202] · <span class="status direct">Direct textual statement</span></div>
+        </div>
+        <div class="quote" data-for="P4" hidden>
+          <div class="de" lang="de">"ebenso daß er ein zweites drittes Mal da sein wird — unzählige Male, vorwärts"</div>
+          <div class="en">Likewise that it will be here a second, a third time, countless times, forwards.</div>
+          <div class="src">11[245] · <span class="status inference">Textual inference</span></div>
+        </div>
+        <div class="quote" data-for="P5" hidden>
+          <div class="de" lang="de">"Und wenn dieser augenblickliche Zustand da war, dann auch der, der ihn gebar und dessen Vorzustand zurück"</div>
+          <div class="en">And if this present state was here, then so was the one that gave birth to it, and its prior state, back.</div>
+          <div class="src">11[245] · Necessary succession: <span class="status direct">Direct textual statement</span> That the law is the same at every moment: <span class="status formal">Formal assumption</span> Whether he meant to exclude laws that depend on time: <span class="status open">Open problem</span></div>
+        </div>
+        <div class="quote" data-for="P6" hidden>
+          <div class="de" lang="de">"Wäre ein Gleichgewicht der Kraft irgendwann einmal erreicht worden, so dauerte es noch: also ist es nie eingetreten. Der augenblickliche Zustand widerspricht der Annahme."</div>
+          <div class="en">Had an equilibrium of force ever been reached, it would still last: so it has never occurred. The present state contradicts the assumption.</div>
+          <div class="src">11[245] · <span class="status inference">Textual inference</span> (equilibrium read as rest)</div>
+        </div>
+      </div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="lamp" id="lamp-GY"><div class="bulb"></div><div><h3>A great year</h3><div class="verdict"></div><p></p></div></div>
+      <div class="lamp" id="lamp-RF"><div class="bulb"></div><div><h3>Returns forever</h3><div class="verdict"></div><p></p></div></div>
+      <div class="lamp" id="lamp-NR"><div class="bulb"></div><div><h3>Never at rest</h3><div class="verdict"></div><p></p></div></div>
+    </div>
+  </div>
+
+  <h3 style="margin: 40px 0 12px; font-size: 18px;">What each premise does</h3>
+  <p class="prose">Drop one premise and ask which parts still follow from the other five. Every cell is a theorem. Because every ✗ world satisfies the five other premises, this settles all 64 combinations of the six.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Premise dropped</th><th>Great year</th><th>Returns forever</th><th>Never at rest</th></tr></thead>
+      <tbody>
+        <tr><td>a fixed quantity of force</td><td class="c no">✗</td><td class="c no">✗</td><td class="c no">✗</td></tr>
+        <tr><td>finitely many arrangements</td><td class="c no">✗</td><td class="c no">✗</td><td class="c no">✗</td></tr>
+        <tr><td>an infinite past</td><td class="c no">✗</td><td class="c no">✗</td><td class="c no">✗</td></tr>
+        <tr><td>an infinite future</td><td class="c yes">✓</td><td class="c no">✗</td><td class="c yes">✓</td></tr>
+        <tr><td>an autonomous law</td><td class="c no">✗</td><td class="c no">✗</td><td class="c no">✗</td></tr>
+        <tr><td>not yet at rest</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">✗</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="figcap">The infinite future does the least work: it is needed only for "returns forever". The great year and the restlessness already follow from the infinite past.</p>
+</section>
+
+<!-- 02 -->
+<section class="station" id="loop" aria-labelledby="h-loop">
+  <div class="st-head"><span class="n">02</span><h2 id="h-loop">Why a finite world must loop</h2></div>
+  <p class="st-intro">Give a world finitely many states and one rule taking each state to the next. Follow it from any start. Sooner or later a state repeats, and from then on the history runs round a loop. Before the loop there may be a tail of states that never come back. The tail and the loop together fit within the number of states.</p>
+  <div class="grid2">
+    <figure>
+      <svg id="loopSvg" viewBox="0 0 360 360" role="img" aria-label="States on a ring with the rule drawn as arrows; the path from the start is highlighted, tail in grey and loop in orange."></svg>
+    </figure>
+    <div>
+      <div class="controls">
+        <label class="range">States <input type="range" id="loopN" min="3" max="14" value="9" aria-describedby="loopNv"> <span id="loopNv" class="mono">9</span></label>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Kind of rule">
+          <button type="button" id="ruleAny" aria-pressed="true">Any rule</button>
+          <button type="button" id="ruleRev" aria-pressed="false">Reversible rule</button>
+        </div>
+        <button class="mini" type="button" id="loopNew">New rule</button>
+        <button class="mini" type="button" id="loopPlay">Step through</button>
+      </div>
+      <dl class="readout" id="loopOut"></dl>
+      <p class="figcap" id="loopNote"></p>
+      <p class="prose" style="font-size: 15px;">Proved in <code>eternal_recurrence</code> (from scratch, core Lean only) and <code>eternal_recurrence_fintype</code>. If the rule is reversible there is no tail: the starting moment itself returns (<code>this_very_moment_returns</code>). Nietzsche's infinite past does the same work. With no first moment there is no tail, so <em>every</em> moment returns.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="station" id="law" aria-labelledby="h-law">
+  <div class="st-head"><span class="n">03</span><h2 id="h-law">Autonomy, not determinism</h2></div>
+  <p class="st-intro">"Each moment fixes the next" can mean two things. A law that may depend on the moment, <code>w(t+1) = F(t, w(t))</code>, fits every single history: each one follows some law of that kind (<code>every_history_has_time_dependent_law</code>). So asking for one rules out no history. The argument needs an <b>autonomous</b> law, <code>w(t+1) = f(w(t))</code>: the same state always has the same successor.</p>
+  <div class="card">
+    <div class="strip" id="strip" aria-label="A history of three states over 17 moments"></div>
+    <div class="strip-axis" id="stripAxis" aria-hidden="true"></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="What to look for">
+        <button type="button" id="showLaw" aria-pressed="false">Look for one law</button>
+        <button type="button" id="showReturn" aria-pressed="false">Look for a return</button>
+      </div>
+    </div>
+    <div class="callout" id="lawNote">This world has three states, a fixed force, finitely many arrangements, all of time, and change at every step. It shows state 2 once, at moment 0, and alternates 0 and 1 everywhere else.</div>
+  </div>
+  <p class="figcap">The world of <code>needs_autonomy</code>. Adding the clock to the state makes any law autonomous, but then no state can come back (<code>autonomy_by_clock_has_infinitely_many_states</code>). A law that depends on time only periodically keeps the great year (<code>great_year_of_periodic_time_dependence</code>).</p>
+</section>
+
+<!-- 04 -->
+<section class="station" id="possible" aria-labelledby="h-possible">
+  <div class="st-head"><span class="n">04</span><h2 id="h-possible">Possible, admissible, actual</h2></div>
+  <p class="st-intro">Three kinds of state are kept apart. <b>Possible</b>: every state there is. <b>Admissible</b>: those holding the world's amount of force, which premise 2 says are finitely many. <b>Actual</b>: those the world ever takes. Given an infinite past and an autonomous law, a great year holds exactly when the actual states are finitely many (<code>great_year_iff_finite_states</code>).</p>
+  <div class="grid2">
+    <figure class="card">
+      <svg viewBox="0 0 360 250" role="img" aria-label="Nested regions: possible contains admissible contains actual. States 0 and 1 are actual; state 2 is admissible but never occurs.">
+        <rect x="6" y="6" width="348" height="238" rx="10" fill="none" stroke="#6E6C68" stroke-width="1.5"/>
+        <text x="20" y="30" font-size="13" fill="#6E6C68">Possible</text>
+        <rect x="36" y="44" width="300" height="182" rx="10" fill="#EDEBE6" stroke="#2A2A2A" stroke-width="1.5"/>
+        <text x="50" y="68" font-size="13" fill="#2A2A2A">Admissible: force = c (finite, premise 2)</text>
+        <rect x="66" y="86" width="150" height="120" rx="10" fill="#F6F5F2" stroke="#E8601C" stroke-width="2"/>
+        <text x="80" y="110" font-size="13" fill="#E8601C" font-weight="700">Actual</text>
+        <circle cx="110" cy="152" r="16" fill="#2A2A2A"/><text x="110" y="157" font-size="14" fill="#F6F5F2" text-anchor="middle" font-weight="700">0</text>
+        <circle cx="170" cy="152" r="16" fill="#2A2A2A"/><text x="170" y="157" font-size="14" fill="#F6F5F2" text-anchor="middle" font-weight="700">1</text>
+        <path d="M126 146 Q140 132 154 146" fill="none" stroke="#E8601C" stroke-width="2"/><path d="M154 158 Q140 172 126 158" fill="none" stroke="#E8601C" stroke-width="2"/>
+        <circle cx="276" cy="152" r="16" fill="none" stroke="#2A2A2A" stroke-width="1.5" stroke-dasharray="3 3"/><text x="276" y="157" font-size="14" fill="#2A2A2A" text-anchor="middle" font-weight="700">2</text>
+        <text x="276" y="190" font-size="11.5" fill="#6E6C68" text-anchor="middle">never occurs</text>
+      </svg>
+      <p class="figcap">The world of <code>possible_states_need_not_occur</code>: all six premises hold, the world alternates between 0 and 1, and state 2 never comes.</p>
+    </figure>
+    <div>
+      <p class="prose">Nietzsche's stronger claim, that every <em>possible</em> state must occur, does not follow from the six premises. A further premise would rescue it: the law leads from every possible state to every other (<code>every_possible_state_recurs</code>). But that premise does most of the work itself; with it, a fixed force and an infinite future suffice.</p>
+      <p class="prose">His notebooks are themselves divided here:</p>
+    </div>
+  </div>
+  <div class="versus">
+    <div class="quote" style="margin: 0;"><div class="de" lang="de">"bis diesen Augenblick ist schon eine Unendlichkeit abgelaufen, d.h. alle möglichen Entwicklungen müssen schon dagewesen sein"</div><div class="en">Up to this moment an infinity has already elapsed, that is, all possible developments must already have been here.</div><div class="src">11[202]</div></div>
+    <div class="vs">vs</div>
+    <div class="quote" style="margin: 0;"><div class="de" lang="de">"folglich ist die Zahl der Möglichkeiten größer als die der Wirklichkeiten"</div><div class="en">Consequently the number of possibilities is greater than that of actualities.</div><div class="src">11[245]</div></div>
+  </div>
+  <p class="figcap">The weaker claim of 11[245], that all <em>actual</em> states have had their like, is exactly what the six premises give.</p>
+</section>
+
+<!-- 05 -->
+<section class="station" id="simmel" aria-labelledby="h-simmel">
+  <div class="st-head"><span class="n">05</span><h2 id="h-simmel">Simmel's wheels: exact return fails, near return survives</h2></div>
+  <p class="st-intro">Georg Simmel's objection (1907): drop the finiteness, and recurrence can fail. Wheels turning at speeds whose ratio is irrational never line up again, at any time. Henri Poincaré's theorem says what survives. They come back as close as you like, infinitely often, but never exactly. This is a different question from Nietzsche's: his argument assumes finitely many states.</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Wheel speeds" id="wheelSeg">
+      <button type="button" data-w="r" aria-pressed="true">1 : 3/2</button>
+      <button type="button" data-w="s" aria-pressed="false">1 : √2</button>
+      <button type="button" data-w="m" aria-pressed="false">Simmel: 1, 2, 1/π</button>
+    </div>
+    <button class="mini" type="button" id="wheelPlay">Pause</button>
+  </div>
+  <canvas id="wheels" height="360" aria-label="The wheels turning, and below them how far the whole configuration is from where it started, over time."></canvas>
+  <dl class="readout" id="wheelOut"></dl>
+  <p class="figcap">Grey: how far the whole configuration is from the start, as the largest distance of any wheel from its mark, in turns. Orange: the closest it has come so far. Proved: <code>rational_wheel_returns</code>, <code>wheels_never_realign</code>, <code>three_wheels_never_realign</code> (Simmel's own wheels, at every real time) and <code>wheels_return_approximately</code>. The 1 : √2 pair is a simplification made for this project.</p>
+</section>
+
+<!-- 06 -->
+<section class="station" id="oscillator" aria-labelledby="h-osc">
+  <div class="st-head"><span class="n">06</span><h2 id="h-osc">A spring that recurs with infinitely many states</h2></div>
+  <p class="st-intro">With the other five premises, premise 2 is enough for the conclusion, but it is not necessary. A mass on a spring conserves its energy, obeys an autonomous law, and has infinitely many states of each energy: the whole ellipse in phase space. Yet it returns exactly, every period. Watch it at regular ticks. If the tick is a rational fraction of the period it has a great year with finitely many actual states. If not, it never returns exactly.</p>
+  <div class="grid2">
+    <figure>
+      <canvas id="osc" height="360" aria-label="Phase space of the oscillator: a circle of equal energy, the moving state, and the states seen at each tick."></canvas>
+      <p class="figcap">Phase space: position x across, momentum p/ω up. The orange point moves continuously; a dark dot marks the state at each tick.</p>
+    </figure>
+    <div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Tick as a fraction of the period" id="oscSeg">
+          <button type="button" data-r="0.5" data-q="2" aria-pressed="true">1/2</button>
+          <button type="button" data-r="0.4" data-q="5" aria-pressed="false">2/5</button>
+          <button type="button" data-r="0.375" data-q="8" aria-pressed="false">3/8</button>
+          <button type="button" data-r="0.7071067811865476" data-q="0" aria-pressed="false">1/√2</button>
+          <button type="button" data-r="0.6180339887498949" data-q="0" aria-pressed="false">(√5−1)/2</button>
+        </div>
+      </div>
+      <dl class="readout" id="oscOut"></dl>
+      <p class="prose" style="font-size: 15px; margin-top: 16px;">At half-turns the world alternates between two states, and all of Nietzsche's premises but the second hold, with his whole conclusion (<code>oscillator_recurrence_without_finite_arrangements</code>). What recurrence needs, given a law and an infinite past, is finitely many <em>actual</em> states. Nietzsche never discusses oscillators. One oscillator is one degree of freedom, not "the world of forces", and it does not replace his premise 2, which is the route his argument takes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="station" id="time" aria-labelledby="h-time">
+  <div class="st-head"><span class="n">07</span><h2 id="h-time">Clock time, and two senses of rest</h2></div>
+  <p class="st-intro">The argument counts time in ticks. Putting clock time back separates what is proved from what is assumed.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="font-size: 16px; margin-bottom: 8px;">Infinitely many steps in a finite time</h3>
+      <svg id="zeno" viewBox="0 0 360 96" role="img" aria-label="Two states alternating with durations one, one half, one quarter and so on, crowding towards time 2."></svg>
+      <p style="font-size: 14.5px; margin-top: 8px;">Durations 1, ½, ¼, … are each positive, yet infinitely many transitions fit before time 2 (<code>zeno_without_lower_bound</code>). With a positive lower bound on durations, infinitely many arrangements take infinitely long (<code>no_zeno</code>); without one they need not. The bound follows from finitely many arrangements, each lasting a positive time fixed by the arrangement. Otherwise it is an assumption.</p>
+      <p style="font-size: 14.5px; margin: 0;">Can a world of finitely many arrangements change continuously? Not if it keeps a force with finitely many admissible arrangements and distinct arrangements are separated in a topology on the states (<code>finite_admissible_world_cannot_flow</code>). That separation is a <span class="status formal">Formal assumption</span>: Nietzsche says nothing about which arrangements are near which, and without it even finitely many states can flow (<code>finite_world_can_flow_without_separation</code>).</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size: 16px; margin-bottom: 8px;">Standstill or a constant macrostate</h3>
+      <svg id="macro" viewBox="0 0 360 120" role="img" aria-label="A four-state world alternating between states 0 and 1, both of which a coarse description calls A."></svg>
+      <p style="font-size: 14.5px; margin-top: 8px;">"Equilibrium" can mean a standstill, where the whole arrangement stops changing, or a constant macrostate, where a coarse description stops changing while the parts keep moving. Above, the arrangement changes at every step and the description never does. All six premises hold, so "never at rest" alone cannot tell the two apart (<code>never_at_rest_compatible_with_constant_macrostate</code>).</p>
+      <p style="font-size: 14.5px; margin: 0;">Under the first five premises, any condition of the complete arrangement that fails now is never established for good (<code>no_permanent_condition_from_present_absence</code>). This is not a claim that heat death is physically impossible. Whether his argument answers Thomson is an <span class="status open">Open problem</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="station" id="status" aria-labelledby="h-status">
+  <div class="st-head"><span class="n">08</span><h2 id="h-status">How strong is each claim</h2></div>
+  <p class="st-intro">Every hypothesis of every headline theorem carries one of six statuses, so a reader can see where the text ends and the model begins.</p>
+  <ul class="legend">
+    <li><span class="status direct">Direct textual statement</span><br>The passage says it.</li>
+    <li><span class="status inference">Textual inference</span><br>A reasonable reading of the passage.</li>
+    <li><span class="status formal">Formal assumption</span><br>The model needs it, whether or not Nietzsche states it.</li>
+    <li><span class="status proved">Proved consequence</span><br>Checked by Lean from the hypotheses.</li>
+    <li><span class="status physical">Physical correspondence</span><br>A link to established physics, claimed only for comparisons.</li>
+    <li><span class="status open">Open problem</span><br>Not settled here, and not settled by definition.</li>
+  </ul>
+  <h3 style="margin: 32px 0 12px; font-size: 18px;">The six premises</h3>
+  <div class="tbl-wrap">
+    <table><thead><tr><th></th><th>Premise</th><th>Lean</th><th>Status</th></tr></thead><tbody id="premBody"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table>
+  </div>
+  <h3 style="margin: 32px 0 12px; font-size: 18px;">The claim register</h3>
+  <div class="controls">
+    <input class="search" id="regSearch" type="search" placeholder="Search theorems, hypotheses, passages" aria-label="Search the claim register">
+    <div class="seg" id="regChips" role="group" aria-label="Show">
+      <button type="button" aria-pressed="true" data-f="">All</button>
+      <button type="button" aria-pressed="false" data-f="notebook">Notebook argument</button>
+      <button type="button" aria-pressed="false" data-f="comparisons">Comparisons</button>
+      <button type="button" aria-pressed="false" data-f="cm">Countermodels</button>
+      <button type="button" aria-pressed="false" data-f="phys">Physics claimed</button>
+    </div>
+  </div>
+  <div class="tbl-wrap" style="max-height: 560px; overflow-y: auto;">
+    <table class="reg"><thead><tr><th>Theorem</th><th>Hypotheses and their status</th><th>Conclusion</th></tr></thead><tbody id="regBody"><tr><td colspan="3" class="muted">Loading the register from the repository…</td></tr></tbody></table>
+  </div>
+  <p class="figcap"><span id="regCount"></span> Generated from <a href="https://github.com/MARKUS-LEARNING/eternal-recurrence/blob/main/docs/ClaimRegister.md">docs/ClaimRegister.md</a>; the passages behind each premise are in <a href="https://github.com/MARKUS-LEARNING/eternal-recurrence/blob/main/docs/TextualFoundations.md">docs/TextualFoundations.md</a>, and every German quotation is checked against the digital critical edition (eKGWB).</p>
+</section>
+
+<!-- 09 -->
+<section class="station" id="checked" aria-labelledby="h-checked">
+  <div class="st-head"><span class="n">09</span><h2 id="h-checked">How it is checked</h2></div>
+  <p class="st-intro">Lean accepts a theorem only when every step of its proof checks. The project also audits what each proof rests on.</p>
+  <div class="terminal" role="region" aria-label="Output of the build">
+    <div class="bar">LAKE BUILD --WFAIL</div>
+<pre><span class="dim">$</span> lake build --wfail
+<span class="dim">…</span>
+<span class="dim">info:</span> axiom audit: all <span id="declCount">the</span> declarations under EternalRecurrence use only [propext, Classical.choice, Quot.sound]
+<span class="dim">…</span>
+Build completed successfully.</pre>
+  </div>
+  <ul class="checks">
+    <li><span>The audit walks the whole dependency closure of every declaration, through Mathlib and Lean's core, and allows only Lean's three standard axioms. A <code>sorry</code>, or an axiom declared anywhere and used even indirectly, fails the build. It does not establish that the project uses no axioms: it uses these three.</span></li>
+    <li><span>CI replays every declaration through Lean's kernel with <code>leanchecker</code>, separately from the elaborator that produced it: the same kernel, not an independent implementation.</span></li>
+    <li><span>A coverage check fails unless every source module that git tracks or does not ignore is in the audit; test fixtures plant an axiom and a <code>sorry</code> that the audit must catch; and a committed report of every declaration's axioms must match a fresh one.</span></li>
+  </ul>
+  <h3 style="margin: 32px 0 12px; font-size: 18px;">Run it yourself</h3>
+<pre class="cite">git clone https://github.com/MARKUS-LEARNING/eternal-recurrence.git
+cd eternal-recurrence
+lake exe cache get   # prebuilt Mathlib
+lake build           # "Build completed successfully" means every proof checked</pre>
+  <p class="figcap">Lean v4.36.0 and Mathlib v4.36.0. Tier 0 needs no Mathlib: <code>lean EternalRecurrence/Tier0.lean</code> checks it in about a second.</p>
+</section>
+
+<!-- 10 -->
+<section class="station" id="limits" aria-labelledby="h-limits">
+  <div class="st-head"><span class="n">10</span><h2 id="h-limits">What Lean cannot settle</h2></div>
+  <div class="prose">
+    <p>The premises are claims about the physical world. Lean checks that the conclusion follows from them, not that they are true. It cannot say whether the universe is finite, whether time had a beginning, or whether nature is deterministic.</p>
+    <p>This is a reconstruction of the argument in Nietzsche's notebooks of 1881–1888, read alongside his published works. It is not a claim about his doctrine, or about whether he held the recurrence to be true. It has nothing to say about eternal recurrence as an ethical test, the question in <em>The Gay Science</em> §341 of whether you could will your life to repeat. That question does not depend on the physics.</p>
+  </div>
+  <h3 style="margin: 32px 0 12px; font-size: 18px;">Cite</h3>
+<pre class="cite">MARKUS-LEARNING. Eternal Recurrence, checked in Lean.
+Zenodo. https://doi.org/10.5281/zenodo.25139608</pre>
+  <p class="figcap">The DOI always points to the newest release. GitHub's "Cite this repository" gives the same in standard formats.</p>
+
+  <footer class="colophon">
+    <p>The proofs were written with Claude and checked by Lean. The argument settling the two infinite-future cells, the window argument in <code>great_year_iff_finite_states</code>, and the answers behind the continuous-time and equilibrium results were worked out by MARKUS-LEARNING and formalized with Claude. Translations are the project's own; the German follows the eKGWB.</p>
+    <p>Code and text: <a href="https://github.com/MARKUS-LEARNING/eternal-recurrence/blob/main/LICENSE">Apache 2.0</a>. Source: <a href="https://github.com/MARKUS-LEARNING/eternal-recurrence">github.com/MARKUS-LEARNING/eternal-recurrence</a>. This page loads nothing from other sites.</p>
+  </footer>
+</section>
+
+</main>
+</div>
+
+<script>
+(() => {
+'use strict';
+const C = { ink: '#2A2A2A', muted: '#6E6C68', line: '#D6D3CD', panel: '#C9C7C2', surface: '#F6F5F2', bg: '#EDEBE6', accent: '#E8601C' };
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const REPO = 'https://github.com/MARKUS-LEARNING/eternal-recurrence/blob/main/';
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const code = s => '<code>' + esc(s) + '</code>';
+
+/* Rail: mark the station in view */
+const links = $$('.rail a.st-link');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'));
+    const cur = links.find(a => a.getAttribute('aria-current') === 'true');
+    if (cur && window.innerWidth <= 900) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+$$('section.station').forEach(s => io.observe(s));
+
+/* Only animate what is on screen */
+const visible = new WeakMap();
+const vio = new IntersectionObserver(es => es.forEach(e => visible.set(e.target, e.isIntersecting)));
+const watch = node => { vio.observe(node); return () => visible.get(node) !== false; };
+
+/* Hero ring */
+(() => {
+  const svg = $('#heroRing'), n = 12, R = 92, cx = 120, cy = 120;
+  el('circle', { cx, cy, r: R, fill: 'none', stroke: C.line, 'stroke-width': 2 }, svg);
+  const dots = [];
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    dots.push(el('circle', { cx: cx + R * Math.cos(a), cy: cy + R * Math.sin(a), r: 9, fill: C.surface, stroke: C.ink, 'stroke-width': 2 }, svg));
+  }
+  el('text', { x: cx, y: cy - 4, 'text-anchor': 'middle', 'font-size': 13, fill: C.muted }, svg).textContent = 'one period';
+  const t = el('text', { x: cx, y: cy + 16, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: C.ink }, svg);
+  let k = 0, laps = 0;
+  const show = () => { dots.forEach((d, i) => d.setAttribute('fill', i === k ? C.accent : C.surface)); t.textContent = laps === 0 ? 'and again' : 'and again ×' + (laps + 1); };
+  show();
+  const on = watch(svg);
+  if (!reduce) setInterval(() => { if (!on()) return; k = (k + 1) % n; if (k === 0) laps++; show(); }, 650);
+})();
+
+/* 01 Switchboard */
+(() => {
+  const P = [
+    ['P1', 'a fixed quantity of force', 'FixedForce'],
+    ['P2', 'finitely many arrangements', 'FiniteArrangements'],
+    ['P3', 'an infinite past', 'InfinitePast'],
+    ['P4', 'an infinite future', 'InfiniteFuture'],
+    ['P5', 'an autonomous law', 'AutonomousLaw'],
+    ['P6', 'not yet at rest', 'StillMoving'],
+  ];
+  const NAME = Object.fromEntries(P.map(p => [p[0], p[1]]));
+  const MIN = { GY: ['P1', 'P2', 'P3', 'P5'], RF: ['P1', 'P2', 'P3', 'P4', 'P5'], NR: ['P1', 'P2', 'P3', 'P5', 'P6'] };
+  const PROOF = { GY: 'great_year_without_infinite_future', RF: 'returns_without_still_moving', NR: 'never_at_rest_without_infinite_future' };
+  const CM = {
+    P1: { GY: 'needs_fixed_force', RF: 'needs_fixed_force', NR: 'rest_without_fixed_force' },
+    P2: { GY: 'needs_finite_arrangements', RF: 'needs_finite_arrangements', NR: 'rest_without_finite_arrangements' },
+    P3: { GY: 'needs_infinite_past', RF: 'needs_infinite_past', NR: 'needs_infinite_past' },
+    P4: { RF: 'needs_infinite_future' },
+    P5: { GY: 'needs_autonomous_law', RF: 'needs_autonomous_law', NR: 'needs_autonomous_law' },
+    P6: { NR: 'needs_still_moving' },
+  };
+  const on = new Set(P.map(p => p[0]));
+  const box = $('#premises');
+  P.forEach(([id, name, lean]) => {
+    const row = document.createElement('div');
+    row.className = 'prem';
+    row.innerHTML = '<button type="button" class="switch" role="switch" aria-checked="true" aria-label="' + id + ': ' + name + '"></button>' +
+      '<div class="pname">' + id + ' · ' + name + '<small>' + lean + '</small></div>' +
+      '<button type="button" class="why" aria-expanded="false" aria-controls="quotes">Why</button>';
+    const sw = $('.switch', row), why = $('.why', row);
+    sw.addEventListener('click', () => { on.has(id) ? on.delete(id) : on.add(id); render(); });
+    why.addEventListener('click', () => {
+      const q = $('.quote[data-for="' + id + '"]');
+      const open = q.hidden;
+      $$('#quotes .quote').forEach(x => x.hidden = true);
+      $$('.prem .why').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      q.hidden = !open; why.setAttribute('aria-expanded', String(open));
+    });
+    box.appendChild(row);
+  });
+  $('#allOn').addEventListener('click', () => { P.forEach(p => on.add(p[0])); render(); });
+  function render() {
+    $$('.prem .switch').forEach((sw, i) => sw.setAttribute('aria-checked', String(on.has(P[i][0]))));
+    for (const part of ['GY', 'RF', 'NR']) {
+      const lamp = $('#lamp-' + part), missing = MIN[part].filter(p => !on.has(p));
+      const follows = missing.length === 0;
+      lamp.classList.toggle('on', follows);
+      $('.verdict', lamp).textContent = follows ? 'Follows' : 'Does not follow';
+      let why;
+      if (follows) {
+        const thm = on.size === 6 ? 'nietzsche_argument' : PROOF[part];
+        const need = MIN[part].map(p => p).join(', ');
+        why = 'Proved for every world: ' + code(thm) + '. It needs only ' + need + '.';
+      } else {
+        const p = missing[0];
+        why = 'In the world of ' + code(CM[p][part]) + ', every premise but ' + p + ' (' + NAME[p] + ') holds, and this part fails.';
+      }
+      $('p', lamp).innerHTML = why;
+    }
+  }
+  render();
+})();
+
+/* 02 A finite world loops */
+(() => {
+  const svg = $('#loopSvg'), out = $('#loopOut'), note = $('#loopNote');
+  let N = 9, rev = false, seed = 56, f = [], stepK = Infinity, timer = null;
+  const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  function makeRule() {
+    const r = rng(seed);
+    if (rev) { f = [...Array(N).keys()]; for (let i = N - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [f[i], f[j]] = [f[j], f[i]]; } }
+    else f = Array.from({ length: N }, () => Math.floor(r() * N));
+  }
+  function orbit() {
+    const seen = new Map(), path = []; let s = 0;
+    while (!seen.has(s)) { seen.set(s, path.length); path.push(s); s = f[s]; }
+    return { path, mu: seen.get(s) };
+  }
+  const pos = i => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return [180 + 140 * Math.cos(a), 180 + 140 * Math.sin(a)]; };
+  function draw() {
+    svg.innerHTML = '';
+    const defs = el('defs', {}, svg);
+    for (const [id, col] of [['ah', C.panel], ['aha', C.accent], ['ahi', C.ink]]) {
+      const m = el('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+      el('path', { d: 'M0 0 L10 5 L0 10 z', fill: col }, m);
+    }
+    const { path, mu } = orbit(), lam = path.length - mu;
+    const shown = Math.min(stepK, path.length);
+    const onPath = new Map(path.map((s, i) => [s, i]));
+    const edge = (i, j, col, mk, w) => {
+      const [x1, y1] = pos(i);
+      if (i === j) { el('circle', { cx: x1 + (x1 - 180) * 0.13, cy: y1 + (y1 - 180) * 0.13, r: 12, fill: 'none', stroke: col, 'stroke-width': w }, svg); return; }
+      const [x2, y2] = pos(j), d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+      el('line', { x1: x1 + ux * 15, y1: y1 + uy * 15, x2: x2 - ux * 16, y2: y2 - uy * 16, stroke: col, 'stroke-width': w, 'marker-end': 'url(#' + mk + ')' }, svg);
+    };
+    for (let i = 0; i < N; i++) if (!onPath.has(i) || onPath.get(i) >= shown) edge(i, f[i], C.panel, 'ah', 1.2);
+    for (let k = 0; k < shown; k++) { const s = path[k]; if (k + 1 < shown || k === path.length - 1 && shown === path.length) edge(s, f[s], k >= mu ? C.accent : C.ink, k >= mu ? 'aha' : 'ahi', 2.2); }
+    for (let i = 0; i < N; i++) {
+      const [x, y] = pos(i), k = onPath.has(i) ? onPath.get(i) : -1, lit = k >= 0 && k < shown;
+      const fill = !lit ? C.surface : k >= mu ? C.accent : C.ink;
+      el('circle', { cx: x, cy: y, r: 13, fill, stroke: lit ? fill : C.muted, 'stroke-width': 1.5 }, svg);
+      const t = el('text', { x, y: y + 4.5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: lit ? '#fff' : C.ink }, svg);
+      t.textContent = i;
+    }
+    const [sx, sy] = pos(0);
+    el('text', { x: sx, y: sy + 30, 'text-anchor': 'middle', 'font-size': 11, fill: C.muted }, svg).textContent = 'start';
+    const row = (k, v) => '<dt>' + k + '</dt><dd>' + v + '</dd>';
+    const done = shown >= path.length;
+    out.innerHTML = row('States', N) + row('Tail', done ? mu : '…') + row('Loop', done ? lam : '…') + row('Tail + loop', done ? (mu + lam) + ' ≤ ' + N + ' ✓' : '…');
+    note.textContent = done ? (mu === 0 ? 'No tail: the starting state itself comes back after ' + lam + ' steps.' : 'States on the tail (dark) never return. The loop (orange) repeats for ever.') : 'Stepping: ' + shown + ' of ' + path.length + ' distinct states so far.';
+  }
+  function reset() { if (timer) { clearInterval(timer); timer = null; } stepK = Infinity; makeRule(); draw(); }
+  $('#loopN').addEventListener('input', e => { N = +e.target.value; $('#loopNv').textContent = N; reset(); });
+  $('#loopNew').addEventListener('click', () => { seed++; reset(); });
+  const setRev = v => { rev = v; $('#ruleAny').setAttribute('aria-pressed', String(!v)); $('#ruleRev').setAttribute('aria-pressed', String(v)); reset(); };
+  $('#ruleAny').addEventListener('click', () => setRev(false));
+  $('#ruleRev').addEventListener('click', () => setRev(true));
+  $('#loopPlay').addEventListener('click', () => {
+    if (timer) clearInterval(timer);
+    stepK = 1; draw();
+    const len = orbit().path.length;
+    timer = setInterval(() => { stepK++; draw(); if (stepK >= len) { clearInterval(timer); timer = null; } }, reduce ? 50 : 450);
+  });
+  reset();
+})();
+
+/* 03 The world of needs_autonomy */
+(() => {
+  const ts = []; for (let t = -8; t <= 8; t++) ts.push(t);
+  const st = t => t === 0 ? 2 : (((t % 2) + 2) % 2 === 0 ? 0 : 1);
+  const strip = $('#strip'), axis = $('#stripAxis');
+  ts.forEach(t => {
+    const c = document.createElement('div'); c.className = 'cell s' + st(t); c.textContent = st(t); c.dataset.t = t;
+    c.setAttribute('aria-label', 'moment ' + t + ', state ' + st(t)); strip.appendChild(c);
+    const a = document.createElement('div'); a.textContent = t; axis.appendChild(a);
+  });
+  const note = $('#lawNote'), base = note.textContent;
+  const hl = list => $$('.cell', strip).forEach(c => c.classList.toggle('hl', list.includes(+c.dataset.t)));
+  const btnL = $('#showLaw'), btnR = $('#showReturn');
+  const set = which => {
+    const l = which === 'law' && btnL.getAttribute('aria-pressed') !== 'true';
+    const r = which === 'ret' && btnR.getAttribute('aria-pressed') !== 'true';
+    btnL.setAttribute('aria-pressed', String(l)); btnR.setAttribute('aria-pressed', String(r));
+    if (l) { hl([-1, 0, 1, 2]); note.innerHTML = 'State 1 at moment −1 is followed by 2. State 1 at moment 1 is followed by 0. The same state has two successors, so no autonomous law fits. A law that depends on the moment fits easily.'; }
+    else if (r) { hl([0]); note.innerHTML = 'State 2 occurs once, at moment 0, and never again. So there is no great year, though the other premises hold and the world changes at every step.'; }
+    else { hl([]); note.textContent = base; }
+  };
+  btnL.addEventListener('click', () => set('law'));
+  btnR.addEventListener('click', () => set('ret'));
+})();
+
+/* Canvas helper: crisp at any pixel ratio */
+function fit(cv, h) {
+  const r = window.devicePixelRatio || 1, w = cv.clientWidth;
+  cv.width = Math.round(w * r); cv.height = Math.round(h * r); cv.style.height = h + 'px';
+  const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); return { g, w, h };
+}
+
+/* 05 Simmel's wheels */
+(() => {
+  const cv = $('#wheels'), out = $('#wheelOut');
+  const SETS = {
+    r: { speeds: [1, 1.5], names: ['1', '3/2'], exact: 2 },
+    s: { speeds: [1, Math.SQRT2], names: ['1', '√2'], exact: 0 },
+    m: { speeds: [1, 2, 1 / Math.PI], names: ['1', '2', '1/π'], exact: 0 },
+  };
+  const TMAX = 80, H = 360;
+  let set = SETS.r, t = 0, playing = !reduce, buckets, best, bestT, ctx;
+  const dist = x => { const f = x - Math.floor(x); return Math.min(f, 1 - f); };
+  const D = tt => Math.max(...set.speeds.map(s => dist(s * tt)));
+  function reset() { t = 0; ctx = fit(cv, H); buckets = new Float64Array(Math.max(1, Math.floor(ctx.w - 60))).fill(NaN); best = 1; bestT = 0; if (reduce) advance(TMAX); draw(); }
+  function advance(to) {
+    const dt = 0.0005, nb = buckets.length;
+    while (t < to && t < TMAX) {
+      t += dt; const d = D(t), b = Math.min(nb - 1, Math.floor(t / TMAX * nb));
+      if (!(buckets[b] <= d)) buckets[b] = d;
+      if (t > 0.5 && d < best) { best = d; bestT = t; }
+    }
+  }
+  function draw() {
+    const { g, w } = ctx; g.clearRect(0, 0, w, H);
+    const n = set.speeds.length, R = Math.min(52, (w - 40) / (n * 2.6));
+    set.speeds.forEach((s, i) => {
+      const cx = w / 2 + (i - (n - 1) / 2) * (R * 2.6), cy = 82, a = -Math.PI / 2 + 2 * Math.PI * (s * t);
+      g.lineWidth = 2; g.strokeStyle = C.ink; g.fillStyle = C.bg;
+      g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.fill(); g.stroke();
+      g.fillStyle = C.ink; g.fillRect(cx - 1, cy - R - 7, 2, 9);
+      g.strokeStyle = C.accent; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * (R - 6), cy + Math.sin(a) * (R - 6)); g.stroke();
+      g.fillStyle = C.ink; g.beginPath(); g.arc(cx, cy, 4, 0, 2 * Math.PI); g.fill();
+      g.fillStyle = C.muted; g.font = '12px ' + getComputedStyle(document.body).fontFamily; g.textAlign = 'center'; g.fillText('speed ' + set.names[i], cx, cy + R + 18);
+    });
+    const x0 = 44, y0 = 190, ph = 140, pw = buckets.length;
+    g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0, y0 + ph); g.lineTo(x0 + pw, y0 + ph); g.stroke();
+    g.fillStyle = C.muted; g.textAlign = 'right'; g.font = '11px ' + getComputedStyle(document.body).fontFamily;
+    g.fillText('½ turn', x0 - 6, y0 + 4); g.fillText('0', x0 - 6, y0 + ph + 4);
+    g.textAlign = 'center'; for (let k = 0; k <= TMAX; k += 20) g.fillText('t = ' + k, x0 + k / TMAX * pw, y0 + ph + 16);
+    g.strokeStyle = C.panel; g.lineWidth = 1; g.beginPath();
+    for (let i = 0; i < pw; i++) { const d = buckets[i]; if (isNaN(d)) break; const y = y0 + ph - d * 2 * ph; i === 0 ? g.moveTo(x0 + i, y) : g.lineTo(x0 + i, y); }
+    g.stroke();
+    g.strokeStyle = C.accent; g.lineWidth = 2; g.beginPath();
+    let m = 0.5, started = false;
+    for (let i = Math.ceil(0.5 / TMAX * pw); i < pw; i++) {
+      const d = buckets[i]; if (isNaN(d)) break; m = Math.min(m, d); const y = y0 + ph - m * 2 * ph;
+      started ? g.lineTo(x0 + i, y) : (g.moveTo(x0 + i, y), started = true);
+    }
+    g.stroke();
+    g.fillStyle = C.accent; g.textAlign = 'left'; g.fillText('closest so far', x0, y0 - 10);
+    g.fillStyle = C.muted; g.fillText('distance from the start', x0 + 92, y0 - 10);
+    if (set.exact) { g.fillStyle = C.accent; for (let k = set.exact; k <= Math.min(t, TMAX); k += set.exact) { g.beginPath(); g.arc(x0 + k / TMAX * pw, y0 + ph, 4, 0, 2 * Math.PI); g.fill(); } }
+    else if (best < 1 && t > 0.5) { g.fillStyle = C.accent; g.beginPath(); g.arc(x0 + bestT / TMAX * pw, y0 + ph - best * 2 * ph, 4, 0, 2 * Math.PI); g.fill(); }
+    const row = (k, v) => '<dt>' + k + '</dt><dd>' + v + '</dd>';
+    out.innerHTML = row('Time', t.toFixed(1)) +
+      (set.exact ? row('Exact realignment', 'at t = ' + set.exact + ', ' + 2 * set.exact + ', ' + 3 * set.exact + ', …') : row('Exact realignment', 'never, at any time t ≠ 0')) +
+      (set.exact ? '' : row('Closest so far', t > 0.5 ? best.toFixed(4) + ' turn, at t ≈ ' + bestT.toFixed(2) : '…'));
+  }
+  $$('#wheelSeg button').forEach(b => b.addEventListener('click', () => {
+    $$('#wheelSeg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); set = SETS[b.dataset.w]; reset();
+  }));
+  const pb = $('#wheelPlay');
+  const label = () => pb.textContent = t >= TMAX ? 'Replay' : playing ? 'Pause' : 'Play';
+  pb.addEventListener('click', () => { if (t >= TMAX) { reset(); playing = true; } else playing = !playing; label(); });
+  const on = watch(cv);
+  let last = 0;
+  const loop = now => { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (playing && on() && t < TMAX) { advance(t + dt * 2.5); draw(); label(); } requestAnimationFrame(loop); };
+  window.addEventListener('resize', () => { const tt = t; reset(); advance(tt); draw(); });
+  reset(); label(); requestAnimationFrame(n => { last = n; loop(n); });
+})();
+
+/* 06 The oscillator */
+(() => {
+  const cv = $('#osc'), out = $('#oscOut'), H = 360;
+  let r = 0.5, q = 2, phase = 0, ticks = 0, pts = [], ctx, last = 0;
+  const on = watch(cv);
+  function reset() { phase = 0; ticks = 0; pts = [0]; ctx = fit(cv, H); if (reduce) { for (let k = 1; k <= 60; k++) pts.push((k * r) % 1); ticks = 60; } draw(); }
+  function distinct() { if (q) return Math.min(q, ticks + 1); return ticks + 1; }
+  function draw() {
+    const { g, w } = ctx, cx = w / 2, cy = H / 2 - 6, R = Math.min(w, H) / 2 - 44;
+    g.clearRect(0, 0, w, H);
+    g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - R - 18, cy); g.lineTo(cx + R + 18, cy); g.moveTo(cx, cy - R - 18); g.lineTo(cx, cy + R + 18); g.stroke();
+    g.fillStyle = C.muted; g.font = '12px ' + getComputedStyle(document.body).fontFamily; g.textAlign = 'left';
+    g.fillText('x', cx + R + 10, cy - 6); g.fillText('p/ω', cx + 6, cy - R - 8);
+    g.strokeStyle = C.ink; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
+    g.fillStyle = C.ink; pts.forEach(u => { const a = 2 * Math.PI * u; g.beginPath(); g.arc(cx + R * Math.cos(a), cy - R * Math.sin(a), 4.5, 0, 2 * Math.PI); g.fill(); });
+    const a = 2 * Math.PI * phase; g.fillStyle = C.accent; g.beginPath(); g.arc(cx + R * Math.cos(a), cy - R * Math.sin(a), 7, 0, 2 * Math.PI); g.fill();
+    g.fillStyle = C.muted; g.textAlign = 'center'; g.fillText('one energy, infinitely many states', cx, H - 12);
+    const row = (k, v) => '<dt>' + k + '</dt><dd>' + v + '</dd>';
+    out.innerHTML = row('Ticks', ticks) + row('States at this energy', 'infinitely many') + row('Distinct states seen', distinct()) +
+      row('Great year', q ? 'yes, every ' + q + ' ticks' : 'none; never exactly back');
+  }
+  $$('#oscSeg button').forEach(b => b.addEventListener('click', () => {
+    $$('#oscSeg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); r = +b.dataset.r; q = +b.dataset.q; reset();
+  }));
+  const loop = now => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!reduce && on()) {
+      const speed = 0.8; let np = phase + dt * speed;
+      const tickLen = r; const k = Math.floor(np / tickLen) - Math.floor(phase / tickLen);
+      for (let i = 1; i <= k; i++) { ticks++; const u = (ticks * r) % 1; if (pts.length < 400) pts.push(u); }
+      phase = np; if (ticks > 300) { phase = 0; ticks = 0; pts = [0]; }
+      draw();
+    }
+    requestAnimationFrame(loop);
+  };
+  window.addEventListener('resize', reset);
+  reset(); requestAnimationFrame(n => { last = n; loop(n); });
+})();
+
+/* 07 Zeno and the macrostate */
+(() => {
+  const z = $('#zeno'), x0 = 14, W = 330, scale = W / 2.2;
+  el('line', { x1: x0, y1: 60, x2: x0 + W, y2: 60, stroke: C.line }, z);
+  let tt = 0;
+  for (let n = 0; n < 14; n++) {
+    const d = Math.pow(0.5, n);
+    el('rect', { x: x0 + tt * scale, y: 22, width: Math.max(0.6, d * scale - 1), height: 30, rx: 3, fill: n % 2 ? C.panel : C.ink }, z);
+    tt += d;
+  }
+  el('line', { x1: x0 + 2 * scale, y1: 14, x2: x0 + 2 * scale, y2: 66, stroke: C.accent, 'stroke-width': 2 }, z);
+  [[0, '0'], [1, '1'], [1.5, '1.5'], [2, '2']].forEach(([v, s]) => { const t = el('text', { x: x0 + v * scale, y: 82, 'text-anchor': 'middle', 'font-size': 11, fill: v === 2 ? C.accent : C.muted }, z); t.textContent = s; });
+  const m = $('#macro'), n = 7, cw = 38, gap = 4, left = 50;
+  const lab = (x, y, s, col, size = 11) => { const t = el('text', { x, y, 'font-size': size, fill: col }, m); t.textContent = s; return t; };
+  lab(0, 30, 'state', C.muted); lab(0, 78, 'coarse', C.muted);
+  for (let i = 0; i < n; i++) {
+    const x = left + i * (cw + gap), s = i % 2;
+    el('rect', { x, y: 12, width: cw, height: 30, rx: 6, fill: s ? C.panel : C.ink }, m);
+    const t1 = el('text', { x: x + cw / 2, y: 32, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: s ? C.ink : C.surface }, m); t1.textContent = s;
+    el('rect', { x, y: 60, width: cw, height: 30, rx: 6, fill: C.surface, stroke: C.accent, 'stroke-width': 1.5 }, m);
+    const t2 = el('text', { x: x + cw / 2, y: 80, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.accent }, m); t2.textContent = 'A';
+  }
+  const t = el('text', { x: 180, y: 112, 'text-anchor': 'middle', 'font-size': 11, fill: C.muted }, m);
+  t.textContent = 'states 0 and 1 are A; states 2 and 3, never visited, are B';
+})();
+
+/* 08 Claim register, read from the repository */
+(() => {
+  const body = $('#regBody'), count = $('#regCount');
+  let rows = [], filter = '', query = '';
+  const inline = s => esc(s)
+    .replace(/\[`([^`]+)`\]\(\.\.\/([^)]+)\)/g, (_, n, p) => '<a href="' + REPO + p + '"><code>' + n + '</code></a>')
+    .replace(/\[([^\]]+)\]\(\.\.\/([^)]+)\)/g, (_, n, p) => '<a href="' + REPO + p + '">' + n + '</a>')
+    .replace(/\[([^\]]+)\]\(([A-Za-z]+\.md)\)/g, (_, n, p) => '<a href="' + REPO + 'docs/' + p + '">' + n + '</a>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  const KIND = t => /^direct/i.test(t) ? 'direct' : /^textual inference/i.test(t) ? 'inference' : /^formal/i.test(t) ? 'formal' : /^open/i.test(t) ? 'open' : '';
+  function premises(md) {
+    const rows = md.split('\n').filter(l => /^\| P\d \|/.test(l)).map(l => l.split('|').slice(1, -1).map(c => c.trim()));
+    if (!rows.length) return;
+    $('#premBody').innerHTML = rows.map(c => '<tr><td class="mono">' + esc(c[0]) + '</td><td>' + esc(c[1]) + '</td><td>' + inline(c[2]) + '</td><td><span class="status ' + KIND(c[3]) + '">' + esc(c[3].split(/[;(]/)[0].replace(/,\s*$/, '').trim()) + '</span>' + (/[;(]/.test(c[3]) ? '<div class="muted" style="font-size:13px;margin-top:4px">' + esc(c[3].slice(c[3].search(/[;(]/)).replace(/^[;\s]+/, '')) + '</div>' : '') + '</td></tr>').join('');
+  }
+  const MATCH = {
+    notebook: r => /notebook/i.test(r.sec || ''),
+    comparisons: r => /comparison/i.test(r.sec || ''),
+    cm: r => /countermodel/i.test(r.cells[1]),
+    phys: r => r.cells[3] && !/^none/i.test(r.cells[3]),
+  };
+  function parse(md) {
+    let sec = null; const out = [];
+    for (const line of md.split('\n')) {
+      if (line.startsWith('## ')) { sec = line.slice(3).trim(); continue; }
+      if (!line.startsWith('| [')) continue;
+      const cells = line.split(/(?<!\\)\|/).slice(1, -1).map(s => s.trim());
+      if (cells.length < 3) continue;
+      out.push({ sec, cells, text: cells.join(' ').toLowerCase() });
+    }
+    return out;
+  }
+  function render() {
+    const shown = rows.filter(r => (!filter || MATCH[filter](r)) && (!query || r.text.includes(query)));
+    let html = '', sec = null;
+    for (const r of shown) {
+      if (r.sec !== sec) { sec = r.sec; html += '<tr class="sec"><td colspan="3">' + esc(sec || '') + '</td></tr>'; }
+      const phys = r.cells[3] && !/^none/i.test(r.cells[3]) ? '<div style="margin-top:6px"><span class="status physical">Physical correspondence</span> ' + inline(r.cells[3]) + '</div>' : '';
+      html += '<tr><td>' + inline(r.cells[0]) + '</td><td>' + inline(r.cells[1]) + '</td><td>' + inline(r.cells[2]) + phys + '</td></tr>';
+    }
+    body.innerHTML = html || '<tr><td colspan="3" class="muted">No theorem matches.</td></tr>';
+    count.textContent = shown.length + ' of ' + rows.length + ' headline theorems shown.';
+  }
+  $('#regSearch').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); render(); });
+  $$('#regChips button').forEach(b => b.addEventListener('click', () => {
+    $$('#regChips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); filter = b.dataset.f; render();
+  }));
+  fetch('data/ClaimRegister.md').then(r => { if (!r.ok) throw 0; return r.text(); }).then(md => { premises(md); rows = parse(md); render(); })
+    .catch(() => { $('#premBody').innerHTML = '<tr><td colspan="4">See the <a href="' + REPO + 'docs/ClaimRegister.md">register</a>.</td></tr>'; body.innerHTML = '<tr><td colspan="3">The register could not be loaded here. Read it in the <a href="' + REPO + 'docs/ClaimRegister.md">repository</a>.</td></tr>'; });
+  fetch('data/AxiomReport.txt').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+    const m = t.match(/^# Declarations: (\d+)/m); if (m) $('#declCount').textContent = m[1];
+  }).catch(() => {});
+})();
+})();
+</script>
+</body>
+</html>
