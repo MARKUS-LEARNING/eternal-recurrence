@@ -123,7 +123,7 @@ argument fails against Thomson, nor that it succeeds. -/
 theorem never_at_rest_compatible_with_equilibrium :
     ∃ (T : Set ℤ) (w : ℤ → Fin 3) (force temperature : Fin 3 → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
-      Deterministic T w ∧ StillMoving T w ∧ Recurrence T w ∧
+      AutonomousLaw T w ∧ StillMoving T w ∧ Recurrence T w ∧
       ∀ t ∈ T, temperature (w t) = temperature (w 0) := by
   obtain ⟨T, w, force, h1, h2, h3, h4, h5, h6, -⟩ := Argument.possible_states_need_not_occur
   exact ⟨T, w, force, fun _ => 0, h1, h2, h3, h4, h5, h6,
@@ -156,7 +156,7 @@ many states (`finite_states_of_force`), premise 5 and the infinite past a great 
 (`all_of_time`). Premise 6 is not used. -/
 theorem great_year_of_first_five {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
-    (h_past : InfinitePast T) (h_future : InfiniteFuture T) (h_det : Deterministic T w)
+    (h_past : InfinitePast T) (h_future : InfiniteFuture T) (h_det : AutonomousLaw T w)
     {now : ℤ} (hnow : now ∈ T) : GreatYear Set.univ w := by
   have hT := all_of_time h_past h_future hnow
   obtain ⟨p, hp, hret⟩ :=
@@ -178,7 +178,7 @@ heat death cannot occur: that needs premises about our universe, and a great yea
 immensely long. -/
 theorem no_permanent_equilibrium_from_non_equilibrium {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     {P : S → Prop} (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
-    (h_past : InfinitePast T) (h_future : InfiniteFuture T) (h_det : Deterministic T w)
+    (h_past : InfinitePast T) (h_future : InfiniteFuture T) (h_det : AutonomousLaw T w)
     (h_present : ∃ now ∈ T, ¬ P (w now)) :
     ¬ ∃ t₀, PermanentFrom T w P t₀ := by
   rintro ⟨t₀, ht₀⟩
@@ -205,7 +205,7 @@ excludes. -/
 theorem permanent_equilibrium_without_finite_arrangements :
     ∃ (w : ℤ → ℤ) (force : ℤ → ℝ) (P : ℤ → Prop),
       FixedForce Set.univ w force ∧ InfinitePast Set.univ ∧ InfiniteFuture Set.univ ∧
-      Deterministic Set.univ w ∧ NeverAtRest Set.univ w ∧ ¬ P (w (-1)) ∧
+      AutonomousLaw Set.univ w ∧ NeverAtRest Set.univ w ∧ ¬ P (w (-1)) ∧
       PermanentFrom Set.univ w P 0 := by
   refine ⟨id, fun _ => 0, fun s => max (-s) 0 = 0, ⟨0, fun _ _ => rfl⟩, fun _ _ => trivial,
     fun _ _ => trivial, ⟨fun s => s + 1, fun _ _ _ => rfl⟩, fun t _ _ h => ?_, ?_,
@@ -224,7 +224,7 @@ premise 1, as in `finite_states_of_force`. -/
 theorem permanent_equilibrium_without_fixed_force :
     ∃ (w : ℤ → ℤ) (force : ℤ → ℝ) (P : ℤ → Prop),
       FiniteArrangements Set.univ w force ∧ InfinitePast Set.univ ∧ InfiniteFuture Set.univ ∧
-      Deterministic Set.univ w ∧ ¬ P (w (-1)) ∧ PermanentFrom Set.univ w P 0 := by
+      AutonomousLaw Set.univ w ∧ ¬ P (w (-1)) ∧ PermanentFrom Set.univ w P 0 := by
   refine ⟨id, fun s => (s : ℝ), fun s => max (-s) 0 = 0, fun c _ => ?_, fun _ _ => trivial,
     fun _ _ => trivial, ⟨fun s => s + 1, fun _ _ _ => rfl⟩, by simp, fun t _ ht => ?_⟩
   · refine Set.Subsingleton.finite fun a ha b hb => ?_
@@ -240,7 +240,7 @@ predicts. Nietzsche's answer to heat death needs the past to be infinite. -/
 theorem permanent_equilibrium_without_infinite_past :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ) (P : Bool → Prop),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfiniteFuture T ∧
-      Deterministic T w ∧ (0 ∈ T ∧ ¬ P (w 0)) ∧ PermanentFrom T w P 1 := by
+      AutonomousLaw T w ∧ (0 ∈ T ∧ ¬ P (w 0)) ∧ PermanentFrom T w P 1 := by
   refine ⟨Set.Ici 0, fun t => decide (1 ≤ t), fun _ => 0, (· = true), ⟨0, fun _ _ => rfl⟩,
     fun _ _ => Set.toFinite _, fun t ht => ?_, ⟨fun _ => true, fun t ht _ => ?_⟩,
     ⟨Set.mem_Ici.mpr le_rfl, by simp⟩, fun t _ ht => by simpa using ht⟩
@@ -257,7 +257,7 @@ trivially. -/
 theorem permanent_equilibrium_without_infinite_future :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ) (P : Bool → Prop),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧
-      Deterministic T w ∧ (-1 ∈ T ∧ ¬ P (w (-1))) ∧ PermanentFrom T w P 0 := by
+      AutonomousLaw T w ∧ (-1 ∈ T ∧ ¬ P (w (-1))) ∧ PermanentFrom T w P 0 := by
   refine ⟨Set.Iic 0, fun t => decide (t % 2 = 0), fun _ => 0, (· = true), ⟨0, fun _ _ => rfl⟩,
     fun _ _ => Set.toFinite _, fun t ht => ?_, ⟨fun b => !b, fun t _ _ => ?_⟩,
     ⟨by simp, by decide⟩, fun t ht h0 => ?_⟩
@@ -277,7 +277,7 @@ ones.
 theorem permanent_equilibrium_without_determinism :
     ∃ (w : ℤ → Bool) (force : Bool → ℝ) (P : Bool → Prop),
       FixedForce Set.univ w force ∧ FiniteArrangements Set.univ w force ∧
-      InfinitePast Set.univ ∧ InfiniteFuture Set.univ ∧ ¬ Deterministic Set.univ w ∧
+      InfinitePast Set.univ ∧ InfiniteFuture Set.univ ∧ ¬ AutonomousLaw Set.univ w ∧
       ¬ P (w (-1)) ∧ PermanentFrom Set.univ w P 0 := by
   refine ⟨fun t => decide (0 ≤ t), fun _ => 0, (· = true), ⟨0, fun _ _ => rfl⟩,
     fun _ _ => Set.toFinite _, fun _ _ => trivial, fun _ _ => trivial, ?_, by decide,

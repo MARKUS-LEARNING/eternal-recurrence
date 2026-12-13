@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **PR A: autonomy, the clock, and three kinds of state.** Breaking rename: premise 5 `Deterministic` is now `AutonomousLaw`, and `needs_determinism` is now `needs_autonomous_law`. The old names remain as deprecated aliases for one release.
+  - `TimeDependentLaw` and `every_history_has_time_dependent_law`: determinism with a law that may depend on time constrains no single history, so the premise's content is autonomy.
+  - `needs_autonomy`: three states, a fixed force, all of time, change at every step and a time-dependent law, with no recurrence. `two_states_never_at_rest_period_two`: three states are the fewest.
+  - `autonomy_by_clock_has_infinitely_many_states` and `great_year_of_periodic_time_dependence`: an unbounded clock in the state gives autonomy and destroys recurrence; a periodic one keeps it.
+  - `Admissible`, `Actual`, `actual_subset_admissible`: possible, admissible and actual states named and kept apart. `FiniteArrangements` is restated with `Admissible`, with the same content.
+  - Premise 5's status is split three ways: necessary succession is a direct textual statement; autonomy is a formal assumption with textual motivation; excluding every law that depends on time is an open problem.
+
 - **Audit coverage.** `scripts/check_module_coverage.py` discovers every Lean source module under `EternalRecurrence/` on the filesystem, tracked or not. It fails unless `Axioms.lean` (the audit environment) and the root each import every one, matched by exact `import` lines, and it compiles a generated file that imports exactly the discovered modules and runs the audit. CI runs it, plus a negative test: an untracked, unreferenced probe module must make it fail. Its first run found that the root did not import `Audit` directly; it now does.
 - **Wording.** The README no longer calls `leanchecker` an independent proof checker: it replays declarations through the same kernel, separately from the elaborator. The audit is described as establishing that declarations use only the three standard axioms, not that the project uses none.
 

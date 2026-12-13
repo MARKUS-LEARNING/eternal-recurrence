@@ -33,6 +33,7 @@ So the left column proves Nietzsche's claim and the right column shows what repl
 | 1 | `transient_never_returns` | Without reversibility a moment can be lost for good. | Classical | Proved |
 | [Argument](EternalRecurrence/Argument.lean) | `nietzsche_argument` | The six premises imply a great year that brings back every moment, returns without end, and a world that never rests. | This project's model | Proved |
 | Argument | `needs_…` (six theorems) | Drop any one premise: a world where the other five hold and the conclusion fails. | This project's model | Proved |
+| Argument | `needs_autonomy` | Finitely many states, a fixed force, all of time, change at every step and a law that depends on the moment: no recurrence. The argument needs an *autonomous* law, not determinism in general. | This project's model | Proved |
 | Argument | `rest_without_fixed_force`, `rest_without_finite_arrangements` | Without either of the first two premises, the world may come to rest. | This project's model | Proved |
 | Argument | `returns_without_still_moving` | Without "not yet at rest", the great year and the returns still follow. | This project's model | Proved |
 | Argument | `great_year_without_infinite_future` | Without an infinite future the great year still follows, from four premises. | This project's model | Proved |
@@ -71,7 +72,7 @@ So the left column proves Nietzsche's claim and the right column shows what repl
 
 ## What Lean settled about Nietzsche
 
-**The logic is valid.** [`Argument.lean`](EternalRecurrence/Argument.lean) lists the premises: a fixed quantity of force, finitely many arrangements of that force, an infinite past, an infinite future, a fixed law, and a world not yet at rest. The conclusion follows from these, and each premise is needed for some part of it. It has three parts: a *great year* (one period brings every moment back; if time stops, the last moments repeat earlier ones), *returns forever* (each moment comes back after any time you name), and *never at rest*.
+**The logic is valid.** [`Argument.lean`](EternalRecurrence/Argument.lean) lists the premises: a fixed quantity of force, finitely many arrangements of that force, an infinite past, an infinite future, an autonomous law (one rule taking each state to the next, the same at every moment), and a world not yet at rest. The conclusion follows from these, and each premise is needed for some part of it. It has three parts: a *great year* (one period brings every moment back; if time stops, the last moments repeat earlier ones), *returns forever* (each moment comes back after any time you name), and *never at rest*.
 
 **Each premise does a specific job.** Drop one premise and ask which parts of the conclusion still follow from the other five. A world where a part fails shows it does not follow (✗). Showing that a part does follow (✓) takes a proof about every world. Every ✓ and ✗ below is a theorem:
 
@@ -81,14 +82,14 @@ So the left column proves Nietzsche's claim and the right column shows what repl
 | finitely many arrangements | ✗ | ✗ | ✗ |
 | infinite past | ✗ | ✗ | ✗ |
 | infinite future | ✓ | ✗ | ✓ |
-| determinism | ✗ | ✗ | ✗ |
+| autonomous law | ✗ | ✗ | ✗ |
 | not yet at rest | ✓ | ✓ | ✗ |
 
 Every ✗ world satisfies all five other premises, so each conclusion has exactly one smallest set of premises that gives it, and every larger set gives it too. This settles all 64 combinations of the six premises:
 
 | Conclusion | Smallest set of premises | Proved by |
 |---|---|---|
-| Great year | fixed force, finitely many arrangements, infinite past, determinism | `great_year_without_infinite_future` |
+| Great year | fixed force, finitely many arrangements, infinite past, autonomous law | `great_year_without_infinite_future` |
 | Returns forever | the same four, plus the infinite future | `returns_without_still_moving` |
 | Never at rest | the same four, plus "not yet at rest" | `never_at_rest_without_infinite_future` |
 
@@ -98,9 +99,19 @@ The asymmetry has a source: the law runs forward, each state fixing the next one
 
 **Becoming in steps.** Nietzsche's own picture of becoming is one of steps: in 11[245] "alles Werden bewegt sich in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (all becoming moves in the repetition of a determinate number of perfectly identical states). [`ContinuousTime.lean`](EternalRecurrence/ContinuousTime.lean) shows why, once clock time is put back. A world of finitely many separate states cannot change continuously, since it would need arrangements in between, and two different total arrangements "can have nothing the same" (11[202]; `finite_world_cannot_flow`). Nietzsche reasons from infinite time to infinitely many states (11[202]). That needs every arrangement to end, which the model assumes: his "never at rest" in clock time (36[15]). The other direction is proved: among finitely many arrangements there is a shortest, so infinitely many of them take infinitely long and there is no Zeno crowding (`no_zeno`). The world recurs exactly in clock time if the durations repeat with the arrangements (`clock_period_of_repeating_durations`). That holds if each arrangement fixes its own duration, a premise Nietzsche does not state (`clock_recurrence_of_lawful_tempo`). If the tempo can change, the arrangements still recur but the clock need not (`clock_needs_repeating_durations`). So the return that holds unconditionally is a return of kind, the same arrangement after the same number of steps, not of the same clock instant. Nietzsche's name for the doctrine says as much: "Die Wiederkunft des Gleichen" (11[141]), the return of the same. "Time is discrete in its arrangements and continuous as becoming" and the return of kind are MARKUS-LEARNING's formulations, worked out with the answers behind these results and formalized with Claude; that duration may be relative is the project's reading, not Nietzsche's.
 
-**The great year is exactly a finite world.** Given an infinite past and a fixed law, one period brings every moment back if and only if the world only ever takes finitely many states (`great_year_iff_finite_states`). One direction is the argument above. For the other, take any `p` consecutive moments, where `p` is the period: a moment before them walks forward into them a period at a time, a moment after them walks back, and the state never changes on the way. So the world shows at most `p` states. This is Nietzsche's own formulation: in 11[245] all becoming moves "in the repetition of a determinate number of perfectly identical states". It also locates the dispute. Fixed force and finite arrangements do one job, to make the world's states finitely many (`finite_states_of_force`). Any world with an infinite past and a law but no great year must take infinitely many states, and that is exactly what Simmel's wheels do. Both hypotheses are needed (`finite_states_need_law`, `finite_states_need_infinite_past`). The window argument was worked out by MARKUS-LEARNING and formalized with Claude.
+**The great year is exactly a finite world.** Given an infinite past and an autonomous law, one period brings every moment back if and only if the world only ever takes finitely many states (`great_year_iff_finite_states`). One direction is the argument above. For the other, take any `p` consecutive moments, where `p` is the period: a moment before them walks forward into them a period at a time, a moment after them walks back, and the state never changes on the way. So the world shows at most `p` states. This is Nietzsche's own formulation: in 11[245] all becoming moves "in the repetition of a determinate number of perfectly identical states". It also locates the dispute. Fixed force and finite arrangements do one job, to make the world's states finitely many (`finite_states_of_force`). Any world with an infinite past and a law but no great year must take infinitely many states, and that is exactly what Simmel's wheels do. Both hypotheses are needed (`finite_states_need_law`, `finite_states_need_infinite_past`). The window argument was worked out by MARKUS-LEARNING and formalized with Claude.
 
 **One step is a hidden premise.** Nietzsche infers "finitely many states" from "a fixed quantity of force". That does not follow. The premise used here is only as strong as his own wording in 11[202], where the combinations "of this force" are "determinate and not infinite": it constrains the amounts of force the world actually has, and says nothing about other amounts. `needs_finite_arrangements` gives a world whose force never changes, with infinitely many states, where nothing returns. This is where Simmel's objection lands. The premise is needed for *his deduction*, not for recurrence itself: a world can recur exactly with infinitely many possible arrangements at its one amount of force, as a harmonic oscillator does (`recurrence_without_finite_arrangements`). What recurrence needs, given a law and an infinite past, is finitely many *actual* states (`great_year_iff_finite_states`).
+
+Three kinds of state are kept apart:
+
+| Kind of state | Finite? | What it does |
+|---|---|---|
+| Possible: all of `S` | not assumed | nothing |
+| Admissible: those holding the world's amount of force (`Admissible`) | assumed, premise 2 (*formal assumption*) | sufficient for the conclusion with the other five premises (`nietzsche_argument`); not necessary (`recurrence_without_finite_arrangements`) |
+| Actual: those the world takes (`Actual`) | derived | necessary and sufficient for a great year, under the hypotheses of `great_year_iff_finite_states`: an autonomous law and an infinite past |
+
+Two non-implications go together. Conservation does not imply finitely many admissible states (`needs_finite_arrangements`). And infinitely many admissible states do not imply that nothing returns (`recurrence_without_finite_arrangements`). So Nietzsche's finite-arrangement premise is one route to recurrence, not a mathematical necessity of it.
 
 **The premises answer the physics of his day.** The fixed quantity of force is the first law of thermodynamics: energy is neither created nor destroyed. Rudolf Clausius (1865) put the two laws together as "the energy of the world is constant; the entropy of the world tends to a maximum". The second sentence predicts a final equilibrium, the heat death of the universe. Nietzsche answers it by name in 14[188]: if mechanism cannot escape the final state that "Thompson" (William Thomson, Lord Kelvin) drew from it, mechanism is refuted; and if the world could reach an equilibrium, "this state would have to have been reached. But it has not been reached." Conservation alone does not give finitely many states, though: a fixed amount of energy can be spread over a continuum of arrangements. That gap is the hidden premise above.
 
@@ -120,6 +131,7 @@ The asymmetry has a source: the law runs forward, each state fixing the next one
 - *Time counts successive arrangements, not seconds.* In 11[245] all becoming moves "in the repetition of a determinate number of perfectly identical states". With only finitely many arrangements there is nothing between one and the next, so the world passes from one to another. This is proved, not assumed: [`ContinuousTime.lean`](EternalRecurrence/ContinuousTime.lean) shows that a finite world cannot change continuously, and puts clock time back.
 - *Force is one quantity per state.* The model uses only that the world's amount of force is fixed.
 - *The law is necessity, not a law of nature.* In *The Gay Science* §109 there are no laws in nature, "only necessities". The rule `f` says only that the present state fixes the next.
+- *The law is autonomous, and that is a formal assumption.* Determinism alone constrains nothing: every history follows some law that may depend on the moment (`every_history_has_time_dependent_law`). The premise is that the same state always has the same successor. Nietzsche describes necessary succession between moments (11[148], 11[202]: *direct*); that the law is autonomous is a *formal assumption* those passages motivate; whether he meant to exclude every law that depends on time is *open*, since 11[202]'s "die Zeit, in der das All seine Kraft übt" leaves room for one. Without autonomy, three states that change at every step need not recur (`needs_autonomy`). And what counts as the complete state matters: with an unbounded clock in the state the law is autonomous but nothing recurs (`autonomy_by_clock_has_infinitely_many_states`); with a law that depends on time only periodically, recurrence survives (`great_year_of_periodic_time_dependence`).
 
 Time moves in whole ticks everywhere except the continuous-time wheels of Tier 2 and the clock time of `ContinuousTime.lean`. Tiers 2 and 3 drop the finiteness of the state space, not the ticks. Every main theorem carries a docstring saying how its Lean statement matches the informal claim and where it is narrower.
 
@@ -195,7 +207,13 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 'EternalRecurrence.Argument.recurrence_without_finite_arrangements' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.needs_infinite_past' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.needs_infinite_future' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EternalRecurrence.Argument.needs_determinism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.needs_autonomous_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.every_history_has_time_dependent_law' does not depend on any axioms
+'EternalRecurrence.Argument.two_states_never_at_rest_period_two' depends on axioms: [propext]
+'EternalRecurrence.Argument.needs_autonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.autonomy_by_clock_has_infinitely_many_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.great_year_of_periodic_time_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.actual_subset_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.needs_still_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.possible_states_need_not_occur' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.every_possible_state_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]

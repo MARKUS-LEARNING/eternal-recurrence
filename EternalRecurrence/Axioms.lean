@@ -91,9 +91,37 @@ use only Lean's three standard axioms. -/
 #guard_msgs in
 #print axioms Argument.needs_infinite_future
 
-/-- info: 'EternalRecurrence.Argument.needs_determinism' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'EternalRecurrence.Argument.needs_autonomous_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Argument.needs_determinism
+#print axioms Argument.needs_autonomous_law
+
+/-- info: 'EternalRecurrence.Argument.every_history_has_time_dependent_law' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Argument.every_history_has_time_dependent_law
+
+/-- info: 'EternalRecurrence.Argument.two_states_never_at_rest_period_two' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms Argument.two_states_never_at_rest_period_two
+
+/-- info: 'EternalRecurrence.Argument.needs_autonomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.needs_autonomy
+
+/-- info: 'EternalRecurrence.Argument.autonomy_by_clock_has_infinitely_many_states' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.autonomy_by_clock_has_infinitely_many_states
+
+/-- info: 'EternalRecurrence.Argument.great_year_of_periodic_time_dependence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.great_year_of_periodic_time_dependence
+
+/-- info: 'EternalRecurrence.Argument.actual_subset_admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.actual_subset_admissible
 
 /-- info: 'EternalRecurrence.Argument.needs_still_moving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
