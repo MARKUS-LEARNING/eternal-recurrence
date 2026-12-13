@@ -3,6 +3,8 @@
 [![Lean](https://github.com/MARKUS-LEARNING/eternal-recurrence/actions/workflows/lean.yml/badge.svg)](https://github.com/MARKUS-LEARNING/eternal-recurrence/actions/workflows/lean.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25139608.svg)](https://doi.org/10.5281/zenodo.25139608)
 
+**[Guided abstract](https://markus-learning.github.io/eternal-recurrence/)**: an interactive tour of the argument, what each premise does, and how each claim is checked.
+
 In 1881 Friedrich Nietzsche wrote down an argument that everything that happens will happen again, forever. This project writes that argument, the main objection to it, and its true modern descendants in Lean 4, a language in which a computer checks every step of a proof.
 
 **Scope.** This is a reconstruction of the argument in Nietzsche's notebooks of 1881–1888, read alongside his published works and in the spirit of his philosophy. It is not a claim about his doctrine, or about whether he held the recurrence to be true. Each premise is stated as strongly as his own words and no more, and its Lean docstring quotes them. Where one of his inferences fails, the project says so rather than changing his premises.
@@ -202,9 +204,11 @@ docs/ClaimRegister.md          every headline theorem's hypotheses, with their s
 docs/QuantumRecurrence.md      the quantum story in words
 docs/KindsOfRecurrence.md      the senses of "return", and which imply which
 docs/AxiomReport.txt           every declaration and the axioms it rests on
-scripts/                       the coverage check, the axiom report, the quotation check
+scripts/                       the coverage check, the axiom report, the quotation check, the site build
+site/                          the guided abstract, published to GitHub Pages
 test/AuditFixture/             modules the axiom audit must reject
 .github/workflows/lean.yml     rebuilds everything on each push
+.github/workflows/pages.yml    publishes site/ with the current claim register and axiom report
 ```
 
 **Names.** Tier 0 is kept byte-for-byte as first written, so its names (`orbit`, `eternal_recurrence`, …) sit outside any namespace, and its two `#print axioms` lines print on every build. Everything else lives in the `EternalRecurrence` namespace and follows [Mathlib's naming conventions](https://mathlib.org/contribute/naming.html), except the premise-dropping theorems in `Argument.lean` (`needs_fixed_force`, …), which are named for the reader. Renamed theorems keep their old name as a deprecated alias for a while.

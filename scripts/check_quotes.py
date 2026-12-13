@@ -8,7 +8,7 @@ CACHE_DIR holds pages of the digital critical edition saved from Nietzsche Sourc
 `FW.html` for *The Gay Science*. The script does not download them, and CI does not run it.
 
 A quotation is any text in straight double quotes, in the README, changelog, citation file,
-`docs/` and the Lean sources, that contains German, except the titles of other authors' works
+`docs/`, the Lean sources and the site, that contains German, except the titles of other authors' works
 listed in `OTHER_AUTHORS`. Quotations may wrap across lines. Each is split at ellipses (`…`) and
 at bracketed insertions (`[ist]`); each piece must occur in the text of some cached page,
 compared with whitespace collapsed and quotation marks removed. Every quotation that does not
@@ -72,12 +72,17 @@ def main() -> int:
 
     files = subprocess.run(
         ["git", "ls-files", "README.md", "CHANGELOG.md", "CITATION.cff", "docs/*.md",
-         "EternalRecurrence/*.lean"],
+         "EternalRecurrence/*.lean", "site/*.html"],
         capture_output=True, text=True, check=True,
     ).stdout.split()
     uses: dict[str, set[str]] = {}
     for f in files:
-        for q in QUOTE.findall(Path(f).read_text(encoding="utf-8")):
+        text = Path(f).read_text(encoding="utf-8")
+        if f.endswith(".html"):
+            # Only the page's text: attribute values, scripts and styles also use straight quotes.
+            text = re.sub(r"<(script|style)\b.*?</\1>", " ", text, flags=re.S)
+            text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+        for q in QUOTE.findall(text):
             q = " ".join(q.split())
             if GERMAN.search(q) and q not in OTHER_AUTHORS:
                 uses.setdefault(q, set()).add(f)
