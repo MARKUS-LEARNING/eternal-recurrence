@@ -12,7 +12,7 @@ Energy is described by an operator `H`, the **Hamiltonian** (after William Rowan
 
 Write the state as a sum over energy levels. Over a time `t`, the part with energy `E` is multiplied by `exp(-iEt)` (in units where `ħ = 1`). That factor is a point on a circle, turning at a speed set by `E`.
 
-So a system with `n` energy levels is `n` wheels, each with its own speed. This is Simmel's machine again. If the speeds have irrational ratios, the wheels never realign exactly. By the same reasoning as in Tier 3, they realign as nearly as you like, infinitely often.
+So a system with `n` energy levels is `n` wheels, each with its own speed. This is Simmel's machine again. (Physically one wheel is redundant: turning every wheel by the same amount, a *global phase*, changes no prediction, so only the `n − 1` differences between wheels matter. The Lean theorem measures the vector itself, global phase included, so it uses all `n`.) If the speeds have irrational ratios, the wheels never realign exactly. By the same reasoning as in Tier 3, they realign as nearly as you like, infinitely often.
 
 ## The theorem
 
@@ -26,7 +26,7 @@ P. Bocchieri and A. Loinger, "Quantum Recurrence Theorem", *Physical Review* 107
 
 | | Status |
 |---|---|
-| Finitely many energy levels | **Proved**: `quantum_recurrence` |
+| Finite-dimensional state space, hence finitely many energy levels | **Proved**: `quantum_recurrence` |
 | Infinitely many discrete levels | Not formalized |
 | Continuous spectrum, such as a free particle | The theorem does not apply. A wave packet can spread out and never return. |
 
@@ -36,4 +36,4 @@ The Lean proof takes a shortcut. The evolution operators of a finite-dimensional
 
 ## How long would it take?
 
-The theorem gives no time limit, but an older one does. Dirichlet's simultaneous approximation theorem says that for any `n` wheels and any whole number `M ≥ 1`, some tick `q` with `1 ≤ q ≤ Mⁿ` puts every wheel within `1/M` of a turn of its mark. It is a pigeonhole argument, like Tier 0's. So a return to within `ε` is guaranteed within about `(1/ε)ⁿ` ticks. That is an upper bound, not a prediction. For everyday objects `n` is astronomically large, so the return is certain in the mathematics and far beyond observation. (Not yet formalized here.)
+The theorem gives no time limit, but an older one does. Dirichlet's simultaneous approximation theorem says that for any `n` wheels and any whole number `M ≥ 1`, some tick `q` with `1 ≤ q ≤ Mⁿ` puts every wheel within `1/M` of a turn of its mark. It is a pigeonhole argument, like Tier 0's. A wheel that is off by a fraction `x` of a turn moves its part of the state by at most `2πx`, and the probabilities add up to 1, so the whole state is then within `2π/M` of where it began. Taking `M` about `2π/ε`, a return to within `ε` is guaranteed within about `(2π/ε)ⁿ` ticks. That is an upper bound, not a prediction. For everyday objects `n` is astronomically large, so the return is certain in the mathematics and far beyond observation. (Not yet formalized here.)

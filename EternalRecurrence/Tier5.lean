@@ -10,7 +10,7 @@ import Mathlib.Topology.Algebra.Star.Unitary
 import Mathlib.Tactic
 
 /-!
-# Tier 5. Quantum recurrence, finitely many energy levels
+# Tier 5. Quantum recurrence, finite-dimensional case
 
 In quantum mechanics the state of a system is a vector `ψ`, and time acts on it by
 `ψ ↦ exp(-i t H) ψ`, where `H` (the *Hamiltonian*) is the self-adjoint operator of energy, in

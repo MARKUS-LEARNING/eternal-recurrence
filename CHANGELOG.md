@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2 (2026-12-12)
+
+Follow-up fixes from a second outside review.
+
+- **README.** The summary now says the conclusion includes "never at rest", which is what makes every premise needed.
+- **Argument.** `every_possible_state_occurs` no longer assumes a fixed quantity of force; the law and an infinite future suffice. A shared helper, `run_forward`, replaces two copies of the same induction. The note on how strong the extra premise is now says which amount of force it constrains.
+- **Tier 4.** `IsMarkovChain` now requires a probability measure as one of its fields, so it can no longer hold for meaningless tables.
+- **Tier 5 and the quantum note.** The title says "finite-dimensional case". The note explains that a global phase makes one wheel redundant physically, and the return-time bound is corrected to about `(2π/ε)ⁿ` ticks.
+- **README.** Glossary entries completed; secondary literature (Sinhababu 2024, Loeb 2010, Krueger 1978) added to the sources.
+
 ## 0.2.1 (2026-12-12)
 
 Corrections after an outside review. Three claims in 0.2.0 were wrong.

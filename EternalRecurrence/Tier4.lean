@@ -178,12 +178,13 @@ The textbook form is `Prob(X (n+1) = j | X 0 = h 0, …, X n = h n) = P (h n) j`
 multiplied out, `Prob(past and next) = Prob(past) * P (h n) j`, which says the same thing and
 avoids dividing by zero when the past in question is impossible.
 
-The definition is meant for a probability measure `μ`. With a measure of infinite size, `μ.real`
-reads infinite probabilities as `0` and the condition can hold for meaningless tables. Every
-theorem below assumes `[IsProbabilityMeasure μ]`. -/
+The third field requires `μ` to be a probability measure. Without it, a measure of infinite size
+would make `μ.real` read infinite sizes as `0`, and the condition could hold for any table at all.
+-/
 structure IsMarkovChain (P : Matrix S S ℝ) (X : ℕ → Ω → S) (μ : Measure Ω) : Prop where
   measurable : ∀ n, Measurable (X n)
   step : ∀ n h j, μ.real (Past X n h ∩ {ω | X (n + 1) ω = j}) = μ.real (Past X n h) * P (h n) j
+  isProbability : IsProbabilityMeasure μ
 
 variable {P : Matrix S S ℝ} {X : ℕ → Ω → S} {μ : Measure Ω} [IsProbabilityMeasure μ]
 
@@ -401,7 +402,7 @@ theorem markov_chain_exists (hP : P ∈ Matrix.rowStochastic ℝ S) (i₀ : S) :
   let κ (n : ℕ) : Kernel (Π _ : Iic n, S) S :=
     base.comap (fun x => x ⟨n, mem_Iic.2 le_rfl⟩) (measurable_pi_apply _)
   let ν := Kernel.trajMeasure (X := fun _ => S) (Measure.dirac i₀) κ
-  refine ⟨ν, inferInstance, ⟨fun n => measurable_pi_apply n, fun n h j => ?_⟩, ?_⟩
+  refine ⟨ν, inferInstance, ⟨fun n => measurable_pi_apply n, fun n h j => ?_, inferInstance⟩, ?_⟩
   · let g : Π _ : Iic n, S := fun k => h k
     have hpast : Past (fun n (ω : ℕ → S) => ω n) n h =
         Preorder.frestrictLe (π := fun _ => S) n ⁻¹' {g} := by
