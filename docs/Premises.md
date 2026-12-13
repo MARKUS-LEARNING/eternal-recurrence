@@ -22,10 +22,40 @@ This note sets each part of the formal argument in [`Argument.lean`](../EternalR
 | Finitely many arrangements | `FiniteArrangements` | "die Zahl der Lagen Veränderungen Combinationen und Entwicklungen dieser Kraft … bestimmt und nicht unendlich" (11[202]); "eine berechenbare Zahl von Combinationen" (14[188]) | The number of positions, changes, combinations and developments of this force … determinate and not infinite; a calculable number of combinations | Interpretive |
 | Infinite past | `InfinitePast` | "bis diesen Augenblick ist schon eine Unendlichkeit abgelaufen" (11[202]); "regressus in infinitum" (14[188]) | Up to this moment an infinity has already elapsed | Interpretive |
 | Infinite future | `InfiniteFuture` | "die Zeit, in der das All seine Kraft übt, [ist] unendlich"; "ewig thätig" (11[202]) | The time in which the universe exerts its force is infinite; eternally active | Interpretive |
-| Determinism | `Deterministic` | "die, welche sie gebar und die, welche aus ihr entsteht" (11[202]); "der, der ihn gebar" (11[245]) | The one that gave birth to it and the one that arises from it; the one that gave birth to it | Interpretive (unstated by Nietzsche) |
+| Autonomous law | `AutonomousLaw` | "die, welche sie gebar und die, welche aus ihr entsteht" (11[202]); "der, der ihn gebar" (11[245]) | The one that gave birth to it and the one that arises from it; the one that gave birth to it | Formal assumption, with textual motivation: necessary succession is a direct textual statement; excluding every law that depends on time is an open problem |
 | Not yet at rest | `StillMoving` | "Der augenblickliche Zustand widerspricht der Annahme" (11[245]) | The present state contradicts the assumption (that an equilibrium was ever reached) | Interpretive |
 
-Determinism is the one premise Nietzsche uses without stating. His step from the return of the present state to the return of "the one that gave birth to it" and "the one that arises from it" needs each state to fix its successor.
+The autonomous law is the one premise Nietzsche uses without stating. His step from the return of the present state to the return of "the one that gave birth to it" and "the one that arises from it" needs each state to fix its successor, the same way whenever it occurs.
+
+### Premise 5: three claims, three statuses
+
+| Claim | Status |
+|---|---|
+| Nietzsche describes necessary succession between moments: "der Augenblick, der diesen gebar … das Kind des jetzigen" (11[148]); "die, welche sie gebar und die, welche aus ihr entsteht" (11[202]); "Es giebt nur Nothwendigkeiten" (FW §109) | Direct textual statement |
+| The argument assumes an autonomous, time-homogeneous law (`AutonomousLaw`) | Formal assumption, with the passages above as motivation |
+| Nietzsche meant to exclude every law that depends on time | Open problem: "die Zeit, in der das All seine Kraft übt" (11[202]) leaves room for absolute time as a parameter of the law, without time being a further force |
+
+Determinism in the broad sense, a law allowed to depend on the moment, constrains no single history: every history has one (`every_history_has_time_dependent_law`). All of the premise's content is autonomy. Without it, a world with three states, a fixed force and all of time, changing at every step, need not recur (`needs_autonomy`). Three states are the fewest: with two, change at every step forces a period of two (`two_states_never_at_rest_period_two`).
+
+### State identity and the clock problem
+
+What counts as the complete state decides both autonomy and finitude.
+
+- *An unbounded clock in the state.* Recording the moment, `(t, w t)`, makes the law autonomous, but every augmented state is new, so nothing recurs, whatever the forces do (`autonomy_by_clock_has_infinitely_many_states`).
+- *Time left out.* Autonomy is then a substantive assumption about the forces.
+- *A periodic clock.* If the law depends on time only through `t mod N`, the augmented state `(t mod N, w t)` is finite and autonomous, and a great year follows (`great_year_of_periodic_time_dependence`).
+
+So the clock theorem does not show that laws depending on time need infinitely many states. It shows that an *unbounded* clock does. The boundary is between bounded and unbounded dependence on time.
+
+### Possible, admissible and actual states
+
+| Kind of state | Finite? | What it does |
+|---|---|---|
+| Possible: all of `S` | not assumed | nothing |
+| Admissible at the world's force (`Admissible`, premise 2) | formal assumption | sufficient for the conclusion with the other premises; not necessary (`recurrence_without_finite_arrangements`) |
+| Actual (`Actual`) | derived (`actual_subset_admissible`) | necessary and sufficient for a great year, under the hypotheses of `great_year_iff_finite_states`: an autonomous law and an infinite past |
+
+Conservation does not imply finitely many admissible states (`needs_finite_arrangements`), and infinitely many admissible states do not imply non-recurrence (`recurrence_without_finite_arrangements`).
 
 ## The conclusion
 

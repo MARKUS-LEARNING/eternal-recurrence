@@ -92,6 +92,22 @@ of force). -/
 def FixedForce (T : Set ℤ) (w : ℤ → S) (force : S → ℝ) : Prop :=
   ∃ c, ∀ t ∈ T, force (w t) = c
 
+/-! ### Three kinds of state
+
+*Possible* states are all of `S`; nothing is assumed about how many there are. *Admissible* states
+at force `c` are those with that amount of force: premise 2 says there are finitely many at the
+world's amount. *Actual* states are those the world takes. The three are kept apart:
+* finitely many admissible states is **sufficient** for the conclusion, given the other premises
+  (`nietzsche_argument`), and **not necessary** (`recurrence_without_finite_arrangements`);
+* finitely many actual states is **necessary and sufficient** for a great year, under the
+  hypotheses of `great_year_iff_finite_states`: an autonomous law and an infinite past. -/
+
+/-- The arrangements admissible at force `c`: those holding exactly that amount. -/
+abbrev Admissible (force : S → ℝ) (c : ℝ) : Set S := {s | force s = c}
+
+/-- The arrangements the world actually takes. -/
+abbrev Actual (T : Set ℤ) (w : ℤ → S) : Set S := w '' T
+
 /-- **Premise 2, finitely many arrangements.** Each amount of force the world actually has can be
 arranged in only finitely many ways. Amounts of force the world never has are left unconstrained.
 
@@ -101,7 +117,7 @@ unendlich" (determinate and not infinite). 14[188]: "eine berechenbare Zahl von 
 calculable number of combinations). Nietzsche derives this from premise 1; here it is a premise of
 its own, because it does not follow (`needs_finite_arrangements`). -/
 def FiniteArrangements (T : Set ℤ) (w : ℤ → S) (force : S → ℝ) : Prop :=
-  ∀ c, (∃ t ∈ T, force (w t) = c) → {s | force s = c}.Finite
+  ∀ c, (∃ t ∈ T, force (w t) = c) → (Admissible force c).Finite
 
 /-- The premise as stated before version 0.4.0, for every amount of force, implies the present
 one. So every theorem here also holds under the older, stronger premise. -/
@@ -122,15 +138,43 @@ def InfinitePast (T : Set ℤ) : Prop := ∀ t ∈ T, t - 1 ∈ T
 universe exerts its force is infinite), and the force is "ewig thätig" (eternally active). -/
 def InfiniteFuture (T : Set ℤ) : Prop := ∀ t ∈ T, t + 1 ∈ T
 
-/-- **Premise 5, determinism.** One fixed rule `f` turns each state into the next.
+/-- **Premise 5, an autonomous law.** One fixed rule `f` turns each state into the next: the
+next state is a function of the present state alone, the same function at every moment.
 
-Nietzsche uses this without stating it. In 11[202], if the present development is a repetition,
-then so are "die, welche sie gebar und die, welche aus ihr entsteht" (the one that gave birth to
-it and the one that arises from it); 11[245] argues the same of "der, der ihn gebar" (the state
-that gave birth to it). That step needs each state to fix its successor. The rule is necessity in
-the sense of *The Gay Science* §109, not a law of nature: see the module docstring. -/
-def Deterministic (T : Set ℤ) (w : ℤ → S) : Prop :=
+*What it says.* Not merely that the history is determined. Every history is determined by some
+law that may depend on the moment (`every_history_has_time_dependent_law`), so determinism in
+that broad sense says nothing about a single history. The content of this premise is
+*autonomy*: the same state always has the same successor, whenever it occurs.
+
+*Textual status.* Three claims, kept apart.
+* Nietzsche describes necessary succession between moments (*direct textual statement*):
+  11[148], "der Augenblick, der diesen gebar … das Kind des jetzigen" (the moment that gave
+  birth to this one … the child of the present one); 11[202], "die, welche sie gebar und die,
+  welche aus ihr entsteht" (the one that gave birth to it and the one that arises from it);
+  *The Gay Science* §109, "Es giebt nur Nothwendigkeiten" (there are only necessities).
+* The argument assumes the law is autonomous (*formal assumption*, with those passages as
+  motivation). His step from the return of the present to the return of "the one that gave birth
+  to it" needs it.
+* Whether he meant to exclude every law that depends on time is an *open problem*: 11[202] speaks
+  of "die Zeit, in der das All seine Kraft übt" (the time in which the universe exerts its force),
+  which leaves room for absolute time as a parameter of the law.
+
+*Why it matters.* Without autonomy, finitely many states need not recur (`needs_autonomy`). What
+counts as the complete state decides the matter: with an unbounded clock in the state the law is
+autonomous but nothing recurs (`autonomy_by_clock_has_infinitely_many_states`); with a periodic
+dependence on time recurrence survives (`great_year_of_periodic_time_dependence`).
+
+Called `Deterministic` before version 0.7.0. -/
+def AutonomousLaw (T : Set ℤ) (w : ℤ → S) : Prop :=
   ∃ f : S → S, ∀ t ∈ T, t + 1 ∈ T → w (t + 1) = f (w t)
+
+@[deprecated AutonomousLaw (since := "2026-12-13")]
+alias Deterministic := AutonomousLaw
+
+/-- **A law that may depend on the moment.** The next state is a function of the present state
+and of the time. Not a premise of the argument: every history satisfies it. -/
+def TimeDependentLaw (T : Set ℤ) (w : ℤ → S) : Prop :=
+  ∃ F : ℤ → S → S, ∀ t ∈ T, t + 1 ∈ T → w (t + 1) = F t (w t)
 
 /-- **Premise 6, no equilibrium reached yet.** At some moment ("now") the world still changes.
 
@@ -259,7 +303,7 @@ nothing about whether our universe satisfies the premises. -/
 theorem nietzsche_argument {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (h_future : InfiniteFuture T)
-    (h_det : Deterministic T w) (h_moving : StillMoving T w) :
+    (h_det : AutonomousLaw T w) (h_moving : StillMoving T w) :
     Recurrence T w := by
   obtain ⟨now, hnow, -, hmove⟩ := h_moving
   have hT := all_of_time h_past h_future hnow
@@ -290,7 +334,7 @@ number `r` of great years, forwards (`r > 0`) and backwards (`r < 0`). -/
 theorem countless_times {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (h_future : InfiniteFuture T)
-    (h_det : Deterministic T w) (h_moving : StillMoving T w) :
+    (h_det : AutonomousLaw T w) (h_moving : StillMoving T w) :
     ∃ p, 0 < p ∧ ∀ t r : ℤ, w (t + r * p) = w t := by
   obtain ⟨now, hnow, -⟩ := id h_moving
   have hT := all_of_time h_past h_future hnow
@@ -334,7 +378,7 @@ returns, though the world never rests. -/
 theorem needs_fixed_force :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
       ¬ FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
-      Deterministic T w ∧ StillMoving T w ∧
+      AutonomousLaw T w ∧ StillMoving T w ∧
       ¬ GreatYear T w ∧ ¬ ReturnsForever T w ∧ NeverAtRest T w := by
   refine ⟨Set.univ, id, fun s => s, ?_, ?_, fun _ _ => trivial, fun _ _ => trivial,
     ⟨(· + 1), fun _ _ _ => rfl⟩, ⟨0, trivial, trivial, by simp⟩, counting_no_return⟩
@@ -358,13 +402,13 @@ infinite past, is finitely many *actual* states (`great_year_iff_finite_states`)
 theorem needs_finite_arrangements :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
       FixedForce T w force ∧ ¬ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
-      Deterministic T w ∧ StillMoving T w ∧
+      AutonomousLaw T w ∧ StillMoving T w ∧
       ¬ GreatYear T w ∧ ¬ ReturnsForever T w ∧ NeverAtRest T w := by
   refine ⟨Set.univ, id, fun _ => 0, ⟨0, fun _ _ => rfl⟩, ?_, fun _ _ => trivial,
     fun _ _ => trivial, ⟨(· + 1), fun _ _ _ => rfl⟩, ⟨0, trivial, trivial, by simp⟩,
     counting_no_return⟩
   intro h
-  exact Set.infinite_univ (α := ℤ) (by simpa using h 0)
+  exact Set.infinite_univ (α := ℤ) (by simpa [Admissible] using h 0)
 
 /-- **Recurrence without finitely many arrangements.** Premise 2 is sufficient for the
 conclusion, given the others, but not necessary. Here every integer is a possible arrangement at
@@ -378,14 +422,14 @@ runs through finitely many possible arrangements; it is not the only route. -/
 theorem recurrence_without_finite_arrangements :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
       FixedForce T w force ∧ ¬ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
-      Deterministic T w ∧ StillMoving T w ∧ Recurrence T w := by
+      AutonomousLaw T w ∧ StillMoving T w ∧ Recurrence T w := by
   have hper : Periodic (fun t : ℤ => t % 2) 2 := fun t => by simp
   refine ⟨Set.univ, fun t => t % 2, fun _ => 0, ⟨0, fun _ _ => rfl⟩, ?_, fun _ _ => trivial,
     fun _ _ => trivial, ⟨fun s => 1 - s, fun t _ _ => by simp only; omega⟩,
     ⟨0, trivial, trivial, by simp⟩,
     ⟨2, two_pos, fun t _ _ => hper t⟩, fun t _ N => ?_, fun t _ _ => by simp only; omega⟩
   · intro h
-    exact Set.infinite_univ (α := ℤ) (by simpa using h 0 ⟨0, trivial, rfl⟩)
+    exact Set.infinite_univ (α := ℤ) (by simpa [Admissible] using h 0 ⟨0, trivial, rfl⟩)
   · obtain ⟨t', ht', he⟩ := returns_after_of_periodic two_pos hper t N
     exact ⟨t', trivial, ht', he⟩
 
@@ -400,7 +444,7 @@ to rest. Every part of the conclusion fails. -/
 theorem needs_infinite_past :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ ¬ InfinitePast T ∧ InfiniteFuture T ∧
-      Deterministic T w ∧ StillMoving T w ∧
+      AutonomousLaw T w ∧ StillMoving T w ∧
       ¬ GreatYear T w ∧ ¬ ReturnsForever T w ∧ ¬ NeverAtRest T w := by
   refine ⟨{t | 0 ≤ t}, fun t => decide (1 ≤ t), fun _ => 0, (finite_states_premises _ _).1,
     (finite_states_premises {t | 0 ≤ t} fun _ => true).2, ?_, ?_, ⟨fun _ => true, ?_⟩,
@@ -424,7 +468,7 @@ has no time left in which to return. -/
 theorem needs_infinite_future :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ ¬ InfiniteFuture T ∧
-      Deterministic T w ∧ StillMoving T w ∧
+      AutonomousLaw T w ∧ StillMoving T w ∧
       GreatYear T w ∧ ¬ ReturnsForever T w ∧ NeverAtRest T w := by
   refine ⟨{t | t ≤ 0}, fun t => decide (t % 2 = 0), fun _ => 0, (finite_states_premises _ _).1,
     (finite_states_premises {t | t ≤ 0} fun _ => true).2, ?_, ?_, ⟨not, ?_⟩,
@@ -441,12 +485,14 @@ theorem needs_infinite_future :
     omega
   · simp only [ne_eq, decide_eq_decide]; omega
 
-/-- **Without determinism.** The world is always `false`, except for a single uncaused flash of
-`true` at moment `0`. The flash never returns. -/
-theorem needs_determinism :
+/-- **Without an autonomous law.** The world is always `false`, except for a single flash of
+`true` at moment `0`, which no rule of the state explains. The flash never returns. Called
+`needs_determinism` before version 0.7.0; `needs_autonomy` is the stronger countermodel, which
+changes at every step. -/
+theorem needs_autonomous_law :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
-      ¬ Deterministic T w ∧ StillMoving T w ∧
+      ¬ AutonomousLaw T w ∧ StillMoving T w ∧
       ¬ GreatYear T w ∧ ¬ ReturnsForever T w ∧ ¬ NeverAtRest T w := by
   refine ⟨Set.univ, fun t => decide (t = 0), fun _ => 0, (finite_states_premises _ _).1,
     (finite_states_premises Set.univ fun _ => true).2, fun _ _ => trivial, fun _ _ => trivial,
@@ -471,7 +517,7 @@ makes the recurrence a genuine cycle. -/
 theorem needs_still_moving :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
-      Deterministic T w ∧ ¬ StillMoving T w ∧
+      AutonomousLaw T w ∧ ¬ StillMoving T w ∧
       GreatYear T w ∧ ReturnsForever T w ∧ ¬ NeverAtRest T w := by
   refine ⟨Set.univ, fun _ => true, fun _ => 0, (finite_states_premises _ _).1,
     (finite_states_premises Set.univ fun _ => true).2, fun _ _ => trivial, fun _ _ => trivial,
@@ -519,7 +565,7 @@ The infinite future is needed only for the "forever"; "not yet at rest" only for
 and at rest from `0` on. -/
 private theorem count_to_zero_premises :
     InfinitePast (Set.univ : Set ℤ) ∧ InfiniteFuture (Set.univ : Set ℤ) ∧
-      Deterministic Set.univ (fun t : ℤ => min t 0) ∧
+      AutonomousLaw Set.univ (fun t : ℤ => min t 0) ∧
       StillMoving Set.univ (fun t : ℤ => min t 0) ∧
       ¬ NeverAtRest Set.univ (fun t : ℤ => min t 0) :=
   ⟨fun _ _ => trivial, fun _ _ => trivial,
@@ -532,7 +578,7 @@ four premises hold, and yet the world rests from `0` on. -/
 theorem rest_without_fixed_force :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
       ¬ FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
-      Deterministic T w ∧ StillMoving T w ∧ ¬ NeverAtRest T w := by
+      AutonomousLaw T w ∧ StillMoving T w ∧ ¬ NeverAtRest T w := by
   obtain ⟨h3, h4, h5, h6, h7⟩ := count_to_zero_premises
   refine ⟨Set.univ, fun t => min t 0, fun s => s, ?_, ?_, h3, h4, h5, h6, h7⟩
   · rintro ⟨c, hc⟩
@@ -551,18 +597,18 @@ arrangements. -/
 theorem rest_without_finite_arrangements :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
       FixedForce T w force ∧ ¬ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
-      Deterministic T w ∧ StillMoving T w ∧ ¬ NeverAtRest T w := by
+      AutonomousLaw T w ∧ StillMoving T w ∧ ¬ NeverAtRest T w := by
   obtain ⟨h3, h4, h5, h6, h7⟩ := count_to_zero_premises
   refine ⟨Set.univ, fun t => min t 0, fun _ => 0, ⟨0, fun _ _ => rfl⟩, ?_, h3, h4, h5, h6, h7⟩
   intro h
-  exact Set.infinite_univ (by simpa using h 0)
+  exact Set.infinite_univ (by simpa [Admissible] using h 0)
 
 /-- **Without "not yet at rest", the returns still follow.** If the world is still moving, this is
 `nietzsche_argument`. If it is not, it never changes, so every moment returns at once. Only "never
 at rest" is lost (`needs_still_moving`). -/
 theorem returns_without_still_moving {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
-    (h_past : InfinitePast T) (h_future : InfiniteFuture T) (h_det : Deterministic T w) :
+    (h_past : InfinitePast T) (h_future : InfiniteFuture T) (h_det : AutonomousLaw T w) :
     GreatYear T w ∧ ReturnsForever T w := by
   by_cases hm : StillMoving T w
   · obtain ⟨hgy, hrf, -⟩ := nietzsche_argument h_force h_arr h_past h_future h_det hm
@@ -590,7 +636,7 @@ every moment an infinity has already elapsed", the present state has already bee
 a third time"; in 36[15] (1885, *The Will to Power* §1062), had the world been able to stand still
 "for only one moment", all becoming would long since have ended.
 
-The asymmetry between past and future comes from the law running forward: `Deterministic` makes
+The asymmetry between past and future comes from the law running forward: `AutonomousLaw` makes
 each state fix the *next* one. With a law running backward, the roles of the infinite past and the
 infinite future would swap. -/
 
@@ -663,7 +709,7 @@ private theorem recurring_loop {T : Set ℤ} {w : ℤ → S} {f : S → S}
 the proof of `great_year_without_infinite_future`, which uses premises 1 and 2 only to know that
 the world takes finitely many states. -/
 theorem great_year_of_finite_states {T : Set ℤ} {w : ℤ → S} (h_past : InfinitePast T)
-    (h_det : Deterministic T w) (hfin : (w '' T).Finite) : GreatYear T w := by
+    (h_det : AutonomousLaw T w) (hfin : (w '' T).Finite) : GreatYear T w := by
   obtain ⟨f, hf⟩ := h_det
   rcases T.eq_empty_or_nonempty with hT | hne
   · exact ⟨1, one_pos, fun t ht _ => by simp [hT] at ht⟩
@@ -693,7 +739,7 @@ backwards: they repeat earlier moments rather than later ones (`returns_backward
 no moments at all (`T = ∅`) the statement holds trivially. -/
 theorem great_year_without_infinite_future {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
-    (h_past : InfinitePast T) (h_det : Deterministic T w) : GreatYear T w :=
+    (h_past : InfinitePast T) (h_det : AutonomousLaw T w) : GreatYear T w :=
   great_year_of_finite_states h_past h_det (finite_states_of_force h_force h_arr)
 
 /-- **Without an infinite future, the world still never rests.**
@@ -712,7 +758,7 @@ the world been able to stand still for one moment, all becoming would long since
 not physical equilibrium. -/
 theorem never_at_rest_without_infinite_future {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
-    (h_past : InfinitePast T) (h_det : Deterministic T w) (h_moving : StillMoving T w) :
+    (h_past : InfinitePast T) (h_det : AutonomousLaw T w) (h_moving : StillMoving T w) :
     NeverAtRest T w := by
   obtain ⟨f, hf⟩ := h_det
   obtain ⟨now, hnow, hnow1, hmove⟩ := h_moving
@@ -846,7 +892,7 @@ is `great_year_of_finite_states`; the other, which needs only the infinite past,
 fails: with an infinite past, an endless run of new states can lead into a loop, so some states
 return while infinitely many occur. -/
 theorem great_year_iff_finite_states {T : Set ℤ} {w : ℤ → S} (h_past : InfinitePast T)
-    (h_det : Deterministic T w) : GreatYear T w ↔ (w '' T).Finite :=
+    (h_det : AutonomousLaw T w) : GreatYear T w ↔ (w '' T).Finite :=
   ⟨finite_states_of_great_year h_past, great_year_of_finite_states h_past h_det⟩
 
 /-- **Without the law, finitely many states need not give a great year.** Time runs forever in
@@ -855,7 +901,7 @@ every other moment. No law produces this history, since `false` is followed once
 otherwise by `false`, and no period brings moment `0` back. So `great_year_iff_finite_states`
 needs its law. -/
 theorem finite_states_need_law :
-    ∃ (T : Set ℤ) (w : ℤ → Bool), InfinitePast T ∧ ¬ Deterministic T w ∧ (w '' T).Finite ∧
+    ∃ (T : Set ℤ) (w : ℤ → Bool), InfinitePast T ∧ ¬ AutonomousLaw T w ∧ (w '' T).Finite ∧
       ¬ GreatYear T w := by
   refine ⟨Set.univ, fun t => decide (t = 0), fun _ _ => trivial, ?_, Set.toFinite _, ?_⟩
   · rintro ⟨f, hf⟩
@@ -872,7 +918,7 @@ moment `0` in state `0`; the law then moves the world to state `1`, where it sta
 and a law, but the opening moment never comes back. So `great_year_iff_finite_states` needs its
 infinite past. -/
 theorem finite_states_need_infinite_past :
-    ∃ (T : Set ℤ) (w : ℤ → ℤ), ¬ InfinitePast T ∧ Deterministic T w ∧ (w '' T).Finite ∧
+    ∃ (T : Set ℤ) (w : ℤ → ℤ), ¬ InfinitePast T ∧ AutonomousLaw T w ∧ (w '' T).Finite ∧
       ¬ GreatYear T w := by
   refine ⟨{t | 0 ≤ t}, fun t => min t 1, fun h => ?_, ⟨fun s => min (s + 1) 1, fun t _ _ => ?_⟩,
     ?_, ?_⟩
@@ -934,7 +980,7 @@ and never occurs. -/
 theorem possible_states_need_not_occur :
     ∃ (T : Set ℤ) (w : ℤ → Fin 3) (force : Fin 3 → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
-      Deterministic T w ∧ StillMoving T w ∧ ¬ EveryPossibleStateOccurs T w force := by
+      AutonomousLaw T w ∧ StillMoving T w ∧ ¬ EveryPossibleStateOccurs T w force := by
   refine ⟨Set.univ, fun t => if t % 2 = 0 then 0 else 1, fun _ => 0,
     (finite_states_premises _ _).1, (finite_states_premises (S := Fin 3) Set.univ fun _ => 0).2,
     fun _ _ => trivial, fun _ _ => trivial,
@@ -957,7 +1003,7 @@ a world in which the other five premises hold. -/
 theorem premises_consistent :
     ∃ (T : Set ℤ) (w : ℤ → Fin 3) (force : Fin 3 → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
-      Deterministic T w ∧ StillMoving T w ∧ Recurrence T w := by
+      AutonomousLaw T w ∧ StillMoving T w ∧ Recurrence T w := by
   obtain ⟨T, w, force, h1, h2, h3, h4, h5, h6, -⟩ := possible_states_need_not_occur
   exact ⟨T, w, force, h1, h2, h3, h4, h5, h6, nietzsche_argument h1 h2 h3 h4 h5 h6⟩
 
@@ -967,9 +1013,9 @@ a world with neither: the counting world, which takes every integer as a state a
 returns. So `great_year_iff_finite_states` relates two conditions that can each be true or
 false. -/
 theorem great_year_iff_finite_states_nonvacuous :
-    (∃ (T : Set ℤ) (w : ℤ → Fin 3), InfinitePast T ∧ Deterministic T w ∧ GreatYear T w ∧
+    (∃ (T : Set ℤ) (w : ℤ → Fin 3), InfinitePast T ∧ AutonomousLaw T w ∧ GreatYear T w ∧
       (w '' T).Finite) ∧
-    (∃ (T : Set ℤ) (w : ℤ → ℤ), InfinitePast T ∧ Deterministic T w ∧ ¬ GreatYear T w ∧
+    (∃ (T : Set ℤ) (w : ℤ → ℤ), InfinitePast T ∧ AutonomousLaw T w ∧ ¬ GreatYear T w ∧
       ¬ (w '' T).Finite) := by
   refine ⟨?_, Set.univ, id, fun _ _ => trivial, ⟨(· + 1), fun _ _ _ => rfl⟩,
     counting_no_return.1, ?_⟩
@@ -1032,5 +1078,126 @@ theorem every_possible_state_occurs {T : Set ℤ} {w : ℤ → S} {force : S →
   obtain ⟨n, hn⟩ := hconn _ _ hs
   have hrun := run_forward hf h_future ht₀ n
   exact ⟨_, hrun.1, hrun.2.trans hn⟩
+
+@[deprecated needs_autonomous_law (since := "2026-12-13")]
+alias needs_determinism := needs_autonomous_law
+
+/-! ## Autonomy, the clock, and the kinds of state -/
+
+/-- **Every history has a law that depends on time.** Take the law at moment `t` to be "go to
+whatever comes next".
+
+*What it shows.* Determinism in the broad sense, a law allowed to depend on the moment, places no
+constraint on a single history. *What it does not show.* Anything about families of histories,
+where a time-dependent law can still constrain which histories are possible.
+*Hypotheses.* None. *Textual status.* None: a fact about the formal premise.
+*Physical correspondence.* None claimed. -/
+theorem every_history_has_time_dependent_law (T : Set ℤ) (w : ℤ → S) : TimeDependentLaw T w :=
+  ⟨fun t _ => w (t + 1), fun _ _ _ => rfl⟩
+
+/-- **With two states, change at every step forces a period of two.** So three states are the
+fewest for `needs_autonomy`. -/
+theorem two_states_never_at_rest_period_two {w : ℤ → Bool} (h : NeverAtRest Set.univ w) (t : ℤ) :
+    w (t + 2) = w t := by
+  have h1 := h t trivial trivial
+  have h2 := h (t + 1) trivial trivial
+  rw [show t + 1 + 1 = t + 2 by ring] at h2
+  revert h1 h2
+  cases w t <;> cases w (t + 1) <;> cases w (t + 2) <;> simp
+
+/-- The three-state world of `needs_autonomy`: alternating `0, 1`, except for a single `2` at
+moment `0`. -/
+private def flashWorld (t : ℤ) : Fin 3 := if t = 0 then 2 else if t % 2 = 0 then 0 else 1
+
+private theorem flashWorld_eq_two {t : ℤ} : flashWorld t = 2 ↔ t = 0 := by
+  unfold flashWorld
+  split_ifs with h0 h2 <;> simp [h0]
+
+/-- **Without autonomy, finitely many states need not recur, even changing at every step.** A
+world with three states, a fixed force, all of time, change at every step and a law that depends
+on the moment never returns to the state it shows at moment `0`.
+
+*What it shows.* The argument needs an *autonomous* law, not determinism in general: every
+premise holds except autonomy, `NeverAtRest` included, and there is no great year.
+*What it does not show.* That Nietzsche allowed laws that depend on time.
+*Hypotheses.* None; a countermodel. *Textual status.* The premise it isolates is a formal
+assumption (`AutonomousLaw`). *Physical correspondence.* None claimed. -/
+theorem needs_autonomy :
+    ∃ (w : ℤ → Fin 3) (force : Fin 3 → ℝ),
+      FixedForce Set.univ w force ∧ FiniteArrangements Set.univ w force ∧
+      InfinitePast Set.univ ∧ InfiniteFuture Set.univ ∧ NeverAtRest Set.univ w ∧
+      TimeDependentLaw Set.univ w ∧ ¬ AutonomousLaw Set.univ w ∧
+      ¬ GreatYear Set.univ w ∧ ¬ ReturnsForever Set.univ w := by
+  refine ⟨flashWorld, fun _ => 0, ⟨0, fun _ _ => rfl⟩, fun _ _ => Set.toFinite _,
+    fun _ _ => trivial, fun _ _ => trivial, fun t _ _ => ?_,
+    every_history_has_time_dependent_law _ _, ?_, ?_, ?_⟩
+  · unfold flashWorld
+    split_ifs <;> first | decide | omega
+  · rintro ⟨f, hf⟩
+    have a : flashWorld 0 = f (flashWorld (-1)) := by simpa using hf (-1) trivial trivial
+    have b : flashWorld 2 = f (flashWorld 1) := by simpa using hf 1 trivial trivial
+    have e0 : flashWorld 0 = 2 := flashWorld_eq_two.mpr rfl
+    have em1 : flashWorld (-1) = 1 := by decide
+    have e1 : flashWorld 1 = 1 := by decide
+    have e2 : flashWorld 2 = 0 := by decide
+    rw [e0, em1] at a
+    rw [e2, e1, ← a] at b
+    exact absurd b (by decide)
+  · rintro ⟨p, hp, hret⟩
+    have := hret 0 trivial trivial
+    rw [zero_add, flashWorld_eq_two.mpr rfl, flashWorld_eq_two] at this
+    omega
+  · intro h
+    obtain ⟨t', -, ht', he⟩ := h 0 trivial 0
+    rw [flashWorld_eq_two.mpr rfl, flashWorld_eq_two] at he
+    omega
+
+/-- **An unbounded clock in the state restores autonomy and destroys finitude.** If the complete
+state records the moment, `(t, w t)`, the law is autonomous, but no augmented state ever recurs.
+
+*What it shows.* What counts as the complete state decides both autonomy and finitude: this
+augmentation makes recurrence impossible by construction, whatever the forces do.
+*What it does not show.* That laws depending on time need infinitely many states; a periodic
+dependence does not (`great_year_of_periodic_time_dependence`). *Hypotheses.* None.
+*Textual status.* None. *Physical correspondence.* None claimed. -/
+theorem autonomy_by_clock_has_infinitely_many_states (w : ℤ → S) :
+    AutonomousLaw Set.univ (fun t => (t, w t)) ∧ ¬ (Set.range (fun t => (t, w t))).Finite := by
+  refine ⟨⟨fun x => (x.1 + 1, w (x.1 + 1)), fun _ _ _ => rfl⟩, ?_⟩
+  exact Set.infinite_range_of_injective fun a b h => (Prod.ext_iff.mp h).1
+
+/-- **A law that depends on time periodically still gives a great year.** If the law repeats
+every `N` moments and the world takes finitely many states, it has a great year. Put `t mod N` into
+the state: the augmented law is autonomous and the augmented states are finitely many.
+
+*What it shows.* The boundary in `autonomy_by_clock_has_infinitely_many_states` is between a
+bounded and an unbounded dependence on time. *What it does not show.* That Nietzsche's law is
+periodic in time. *Hypotheses.* A law periodic in time, finitely many actual states, all of time.
+*Textual status.* None. *Physical correspondence.* None claimed. -/
+theorem great_year_of_periodic_time_dependence {w : ℤ → S} {F : ℤ → S → S} {N : ℤ}
+    (hN : 0 < N) (hF : ∀ t, F (t + N) = F t) (hw : ∀ t, w (t + 1) = F t (w t))
+    (hfin : (Set.range w).Finite) : GreatYear Set.univ w := by
+  have hFp : Function.Periodic F N := hF
+  have hmod : ∀ t, F t = F (t % N) := fun t => by
+    have := hFp.sub_int_mul_eq (x := t) (t / N)
+    rw [Int.emod_def, mul_comm]
+    simpa using this.symm
+  let u : ℤ → ℤ × S := fun t => (t % N, w t)
+  have hlaw : AutonomousLaw Set.univ u := by
+    refine ⟨fun x => ((x.1 + 1) % N, F x.1 x.2), fun t _ _ => ?_⟩
+    simp only [u, Prod.mk.injEq]
+    exact ⟨(Int.emod_add_emod t N 1).symm, by rw [hw, hmod]⟩
+  have hufin : (u '' Set.univ).Finite := by
+    refine ((Set.finite_Ico 0 N).prod hfin).subset ?_
+    rintro _ ⟨t, -, rfl⟩
+    exact ⟨⟨Int.emod_nonneg t hN.ne', Int.emod_lt_of_pos t hN⟩, t, rfl⟩
+  obtain ⟨p, hp, hret⟩ := great_year_of_finite_states (fun _ _ => trivial) hlaw hufin
+  exact ⟨p, hp, fun t _ _ => (Prod.mk.injEq _ _ _ _ ▸ hret t trivial trivial).2⟩
+
+/-- **The actual states lie among the admissible ones.** With a fixed amount of force `c`, every
+state the world takes holds that amount. -/
+theorem actual_subset_admissible {T : Set ℤ} {w : ℤ → S} {force : S → ℝ} {c : ℝ}
+    (h : ∀ t ∈ T, force (w t) = c) : Actual T w ⊆ Admissible force c := by
+  rintro _ ⟨t, ht, rfl⟩
+  exact h t ht
 
 end EternalRecurrence.Argument

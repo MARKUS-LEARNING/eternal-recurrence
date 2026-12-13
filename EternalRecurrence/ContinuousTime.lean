@@ -250,7 +250,7 @@ repeat with it.
 state. It is an interpretive reading: "vollkommen gleiche" states, being perfectly identical, also
 last equally long. -/
 theorem clock_recurrence_of_lawful_tempo {w : ℤ → S} {c : ℤ → ℝ} {x : ℝ → S} (D : S → ℝ)
-    (h_det : Deterministic Set.univ w) (hfin : (w '' Set.univ).Finite) (hD : ∀ s, 0 < D s)
+    (h_det : AutonomousLaw Set.univ w) (hfin : (w '' Set.univ).Finite) (hD : ∀ s, 0 < D s)
     (hc : ∀ n, c (n + 1) = c n + D (w n)) (hx : ClockHistory x w c) :
     Covers c ∧ ClockPeriodic x := by
   have hgy := great_year_of_finite_states (fun _ _ => trivial) h_det hfin
