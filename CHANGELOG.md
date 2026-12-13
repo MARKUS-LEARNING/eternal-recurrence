@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **PR F: premise 2 and continuous paths.** Corrections from an outside review.
+  - `finite_admissible_world_cannot_flow`: the continuous-time result stated on premise 2 as the model states it, finitely many arrangements at the world's force, for a history that keeps that force. `finite_world_cannot_flow` assumed a finite state space, which is stronger; the earlier wording, that finitely many separate arrangements rule out continuous change, did not follow from premise 2 alone.
+  - `finite_level_in_flowing_space`: one level of the force finite, another infinite, and a world flowing at the infinite level. Premise 2 is weaker than a finite state space.
+  - `finite_world_can_flow_without_separation`: in Sierpiński space two states allow a continuous history that changes. The separation of arrangements (a `T1Space`) is now classed as a formal assumption, motivated by 11[202] but not read from it.
+  - Textual status of `no_permanent_condition_from_present_absence`: 11[245] is a direct statement about an equilibrium of force; its use for any condition of the arrangement is a textual inference. Now consistent in the docstring, register and foundations note.
+  - "Nietzsche's picture of becoming is one of steps" is qualified as a reading. The bounded/unbounded clock boundary is limited to the clock construction. Headings for `great_year_iff_finite_states` carry its hypotheses. The coverage check is described as covering tracked modules and modules git does not ignore.
+
 - **The harmonic oscillator.** New comparison module `Oscillator.lean`, the physical counterpart of `recurrence_without_finite_arrangements`. A unit mass on a spring, with its motion written out, since Mathlib has no Hamiltonian flows.
   - `flow_solves`, `energy_flow`, `flow_add`, `flow_periodic`, `flow_clock_periodic`: the motion solves Newton's equation, conserves energy, obeys an autonomous law, and returns exactly in clock time.
   - `energy_level_infinite`, `orbit_infinite`: infinitely many states of each positive energy, passed through continuously (the second uses `finite_world_cannot_flow`).

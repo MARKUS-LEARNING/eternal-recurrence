@@ -254,8 +254,10 @@ each. The proof is the chain `great_year_of_first_five`, then
 `state_condition_always_of_permanent`. *What it does not show.* Which condition Nietzsche
 targets, or that heat death cannot occur: that needs premises about our universe, and a great
 year could be immensely long. *Hypotheses.* Premises 1–5 and a moment at which `P` fails.
-*Textual status.* The present-state premise is 11[245]'s "Der augenblickliche Zustand widerspricht
-der Annahme" (*direct*) and 14[188]'s "Aber er ist nicht erreicht" (but it has not been reached).
+*Textual status.* The passage is a *direct textual statement*: 11[245]'s "Der augenblickliche
+Zustand widerspricht der Annahme" (the present state contradicts the assumption), said of an
+equilibrium of force. Its use here, for any condition of the complete arrangement, is a *textual
+inference*. Later evidence: 14[188]'s "Aber er ist nicht erreicht" (but it has not been reached).
 *Physical correspondence.* None claimed. -/
 theorem no_permanent_condition_from_present_absence {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     {P : S → Prop} (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)

@@ -284,6 +284,24 @@ use only Lean's three standard axioms. -/
 #guard_msgs in
 #print axioms ContinuousTime.finite_world_cannot_flow
 
+/-- info: 'EternalRecurrence.ContinuousTime.finite_admissible_world_cannot_flow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms ContinuousTime.finite_admissible_world_cannot_flow
+
+/-- info: 'EternalRecurrence.ContinuousTime.finite_level_in_flowing_space' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms ContinuousTime.finite_level_in_flowing_space
+
+/-- info: 'EternalRecurrence.ContinuousTime.finite_world_can_flow_without_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms ContinuousTime.finite_world_can_flow_without_separation
+
 /-- info: 'EternalRecurrence.ContinuousTime.infinitely_many_states_can_flow' depends on axioms: [propext,
  Classical.choice,
  Quot.sound] -/

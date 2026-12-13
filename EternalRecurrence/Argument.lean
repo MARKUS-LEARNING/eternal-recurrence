@@ -922,7 +922,7 @@ theorem returns_backward_forever {T : Set ℤ} {w : ℤ → S} (h_past : Infinit
   have : t - N < k := by simp only [k]; push_cast; omega
   linarith
 
-/-! ### The great year is exactly a finite world
+/-! ### Given an infinite past and an autonomous law, the great year is exactly a finite world
 
 With an infinite past and a fixed law, the great year holds exactly when the world only ever
 takes finitely many states (`great_year_iff_finite_states`). This is Nietzsche's own formulation
@@ -985,8 +985,9 @@ theorem finite_states_of_great_year {T : Set ℤ} {w : ℤ → S} (h_past : Infi
     rw [e] at h
     exact h.symm
 
-/-- **The great year is exactly a finite world.** With an infinite past and a fixed law, one
-period brings every moment back if and only if the world only ever takes finitely many states.
+/-- **Given an infinite past and an autonomous law, the great year is exactly a finite world.**
+With an infinite past and a fixed law, one period brings every moment back if and only if the
+world only ever takes finitely many states.
 
 *Informal claim.* Recurrence and a world of finitely many states are the same thing, given time
 without beginning and necessity: Nietzsche's "repetition of a determinate number of perfectly
@@ -1327,8 +1328,11 @@ theorem autonomy_by_clock_has_infinitely_many_states (w : ℤ → S) :
 every `N` moments and the world takes finitely many states, it has a great year. Put `t mod N` into
 the state: the augmented law is autonomous and the augmented states are finitely many.
 
-*What it shows.* The boundary in `autonomy_by_clock_has_infinitely_many_states` is between a
-bounded and an unbounded dependence on time. *What it does not show.* That Nietzsche's law is
+*What it shows.* For this construction, putting the clock into the state, the boundary in
+`autonomy_by_clock_has_infinitely_many_states` is between a clock that cycles and one that does
+not. It is not a boundary for every law that depends on time: a law that is not periodic in time
+may still be compatible with a great year, by another finite encoding or because the history
+never reaches the states on which it varies. *What it does not show.* That Nietzsche's law is
 periodic in time. *Hypotheses.* A law periodic in time, finitely many actual states, all of time.
 *Textual status.* None. *Physical correspondence.* None claimed. -/
 theorem great_year_of_periodic_time_dependence {w : ℤ → S} {F : ℤ → S → S} {N : ℤ}

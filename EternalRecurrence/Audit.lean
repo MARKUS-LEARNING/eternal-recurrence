@@ -24,8 +24,8 @@ every axiom met on the way.
 
 **What it establishes.** That every declaration under the prefix depends only on these three
 axioms. Not that the project uses no axioms: it uses these. Which modules are under the prefix is
-checked separately: `scripts/check_module_coverage.py` fails unless every source module on disk is
-imported here and at the root.
+checked separately: `scripts/check_module_coverage.py` fails unless every tracked source module,
+and every source module on disk that git does not ignore, is imported here and at the root.
 
 **What fails.** Anything else in any dependency closure: an axiom the project declares itself, an
 axiom declared anywhere else and used indirectly, and `sorryAx`, which every `sorry` leaves

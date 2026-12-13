@@ -14,19 +14,29 @@ import EternalRecurrence.Tier2
 The argument in `Argument.lean` counts time in ticks: tick `n` is the `n`-th arrangement of the
 world. This file puts continuous clock time back and separates what is proved from what is assumed.
 
-Finitely many separate arrangements rule out continuous change (`finite_world_cannot_flow`). They
-do not force the world to move in ticks. The tick model adds three assumptions of its own: change
+A history that keeps a force with finitely many admissible arrangements cannot change continuously
+(`finite_admissible_world_cannot_flow`), if distinct arrangements are separated in a topology on
+the states. That separation is a *formal assumption*: without it, even finitely many states allow
+continuous change (`finite_world_can_flow_without_separation`). Premise 2 makes only one level of
+the force finite, not the whole state space, which may be infinite and allow flow at another level
+(`finite_level_in_flowing_space`). The admissible arrangements do not force the world to move in
+ticks. The tick model adds three assumptions of its own: change
 happens by jumps; each arrangement lasts a finite, positive time; and those times have a positive
 lower bound. With finitely many arrangements, the third follows if each arrangement fixes its own
 duration (`clock_recurrence_of_lawful_tempo`), and fails otherwise (`zeno_without_lower_bound`).
-Nietzsche's picture of becoming is one of steps: in 11[245] "es bewegt sich alles Werden in der
-Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (all becoming moves in the
-repetition of a determinate number of perfectly identical states).
+On one reading, Nietzsche's picture of becoming is one of steps: in 11[245] "es bewegt sich alles
+Werden in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (all becoming moves
+in the repetition of a determinate number of perfectly identical states). The passage counts
+states; it does not say how the world passes from one to the next. So the reading is a *textual
+inference*.
 
 ## Ways a world could move, and their status
 
-* *Continuous trajectories.* Ruled out for finitely many separate states (*proved*,
-  `finite_world_cannot_flow`); possible with infinitely many (`infinitely_many_states_can_flow`).
+* *Continuous trajectories.* Ruled out for a history that keeps a force with finitely many
+  admissible arrangements, if distinct arrangements are separated (*proved*,
+  `finite_admissible_world_cannot_flow`; the separation is a *formal assumption*). Possible with
+  infinitely many states (`infinitely_many_states_can_flow`), or without the separation
+  (`finite_world_can_flow_without_separation`).
 * *Jumps* between arrangements. A *formal assumption*.
 * *Discrete time*, ticks indexed by the integers. A *formal assumption* (`Argument.lean`).
 * *Piecewise-constant histories* in clock time. A *formal assumption* (`ClockHistory`).
@@ -40,9 +50,10 @@ transitions (`infinite_time_one_transition`); this is not a failure of the infin
 Infinitely many transitions of positive duration do not give unbounded elapsed time
 (`zeno_without_lower_bound`).
 
-* **A finite world cannot flow** (`finite_world_cannot_flow`). To pass continuously from one
-  arrangement to another, the world would have to pass through others in between, and between
-  finitely many separate arrangements there are none. So it holds each arrangement for a while
+* **A world with finitely many admissible arrangements cannot flow**
+  (`finite_admissible_world_cannot_flow`). To pass continuously from one arrangement to another,
+  the world would have to pass through others in between, and between finitely many separated
+  arrangements there are none. So it holds each arrangement for a while
   and then passes to the next. With infinitely many states it can flow, as a wheel like Simmel's
   does (`infinitely_many_states_can_flow`).
 * **The two infinities coincide.** Nietzsche reasons from infinite time to infinitely many
@@ -69,11 +80,15 @@ is what every measurement agrees on, however long each step is taken to last. Ni
 for the doctrine fits this: "Die Wiederkunft des Gleichen" (11[141]), the return of the same. That
 duration may be relative is this project's reading, from Leibniz and later physics, not his.
 
-**Interpretive choices.**
-* "Separate states" is read as a `T1Space`: two different arrangements can each be told apart
-  from the other. For a finite space this makes every state isolated, so two different
-  arrangements have nothing in between. Support: in 11[202] "zwei verschiedene Gesammtlagen
-  [können] nichts Gleiches haben" (two different total arrangements can have nothing the same).
+**Modelling choices.**
+* Distinct arrangements are separated: the states carry a `T1Space` topology, in which each
+  arrangement can be told apart from any other by an open set. For finitely many arrangements this
+  makes each one isolated, so two different arrangements have nothing in between. This is a
+  *formal assumption*. A topology says which arrangements are near which, and Nietzsche says
+  nothing about nearness. It is motivated by 11[202], "zwei verschiedene Gesammtlagen [können]
+  nichts Gleiches haben" (two different total arrangements can have nothing the same), but that
+  concerns what two arrangements share, not how close they are. Without the separation, finitely
+  many states can flow (`finite_world_can_flow_without_separation`).
 * Each arrangement lasts a finite, positive time.
 * A lawful tempo, where needed, as above.
 
@@ -95,18 +110,19 @@ variable {S : Type*}
 
 /-! ## A finite world cannot flow -/
 
-/-- **A world of finitely many separate states cannot change continuously.** If its history in
-clock time is continuous, it shows the same state at every instant. A continuous path stays in
-one piece, and finitely many separate states leave no path between two of them. "Separate" is the
-interpretive reading of 11[202] given in the module docstring.
+/-- **A continuous history in a finite space of separated states is constant.** A continuous path
+stays in one piece, and finitely many separated states leave no path between two of them. This is
+the general fact; `finite_admissible_world_cannot_flow` applies it to Nietzsche's premise 2.
 
-*What it shows.* A world of finitely many separate states cannot change continuously.
-*What it does not show.* That it moves in ticks: jumps, finite positive durations and a lower bound
-are formal assumptions.
-*Hypotheses.* Finitely many states (from P1 and P2); separate states, a `T1Space` (textual inference
-from 11[202]); a continuous history (the alternative tested).
-*Textual status.* "Separate" reads 11[202]: "zwei verschiedene Gesammtlagen [können] nichts Gleiches
-haben" (two different total arrangements can have nothing the same).
+*What it shows.* A continuous path in a finite `T1Space` is constant.
+*What it does not show.* That premise 2 makes the state space finite: it makes one level of the
+force finite, which is weaker (`finite_level_in_flowing_space`). Nor that the world moves in ticks:
+jumps, finite positive durations and a lower bound are formal assumptions.
+*Hypotheses.* A finite state space (stronger than P2); separated states, a `T1Space` (formal
+assumption); a continuous history (the alternative tested).
+*Textual status.* None directly. The separation is motivated by 11[202], "zwei verschiedene
+Gesammtlagen [können] nichts Gleiches haben" (two different total arrangements can have nothing the
+same), which does not speak of nearness.
 *Physical correspondence.* None claimed. -/
 theorem finite_world_cannot_flow [TopologicalSpace S] [T1Space S] [Finite S] {x : ℝ → S}
     (hx : Continuous x) (s t : ℝ) : x s = x t :=
@@ -128,6 +144,73 @@ theorem infinitely_many_states_can_flow : Continuous (wheel 1) ∧ wheel 1 (1 / 
   have : (2 * k : ℝ) = 1 := by rw [hk]; norm_num
   norm_cast at this
   omega
+
+/-- **A history that keeps a force with finitely many admissible arrangements cannot change
+continuously.** This is `finite_world_cannot_flow` stated on Nietzsche's premise 2 as the model
+states it: only the arrangements at the world's own force are finitely many. The history, read as
+a path into those arrangements, is a continuous path in a finite space of separated states.
+
+*What it shows.* Premise 2, with a fixed force held at every instant, rules out continuous change,
+given the separation of arrangements.
+*What it does not show.* That the world moves in ticks: jumps, finite positive durations and a
+lower bound are formal assumptions. Nor that the separation is Nietzsche's: without it, finitely
+many states can flow (`finite_world_can_flow_without_separation`).
+*Hypotheses.* Finitely many arrangements at the force `c` (P2); the force is `c` at every instant
+(P1 in clock time); separated states, a `T1Space` (formal assumption, motivated by 11[202]); a
+continuous history (the alternative tested).
+*Textual status.* P1 and P2 are direct textual statements (11[202]; P2 also 11[245]). Holding the
+force at every instant of clock time, and the separation, are formal assumptions.
+*Physical correspondence.* None claimed. -/
+theorem finite_admissible_world_cannot_flow [TopologicalSpace S] [T1Space S] {force : S → ℝ}
+    {c : ℝ} (hfin : (Admissible force c).Finite) {x : ℝ → S} (hx : Continuous x)
+    (hforce : ∀ t, force (x t) = c) (s t : ℝ) : x s = x t := by
+  have := hfin.to_subtype
+  let y : ℝ → Admissible force c := fun t => ⟨x t, hforce t⟩
+  exact congrArg Subtype.val (finite_world_cannot_flow (hx.subtype_mk _ : Continuous y) s t)
+
+/-- **Premise 2 does not make the state space finite.** On the real line with the force
+`s ↦ max s 0`, the level `1` holds a single arrangement, while the level `0` holds infinitely many,
+and a world at that level can change continuously.
+
+*What it shows.* Finitely many arrangements at one force is weaker than a finite state space: the
+hypothesis `[Finite S]` of `finite_world_cannot_flow` cannot stand in for premise 2. A world at a
+finite level cannot flow (`finite_admissible_world_cannot_flow`); one at an infinite level can.
+*What it does not show.* Anything about Nietzsche's world, whose own level is finite.
+*Hypotheses.* None; a countermodel.
+*Textual status.* None.
+*Physical correspondence.* None claimed. -/
+theorem finite_level_in_flowing_space :
+    (Admissible (fun s : ℝ => max s 0) 1).Finite ∧ (Admissible (fun s : ℝ => max s 0) 0).Infinite ∧
+      ∃ x : ℝ → ℝ, Continuous x ∧ (∀ t, max (x t) 0 = 0) ∧ x 0 ≠ x 1 := by
+  refine ⟨(Set.finite_singleton (1 : ℝ)).subset fun s hs => ?_,
+    (Set.Iic_infinite (0 : ℝ)).mono fun s hs => max_eq_right hs,
+    ⟨fun t => -1 - t ^ 2, by fun_prop, fun t => max_eq_right (by nlinarith [sq_nonneg t]),
+      by norm_num⟩⟩
+  simp only [Set.mem_ofPred_eq] at hs
+  rcases le_total s 0 with h | h
+  · rw [max_eq_right h] at hs
+    norm_num at hs
+  · rw [max_eq_left h] at hs
+    exact hs
+
+/-- **Without separation, finitely many states can flow.** Two states, "not yet" and "now", with
+the topology in which only "now" is set apart (Sierpiński space): the history that is "now" exactly
+at positive times is continuous and changes.
+
+*What it shows.* The separation of arrangements does work in `finite_world_cannot_flow` and
+`finite_admissible_world_cannot_flow`: it is not implied by finiteness, so it is an assumption.
+*What it does not show.* That Nietzsche's arrangements are not separated; he says nothing about
+nearness.
+*Hypotheses.* None; a countermodel.
+*Textual status.* None.
+*Physical correspondence.* None claimed. -/
+theorem finite_world_can_flow_without_separation :
+    Finite Prop ∧ ¬ T1Space Prop ∧ ∃ x : ℝ → Prop, Continuous x ∧ x 0 ≠ x 1 := by
+  have flow : ∃ x : ℝ → Prop, Continuous x ∧ x 0 ≠ x 1 :=
+    ⟨fun t => 0 < t, continuous_Prop.2 isOpen_Ioi, by simp⟩
+  refine ⟨inferInstance, fun _ => ?_, flow⟩
+  obtain ⟨x, hx, hne⟩ := flow
+  exact hne (finite_world_cannot_flow hx 0 1)
 
 /-! ## Clock time -/
 

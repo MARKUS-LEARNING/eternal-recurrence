@@ -143,14 +143,15 @@ The whole conclusion is `Recurrence`: a great year, returns forever, and never a
 - **Supports.** In 1881, equilibrium tied to rest and standstill (11[148], 11[190]), and a denial that anything is motionless (11[150]).
 - **Does not establish.** Whether his target includes a condition of the whole that holds while the parts move. That is contested, and is not settled by definition.
 - **Lean.** `StandstillFrom` (the arrangement stops changing), `MacroConstantFrom` (a coarse description stops changing), `PermanentFrom` (a condition of the arrangement holds from some moment on, covering both).
-- **Status.** The concepts are formal. Which one he targets is an open problem. For the 1888 widening of the target, see 14[188].
+- **Status.** The concepts are formal. Which one he targets is an open problem. For the 1888 widening of the target, see 14[188]. 11[245]'s "Der augenblickliche Zustand widerspricht der Annahme" is a direct textual statement about an equilibrium of force; using it for any condition of the complete arrangement (`no_permanent_condition_from_present_absence`) is a textual inference.
 
 ### Clock time (`ClockHistory`, `Covers`, `ClockPeriodic`)
 
 - **Passage.** 11[202]: "die Zeit, in der das All seine Kraft übt" (the time in which the universe exerts its force). 11[245]: "es bewegt sich alles Werden in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände".
 - **Supports.** A time the world exists in; becoming as a succession of states.
-- **Does not establish.** That the world moves in ticks: jumps, finite positive durations and a lower bound on them are formal assumptions (`ContinuousTime.lean`).
-- **Status.** Formal assumptions, with textual motivation.
+- **Does not establish.** That the world moves in ticks: jumps, finite positive durations and a lower bound on them are formal assumptions (`ContinuousTime.lean`). That becoming is a succession of steps: 11[245] counts states and does not say how the world passes from one to the next, so that is a textual inference. Nor any topology on the states. 11[202]'s "zwei verschiedene Gesammtlagen [können] nichts Gleiches haben" (two different total arrangements can have nothing the same) speaks of what two arrangements share, not of which are near which.
+- **Lean.** `finite_admissible_world_cannot_flow` rules out continuous change for a history that keeps a force with finitely many admissible arrangements, given that distinct arrangements are separated (a `T1Space`). Without the separation, finitely many states can flow (`finite_world_can_flow_without_separation`). Premise 2 does not make the whole state space finite (`finite_level_in_flowing_space`).
+- **Status.** Formal assumptions, with textual motivation. The separation of arrangements is a formal assumption.
 
 ## 2. Later notebooks
 
