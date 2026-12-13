@@ -593,21 +593,29 @@ private theorem run_of_infinitePast {T : Set ℤ} {w : ℤ → S} {f : S → S}
     rw [iterate_succ_apply', ← ih hk', Nat.cast_succ, ← add_assoc]
     exact hf _ hk' (by simpa [add_assoc] using hk)
 
+/-- A fixed quantity of force with finitely many arrangements leaves the world only finitely many
+states to take. This is the only use the argument makes of premises 1 and 2. -/
+theorem finite_states_of_force {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
+    (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force) : (w '' T).Finite := by
+  rcases T.eq_empty_or_nonempty with hT | ⟨now, hnow⟩
+  · simp [hT]
+  obtain ⟨c, hc⟩ := h_force
+  exact (h_arr c ⟨now, hnow, hc now hnow⟩).subset (by rintro _ ⟨t, ht, rfl⟩; exact hc t ht)
+
 /-- The core of the argument without an infinite future: some state `s` occurs before any time
 you name, and the law brings `s` back to itself after `p > 0` steps. The first part is the
-infinite pigeonhole principle: infinitely many past moments, finitely many arrangements. -/
-private theorem recurring_loop {T : Set ℤ} {w : ℤ → S} {force : S → ℝ} {f : S → S}
-    (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
+infinite pigeonhole principle: infinitely many past moments, finitely many states. -/
+private theorem recurring_loop {T : Set ℤ} {w : ℤ → S} {f : S → S}
+    (hfin : (w '' T).Finite)
     (h_past : InfinitePast T) (hf : ∀ t ∈ T, t + 1 ∈ T → w (t + 1) = f (w t))
     (hne : T.Nonempty) :
     ∃ s, (∀ N : ℤ, ∃ a ∈ T, a < N ∧ w a = s) ∧ ∃ p : ℕ, 0 < p ∧ f^[p] s = s := by
-  obtain ⟨c, hc⟩ := h_force
   obtain ⟨now, hnow⟩ := hne
   have hback : ∀ k : ℕ, now - k ∈ T :=
     fun k => mem_of_le_of_infinitePast h_past hnow _ (by omega)
   -- Each past moment is a letter, posted to the mailbox of its state.
-  have : Finite {s // force s = c} := (h_arr c ⟨now, hnow, hc now hnow⟩).to_subtype
-  let letter : ℕ → {s // force s = c} := fun k => ⟨w (now - k), hc _ (hback k)⟩
+  have : Finite (w '' T) := hfin.to_subtype
+  let letter : ℕ → w '' T := fun k => ⟨w (now - k), ⟨_, hback k, rfl⟩⟩
   obtain ⟨s, hs⟩ := Finite.exists_infinite_fiber letter
   have hocc : ∀ N : ℤ, ∃ a ∈ T, a < N ∧ w a = s.1 := by
     intro N
@@ -623,6 +631,26 @@ private theorem recurring_loop {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
   rw [e, hwb, hwa] at h
   exact h.symm
 
+/-- **Finitely many states give a great year**, with an infinite past and a fixed law. This is
+the proof of `great_year_without_infinite_future`, which uses premises 1 and 2 only to know that
+the world takes finitely many states. -/
+theorem great_year_of_finite_states {T : Set ℤ} {w : ℤ → S} (h_past : InfinitePast T)
+    (h_det : Deterministic T w) (hfin : (w '' T).Finite) : GreatYear T w := by
+  obtain ⟨f, hf⟩ := h_det
+  rcases T.eq_empty_or_nonempty with hT | hne
+  · exact ⟨1, one_pos, fun t ht _ => by simp [hT] at ht⟩
+  obtain ⟨s, hocc, p, hp, hloop⟩ := recurring_loop hfin h_past hf hne
+  refine ⟨p, by exact_mod_cast hp, fun t ht htp => ?_⟩
+  -- Reach `t` and `t + p` from an occurrence of `s` before `t`; the extra `p` steps are a loop.
+  obtain ⟨a, -, hat, hwa⟩ := hocc t
+  obtain ⟨m, e1⟩ : ∃ m : ℕ, a + (m : ℤ) = t := ⟨(t - a).toNat, by omega⟩
+  have e2 : a + ((m + p : ℕ) : ℤ) = t + p := by push_cast; omega
+  have h1 := run_of_infinitePast h_past hf a m (by rw [e1]; exact ht)
+  have h2 := run_of_infinitePast h_past hf a (m + p) (by rw [e2]; exact htp)
+  rw [e1] at h1
+  rw [e2] at h2
+  rw [h2, h1, iterate_add_apply, hwa, hloop]
+
 /-- **Without an infinite future, the great year still follows**, from four premises alone.
 
 *Informal claim.* A fixed quantity of force, finitely many arrangements of it, time without
@@ -637,21 +665,8 @@ backwards: they repeat earlier moments rather than later ones (`returns_backward
 no moments at all (`T = ∅`) the statement holds trivially. -/
 theorem great_year_without_infinite_future {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
-    (h_past : InfinitePast T) (h_det : Deterministic T w) : GreatYear T w := by
-  obtain ⟨f, hf⟩ := h_det
-  rcases T.eq_empty_or_nonempty with hT | hne
-  · exact ⟨1, one_pos, fun t ht _ => by simp [hT] at ht⟩
-  obtain ⟨s, hocc, p, hp, hloop⟩ := recurring_loop h_force h_arr h_past hf hne
-  refine ⟨p, by exact_mod_cast hp, fun t ht htp => ?_⟩
-  -- Reach `t` and `t + p` from an occurrence of `s` before `t`; the extra `p` steps are a loop.
-  obtain ⟨a, -, hat, hwa⟩ := hocc t
-  obtain ⟨m, e1⟩ : ∃ m : ℕ, a + (m : ℤ) = t := ⟨(t - a).toNat, by omega⟩
-  have e2 : a + ((m + p : ℕ) : ℤ) = t + p := by push_cast; omega
-  have h1 := run_of_infinitePast h_past hf a m (by rw [e1]; exact ht)
-  have h2 := run_of_infinitePast h_past hf a (m + p) (by rw [e2]; exact htp)
-  rw [e1] at h1
-  rw [e2] at h2
-  rw [h2, h1, iterate_add_apply, hwa, hloop]
+    (h_past : InfinitePast T) (h_det : Deterministic T w) : GreatYear T w :=
+  great_year_of_finite_states h_past h_det (finite_states_of_force h_force h_arr)
 
 /-- **Without an infinite future, the world still never rests.**
 
@@ -673,7 +688,8 @@ theorem never_at_rest_without_infinite_future {T : Set ℤ} {w : ℤ → S} {for
     NeverAtRest T w := by
   obtain ⟨f, hf⟩ := h_det
   obtain ⟨now, hnow, hnow1, hmove⟩ := h_moving
-  obtain ⟨s, hocc, p, hp, hloop⟩ := recurring_loop h_force h_arr h_past hf ⟨now, hnow⟩
+  obtain ⟨s, hocc, p, hp, hloop⟩ :=
+    recurring_loop (finite_states_of_force h_force h_arr) h_past hf ⟨now, hnow⟩
   -- Every moment is reached from an occurrence of `s` before it.
   have reach : ∀ u ∈ T, ∃ m : ℕ, w u = f^[m] s := by
     intro u hu
@@ -723,6 +739,129 @@ theorem returns_backward_forever {T : Set ℤ} {w : ℤ → S} (h_past : Infinit
   refine ⟨t - k * p, mem_of_le_of_infinitePast h_past ht _ (by linarith), ?_, key k⟩
   have : t - N < k := by simp only [k]; push_cast; omega
   linarith
+
+/-! ### The great year is exactly a finite world
+
+With an infinite past and a fixed law, the great year holds exactly when the world only ever
+takes finitely many states (`great_year_iff_finite_states`). This is Nietzsche's own formulation
+in 11[245]: "alles Werden" moves "in der Wiederholung einer bestimmten Zahl vollkommen gleicher
+Zustände" (in the repetition of a determinate number of perfectly identical states). It also
+locates the dispute: any world with an infinite past and a law that has no great year, Simmel's
+wheels among them, must take infinitely many states. The window argument for the new direction
+was worked out by MARKUS-LEARNING and formalized with Claude. -/
+
+/-- With an infinite past, a great year carries a state forward any whole number of periods. -/
+private theorem walk_periods {T : Set ℤ} {w : ℤ → S} (h_past : InfinitePast T) {p : ℤ}
+    (hp : 0 ≤ p) (hgy : ∀ t ∈ T, t + p ∈ T → w (t + p) = w t) (t : ℤ) :
+    ∀ n : ℕ, t + n * p ∈ T → w (t + n * p) = w t := by
+  intro n
+  induction n with
+  | zero => intro _; simp
+  | succ n ih =>
+    intro h
+    -- Every step lies before the moment reached, so it exists.
+    have hn : t + n * p ∈ T := mem_of_le_of_infinitePast h_past h _ (by push_cast; nlinarith)
+    have e : t + n * p + p = t + ((n + 1 : ℕ) : ℤ) * p := by push_cast; ring
+    rw [← e, hgy _ hn (by rw [e]; exact h), ih hn]
+
+/-- **A great year leaves only finitely many states**, given an infinite past.
+
+*Informal claim.* If one period brings every moment back, the world can show no more states than
+there are moments in one period.
+
+*How the statement matches.* Fix a window of `p` consecutive moments ending at an existing moment
+`a`. A moment before the window walks forward into it, a whole number of periods; a moment after it
+walks back. Every step exists because it lies before an existing moment, and the great year keeps
+the state the same at each step. So every state is the state of a moment in the window. The law is
+not needed.
+
+*Where it is narrower.* The bound is at most `p` states, the length of the period. -/
+theorem finite_states_of_great_year {T : Set ℤ} {w : ℤ → S} (h_past : InfinitePast T)
+    (h_gy : GreatYear T w) : (w '' T).Finite := by
+  obtain ⟨p, hp, hgy⟩ := h_gy
+  rcases T.eq_empty_or_nonempty with hT | ⟨a, ha⟩
+  · simp [hT]
+  refine ((Set.finite_Ioc (a - p) a).image w).subset ?_
+  rintro _ ⟨t, ht, rfl⟩
+  -- The moment of the window `t` walks to: `a - r`, a whole number `q` of periods from `t`.
+  have hdiv := Int.mul_ediv_add_emod (a - t) p
+  set q := (a - t) / p
+  set r := (a - t) % p
+  have hr0 : 0 ≤ r := Int.emod_nonneg _ hp.ne'
+  have hrp : r < p := Int.emod_lt_of_pos _ hp
+  have hu : a - r ∈ T := mem_of_le_of_infinitePast h_past ha _ (by linarith)
+  refine ⟨a - r, ⟨by linarith, by linarith⟩, ?_⟩
+  rcases le_or_gt 0 q with hq | hq
+  · -- Before the window: walk forward from `t`.
+    have e : t + (q.toNat : ℤ) * p = a - r := by rw [Int.toNat_of_nonneg hq]; linarith
+    rw [← e]
+    exact walk_periods h_past hp.le hgy t q.toNat (by rw [e]; exact hu)
+  · -- After the window: walk back, that is, forward from `a - r` to `t`.
+    have e : a - r + ((-q).toNat : ℤ) * p = t := by
+      rw [Int.toNat_of_nonneg (by omega)]; linarith
+    have h := walk_periods h_past hp.le hgy (a - r) (-q).toNat (by rw [e]; exact ht)
+    rw [e] at h
+    exact h.symm
+
+/-- **The great year is exactly a finite world.** With an infinite past and a fixed law, one
+period brings every moment back if and only if the world only ever takes finitely many states.
+
+*Informal claim.* Recurrence and a world of finitely many states are the same thing, given time
+without beginning and necessity: Nietzsche's "repetition of a determinate number of perfectly
+identical states" (11[245]).
+
+*How the statement matches.* `w '' T` is the set of states the world actually takes. One direction
+is `great_year_of_finite_states`; the other, which needs only the infinite past, is
+`finite_states_of_great_year`.
+
+*Where it is narrower.* It concerns the great year. For weaker kinds of return the equivalence
+fails: with an infinite past, an endless run of new states can lead into a loop, so some states
+return while infinitely many occur. -/
+theorem great_year_iff_finite_states {T : Set ℤ} {w : ℤ → S} (h_past : InfinitePast T)
+    (h_det : Deterministic T w) : GreatYear T w ↔ (w '' T).Finite :=
+  ⟨finite_states_of_great_year h_past, great_year_of_finite_states h_past h_det⟩
+
+/-- **Without the law, finitely many states need not give a great year.** Time runs forever in
+both directions and the world takes only two states: it is `true` at moment `0` and `false` at
+every other moment. No law produces this history, since `false` is followed once by `true` and
+otherwise by `false`, and no period brings moment `0` back. So `great_year_iff_finite_states`
+needs its law. -/
+theorem finite_states_need_law :
+    ∃ (T : Set ℤ) (w : ℤ → Bool), InfinitePast T ∧ ¬ Deterministic T w ∧ (w '' T).Finite ∧
+      ¬ GreatYear T w := by
+  refine ⟨Set.univ, fun t => decide (t = 0), fun _ _ => trivial, ?_, Set.toFinite _, ?_⟩
+  · rintro ⟨f, hf⟩
+    have h1 := hf (-1) trivial trivial
+    have h2 := hf 1 trivial trivial
+    simp_all
+  · rintro ⟨p, hp, hgy⟩
+    have h := hgy 0 trivial trivial
+    simp at h
+    omega
+
+/-- **Without an infinite past, finitely many states need not give a great year.** Time starts at
+moment `0` in state `0`; the law then moves the world to state `1`, where it stays. Two states
+and a law, but the opening moment never comes back. So `great_year_iff_finite_states` needs its
+infinite past. -/
+theorem finite_states_need_infinite_past :
+    ∃ (T : Set ℤ) (w : ℤ → ℤ), ¬ InfinitePast T ∧ Deterministic T w ∧ (w '' T).Finite ∧
+      ¬ GreatYear T w := by
+  refine ⟨{t | 0 ≤ t}, fun t => min t 1, fun h => ?_, ⟨fun s => min (s + 1) 1, fun t _ _ => ?_⟩,
+    ?_, ?_⟩
+  · have h0 := h 0 (show (0 : ℤ) ≤ 0 from le_rfl)
+    change (0 : ℤ) ≤ 0 - 1 at h0
+    omega
+  · simp only
+    omega
+  · refine (Set.toFinite ({0, 1} : Set ℤ)).subset ?_
+    rintro _ ⟨t, ht, rfl⟩
+    change 0 ≤ t at ht
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+    omega
+  · rintro ⟨p, hp, hgy⟩
+    have h := hgy 0 (show (0 : ℤ) ≤ 0 from le_rfl) (show (0 : ℤ) ≤ 0 + p by omega)
+    simp only at h
+    omega
 
 /-! ## The stronger claim: every possible arrangement
 

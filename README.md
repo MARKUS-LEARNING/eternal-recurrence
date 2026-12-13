@@ -27,6 +27,8 @@ In 1881 Friedrich Nietzsche wrote down an argument that everything that happens 
 | Argument | `great_year_without_infinite_future` | Without an infinite future the great year still follows, from four premises. | This project's model | Proved |
 | Argument | `never_at_rest_without_infinite_future` | Without an infinite future the world still never rests. | This project's model | Proved |
 | Argument | `returns_backward_forever` | With an infinite past, a great year also runs backwards: every moment repeats as far back as you like. | This project's model | Proved |
+| Argument | `great_year_iff_finite_states` | With an infinite past and a fixed law, the great year holds exactly when the world takes only finitely many states. | This project's model | Proved |
+| Argument | `finite_states_need_law`, `finite_states_need_infinite_past` | Without the law, or without the infinite past, finitely many states need not give a great year. | This project's model | Proved |
 | Argument | `possible_states_need_not_occur` | The six premises do not imply that every possible state occurs. | This project's model | Proved |
 | Argument | `every_possible_state_recurs` | A law connecting all possible states makes every one of them recur forever, given only a fixed force and an infinite future besides. | This project's model | Proved |
 | Argument | `every_possible_state_occurs` | The same law, with an infinite future alone, makes every possible state occur. | This project's model | Proved |
@@ -78,6 +80,8 @@ Every ✗ world satisfies all five other premises, so each conclusion has exactl
 **The infinite future does the least work.** The two infinite-future cells stayed open until version 0.3.0. Even if time stops at a last moment, an infinite past is enough for the great year and the restlessness. Some state must have occurred ever further back in time, since there are infinitely many past moments and finitely many arrangements; so every moment lies on one loop of the law. And if the world ever stood still, the law would hold it still, so it would never have moved at all. Only "returns forever" needs the future. This is the argument of Nietzsche's notebooks. In 11[245] (1881) an equilibrium, once reached, would still last; and since "counted backwards from every moment an infinity has already elapsed", the present state has already been here "a second, a third time". In 36[15] (1885, *The Will to Power* §1062), had the world been able to stand still "for only one moment", all becoming would long since have ended. The argument for these two cells was worked out by MARKUS-LEARNING and formalized with Claude.
 
 The asymmetry has a source: the law runs forward, each state fixing the next one. With a law running backward, the infinite past and the infinite future would trade roles.
+
+**The great year is exactly a finite world.** Given an infinite past and a fixed law, one period brings every moment back if and only if the world only ever takes finitely many states (`great_year_iff_finite_states`). One direction is the argument above. For the other, take any `p` consecutive moments, where `p` is the period: a moment before them walks forward into them a period at a time, a moment after them walks back, and the state never changes on the way. So the world shows at most `p` states. This is Nietzsche's own formulation: in 11[245] all becoming moves "in the repetition of a determinate number of perfectly identical states". It also locates the dispute. Fixed force and finite arrangements do one job, to make the world's states finitely many (`finite_states_of_force`). Any world with an infinite past and a law but no great year must take infinitely many states, and that is exactly what Simmel's wheels do. Both hypotheses are needed (`finite_states_need_law`, `finite_states_need_infinite_past`). The window argument was worked out by MARKUS-LEARNING and formalized with Claude.
 
 **One step is a hidden premise.** Nietzsche infers "finitely many states" from "a fixed quantity of force". That does not follow. The premise used here is only as strong as his own wording in 11[202], where the combinations "of this force" are "determinate and not infinite": it constrains the amounts of force the world actually has, and says nothing about other amounts. `needs_finite_arrangements` gives a world whose force never changes, with infinitely many states, where nothing returns. This is where Simmel's objection lands.
 
@@ -178,6 +182,11 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 'EternalRecurrence.Argument.great_year_without_infinite_future' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.never_at_rest_without_infinite_future' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.returns_backward_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.great_year_of_finite_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.finite_states_of_great_year' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.great_year_iff_finite_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.finite_states_need_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.finite_states_need_infinite_past' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.sqrt_two_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_sqrt_iff_no_square_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_wheel_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -233,7 +242,7 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 - P. Bocchieri and A. Loinger, "Quantum Recurrence Theorem", *Physical Review* 107, 337–338 (1957), [doi:10.1103/PhysRev.107.337](https://doi.org/10.1103/PhysRev.107.337).
 - [Mathlib](https://github.com/leanprover-community/mathlib4), the Lean community's mathematical library.
 
-The proofs were written with Claude and checked by Lean. The argument settling the two infinite-future cells (`great_year_without_infinite_future`, `never_at_rest_without_infinite_future`) was worked out by MARKUS-LEARNING and formalized with Claude.
+The proofs were written with Claude and checked by Lean. The argument settling the two infinite-future cells (`great_year_without_infinite_future`, `never_at_rest_without_infinite_future`) was worked out by MARKUS-LEARNING and formalized with Claude, as was the window argument in `great_year_iff_finite_states`.
 
 ## Citing
 

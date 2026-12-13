@@ -35,6 +35,8 @@ Determinism is the one premise Nietzsche uses without stating. His step from the
 
 All three follow from the six premises (`nietzsche_argument`), and each premise is needed for some part (`needs_fixed_force`, `needs_finite_arrangements` and the rest). The great year and the restlessness need only the infinite past, not the infinite future (`great_year_without_infinite_future`, `never_at_rest_without_infinite_future`). That is the shape of his own reasoning in 11[245] and 36[15], which runs backwards from the present.
 
+**The great year is exactly a finite world.** In 11[245] Nietzsche describes the recurrence as all becoming moving "in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (in the repetition of a determinate number of perfectly identical states): recurrence and a finite number of states in one breath. Given an infinite past and a law, the two are the same thing: the great year holds if and only if the world only ever takes finitely many states (`great_year_iff_finite_states`). Neither hypothesis can be dropped (`finite_states_need_law`, `finite_states_need_infinite_past`).
+
 ## The interpretive choices
 
 A formal model has to fix some things the notes leave open. Each choice below rests on his words.
@@ -68,7 +70,7 @@ Interpreters disagree about what the recurrence is.
 - **The objection.** Georg Simmel (1907) argued that the cosmology fails, with his wheels whose speeds have an irrational ratio.
 - Neil Sinhababu (2024) surveys the debate.
 
-**Where this project stands.** It takes no side on what Nietzsche finally held. It reconstructs the argument he wrote in his notebooks, which is a cosmological argument on any reading, and it leaves the question of §341 alone. Its results bear on the debate all the same. A cosmological reading needs the argument to work, and the results say exactly how far it does: the recurrence of every actual state follows from premises he stated, the step to finitely many arrangements does not, and the recurrence of every possible state does not either.
+**Where this project stands.** It takes no side on what Nietzsche finally held. It reconstructs the argument he wrote in his notebooks, which is a cosmological argument on any reading, and it leaves the question of §341 alone. Its results bear on the debate all the same. A cosmological reading needs the argument to work, and the results say exactly how far it does: the recurrence of every actual state follows from premises he stated, the step to finitely many arrangements does not, and the recurrence of every possible state does not either. And by `great_year_iff_finite_states` the cosmological dispute reduces to a single question: whether the world only ever takes finitely many states. Given an eternal past and necessity, everything else is settled.
 
 ## References
 
