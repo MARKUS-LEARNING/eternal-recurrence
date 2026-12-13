@@ -8,6 +8,7 @@ Changes from a third outside review.
 - **Kinds of recurrence.** A new note, [`docs/KindsOfRecurrence.md`](docs/KindsOfRecurrence.md), separates the senses of "return" proved here and shows which imply which, with the counterexample for each implication that fails.
 - **Simmel.** The three-wheel example is now cited from Simmel's own book (1907, pp. 250–251), checked against the 1907 printing, rather than through Kaufmann.
 - **Toolchain.** The project now builds on the stable releases Lean v4.36.0 and Mathlib v4.36.0 instead of the release candidate v4.37.0-rc2. On this toolchain the three Tier 0 theorems no longer depend on `Classical.choice`, and the axiom guard records that.
+- **CI.** The independent check with `leanchecker` now runs one module at a time. On v4.36.0, checking the root module also replays every submodule at once and runs out of memory on GitHub's machines.
 - **Argument.** `NeverAtRest` explains that "rest" means a world that has stopped changing, not physical equilibrium.
 
 ## 0.2.2 (2026-12-12)
