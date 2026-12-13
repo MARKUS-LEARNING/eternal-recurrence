@@ -43,6 +43,19 @@ jobs:
       - name: The axiom audit catches planted axioms and sorries
         run: lake build AuditFixture
       # The audit trail: every declaration with the axioms in its dependency closure.
+      # Every source module on disk must be imported by the audit environment and by the root, and
+      # an aggregate file importing exactly the discovered modules must pass the audit.
+      - name: Every module is covered by the audit
+        run: python3 scripts/check_module_coverage.py
+      # Negative test: an untracked, unreferenced module must make the coverage check fail.
+      - name: The coverage check catches an unreferenced module
+        run: |
+          printf 'theorem coverage_probe : True := trivial\n' > EternalRecurrence/CoverageProbe.lean
+          if python3 scripts/check_module_coverage.py 2> probe.log; then
+            echo "coverage check missed an unreferenced module"; exit 1
+          fi
+          grep -q "EternalRecurrence.CoverageProbe" probe.log
+          rm EternalRecurrence/CoverageProbe.lean probe.log
       - name: The axiom report is current
         run: |
           lake env lean scripts/AxiomReport.lean
