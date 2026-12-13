@@ -167,7 +167,9 @@ New to Lean? Read `Tier0.lean` first, then `Argument.lean`. A `theorem` line sta
 
 ## Axioms
 
-Lean reports every axiom a proof uses. An unfinished proof would show `sorryAx`. None does. [`Axioms.lean`](EternalRecurrence/Axioms.lean) makes these lists part of the build, so a change breaks it. It covers the headline theorems only. Helper lemmas are covered in two other ways: `lake build --wfail` fails on any unfinished proof anywhere, and CI re-checks every declaration with `leanchecker`, Lean's independent proof checker.
+Lean reports every axiom a proof uses. An unfinished proof would show `sorryAx`. None does. [`Axioms.lean`](EternalRecurrence/Axioms.lean) makes these lists part of the build, so a change breaks it. The listings cover the headline theorems. A global audit ([`Audit.lean`](EternalRecurrence/Audit.lean)) covers every declaration in every module, helper lemmas and definitions included. For each it walks the whole dependency closure, through Mathlib and Lean's core, and allows only the three axioms below. A `sorry`, or an axiom declared anywhere and used even indirectly, fails the build. That closes a gap the other two checks leave open: `lake build --wfail` fails on any unfinished proof, and CI re-checks every declaration with `leanchecker`, Lean's independent proof checker, but both accept a declared axiom as legitimate.
+
+Two further checks run in CI. The fixtures in [`test/AuditFixture`](test/AuditFixture) plant an axiom in one module and a `sorry` in another; the audit must catch both in a third module that only imports them. And [`docs/AxiomReport.txt`](docs/AxiomReport.txt) lists every declaration with the axioms in its closure; CI regenerates it and fails if the committed copy differs, so any change to what a proof rests on shows up in review.
 
 The three axioms are Lean's standard ones: `propext` (equivalent statements are equal), `Classical.choice` (one can pick an element from any nonempty type) and `Quot.sound` (equivalent things become equal in a quotient). The three Tier 0 theorems do not use `Classical.choice`, so they need neither the axiom of choice nor the law of excluded middle.
 

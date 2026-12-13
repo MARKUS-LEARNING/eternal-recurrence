@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: MARKUS-LEARNING
 -/
 import EternalRecurrence.Argument
+import EternalRecurrence.Audit
 import EternalRecurrence.Tier0
 import EternalRecurrence.Tier1
 import EternalRecurrence.Tier2
@@ -22,6 +23,14 @@ import EternalRecurrence.ContinuousTime
 -/
 
 namespace EternalRecurrence
+
+/-! ## Every declaration
+
+The listings below cover the headline theorems. `#audit_axioms` (see `Audit.lean`) covers every
+declaration in every `EternalRecurrence` module, through its whole dependency closure: each may
+use only Lean's three standard axioms. -/
+
+#audit_axioms
 
 /-! ## Tier0 -/
 
