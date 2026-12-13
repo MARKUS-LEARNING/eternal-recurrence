@@ -79,7 +79,17 @@ tolerance `ε` and each clock tick `τ`, there are infinitely many whole numbers
 after time `n * τ` the state is within `ε` of `ψ`.
 
 *Where it is narrower.* The state space is finite-dimensional. The theorem of 1957 allows
-infinitely many discrete levels. -/
+infinitely many discrete levels.
+
+*What it shows.* Quantum recurrence for finitely many energy levels.
+*What it does not show.* Finitely many states: a finite-dimensional Hilbert space still has a
+continuum of possible states, so this is approximate return, not Nietzsche's exact return. The
+infinite-dimensional case (Bocchieri and Loinger, 1957) is not formalized.
+*Hypotheses.* A finite-dimensional Hilbert space and a self-adjoint Hamiltonian (formal assumptions,
+not Nietzsche's).
+*Textual status.* None: a different question from Nietzsche's.
+*Physical correspondence.* Established physics: a closed quantum system whose state space is
+finite-dimensional evolves by `exp(-iHt)`; this is that evolution. -/
 theorem quantum_recurrence {H : E →L[ℂ] E} (hH : IsSelfAdjoint H) (ψ : E)
     (τ : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ᶠ n : ℕ in atTop, ‖evolve H (n * τ) ψ - ψ‖ < ε := by

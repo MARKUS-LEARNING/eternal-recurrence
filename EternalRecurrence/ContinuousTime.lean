@@ -19,7 +19,7 @@ do not force the world to move in ticks. The tick model adds three assumptions o
 happens by jumps; each arrangement lasts a finite, positive time; and those times have a positive
 lower bound. With finitely many arrangements, the third follows if each arrangement fixes its own
 duration (`clock_recurrence_of_lawful_tempo`), and fails otherwise (`zeno_without_lower_bound`).
-Nietzsche's picture of becoming is one of steps: in 11[245] "alles Werden bewegt sich in der
+Nietzsche's picture of becoming is one of steps: in 11[245] "es bewegt sich alles Werden in der
 Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (all becoming moves in the
 repetition of a determinate number of perfectly identical states).
 
@@ -98,14 +98,29 @@ variable {S : Type*}
 /-- **A world of finitely many separate states cannot change continuously.** If its history in
 clock time is continuous, it shows the same state at every instant. A continuous path stays in
 one piece, and finitely many separate states leave no path between two of them. "Separate" is the
-interpretive reading of 11[202] given in the module docstring. -/
+interpretive reading of 11[202] given in the module docstring.
+
+*What it shows.* A world of finitely many separate states cannot change continuously.
+*What it does not show.* That it moves in ticks: jumps, finite positive durations and a lower bound
+are formal assumptions.
+*Hypotheses.* Finitely many states (from P1 and P2); separate states, a `T1Space` (textual inference
+from 11[202]); a continuous history (the alternative tested).
+*Textual status.* "Separate" reads 11[202]: "zwei verschiedene Gesammtlagen [können] nichts Gleiches
+haben" (two different total arrangements can have nothing the same).
+*Physical correspondence.* None claimed. -/
 theorem finite_world_cannot_flow [TopologicalSpace S] [T1Space S] [Finite S] {x : ℝ → S}
     (hx : Continuous x) (s t : ℝ) : x s = x t :=
   hx.isConst_of_preconnectedSpace s t
 
 /-- **With infinitely many states, the world can flow.** A wheel like those of Simmel's machine
 turns continuously and does not stand still: after half a time unit it points the other way. So
-`finite_world_cannot_flow` needs its finiteness. -/
+`finite_world_cannot_flow` needs its finiteness.
+
+*What it shows.* `finite_world_cannot_flow` needs finitely many states.
+*What it does not show.* Anything about Nietzsche's world, which has finitely many.
+*Hypotheses.* None; a countermodel.
+*Textual status.* None.
+*Physical correspondence.* None claimed. -/
 theorem infinitely_many_states_can_flow : Continuous (wheel 1) ∧ wheel 1 (1 / 2) ≠ wheel 1 0 := by
   refine ⟨continuous_quotient_mk'.comp (by fun_prop), fun h => ?_⟩
   simp only [wheel, mul_one, AddCircle.coe_zero] at h
@@ -206,7 +221,15 @@ stretch of clock time brings every instant back to the same arrangement.
 `q * p` arrangements, both the arrangements and the durations have come round, so the clock has
 advanced by the same amount `P` from every starting arrangement.
 
-*Where it is narrower.* The arrangements run over all of time, `T = Set.univ`. -/
+*Where it is narrower.* The arrangements run over all of time, `T = Set.univ`.
+
+*What it shows.* With repeating durations, the great year of arrangements is a period of clock time.
+*What it does not show.* That the durations repeat: without that the clock need not recur
+(`clock_needs_repeating_durations`).
+*Hypotheses.* A great year on all of time (proved consequence of the premises); durations that
+repeat, positive durations, a piecewise-constant history covering clock time (formal assumptions).
+*Textual status.* Nietzsche says nothing about durations.
+*Physical correspondence.* None claimed. -/
 theorem clock_period_of_repeating_durations {w : ℤ → S} {d c : ℤ → ℝ} {x : ℝ → S}
     (hgy : GreatYear Set.univ w) (hrep : ∃ q : ℕ, 0 < q ∧ ∀ n, d (n + q) = d n)
     (hpos : ∀ n, 0 < d n) (hc : ∀ n, c (n + 1) = c n + d n) (hx : ClockHistory x w c)
@@ -278,7 +301,16 @@ repeat with it.
 
 *Where it is narrower.* That the tempo is fixed by the arrangement is a premise Nietzsche does not
 state. It is an interpretive reading: "vollkommen gleiche" states, being perfectly identical, also
-last equally long. -/
+last equally long.
+
+*What it shows.* A lawful tempo gives both the lower bound and exact recurrence in clock time.
+*What it does not show.* That Nietzsche's states fix their own durations: he does not say so.
+*Hypotheses.* P5 on all of time; finitely many actual states (from P1 and P2); a duration fixed by
+each arrangement (textual inference from "vollkommen gleiche" states); a piecewise-constant history
+(formal assumption).
+*Textual status.* The tempo premise reads 11[245]'s "vollkommen gleicher Zustände" (perfectly
+identical states) as including how long they last: textual inference.
+*Physical correspondence.* None claimed. -/
 theorem clock_recurrence_of_lawful_tempo {w : ℤ → S} {c : ℤ → ℝ} {x : ℝ → S} (D : S → ℝ)
     (h_det : AutonomousLaw Set.univ w) (hfin : (w '' Set.univ).Finite) (hD : ∀ s, 0 < D s)
     (hc : ∀ n, c (n + 1) = c n + D (w n)) (hx : ClockHistory x w c) :
@@ -298,7 +330,15 @@ forever, so the arrangements have a great year, and every arrangement lasts at l
 But at clock time `0` the tempo slows: before it each arrangement lasts one second, after it two.
 No stretch of clock time brings every instant back, because shifting far enough back carries two
 instants in one slow arrangement into two different fast ones. So the clock recurs only if the
-durations repeat too. -/
+durations repeat too.
+
+*What it shows.* Exact recurrence in clock time needs the durations to repeat.
+*What it does not show.* That the return of the same arrangement after the same number of steps
+fails: it holds whatever the durations.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Bears on "Die Wiederkunft des Gleichen" (11[141]): the return of the same, not of
+the same clock instant.
+*Physical correspondence.* None claimed. -/
 theorem clock_needs_repeating_durations :
     ∃ (w : ℤ → Bool) (d c : ℤ → ℝ) (x : ℝ → Bool), GreatYear Set.univ w ∧ (∀ n, 0 < d n) ∧
       (∀ n, c (n + 1) = c n + d n) ∧ ClockHistory x w c ∧ Covers c ∧ ¬ ClockPeriodic x := by

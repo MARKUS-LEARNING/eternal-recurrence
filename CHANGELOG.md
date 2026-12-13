@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **PR E: claim status and textual foundations.**
+  - One claim-status vocabulary throughout `docs/` and the docstrings: direct textual statement, textual inference, formal assumption, proved consequence, physical correspondence, open problem. `docs/Premises.md` moves from "Interpretive" and "Proved" to it.
+  - New `docs/ClaimRegister.md`: every headline theorem (60 rows) with each hypothesis and its status, the conclusion, and any physical correspondence (default none).
+  - New `docs/TextualFoundations.md`: for each premise, conclusion and concept, the passage, German, translation, neighbouring fragments, what it supports, what it does not establish, the Lean definition and the status. The 1881 notebook argument is kept apart from the later notebooks (36[15], 14[188]), which are cited only as later evidence, and from the published works.
+  - Every headline theorem's docstring ends in five fields: *What it shows*, *What it does not show*, *Hypotheses*, *Textual status*, *Physical correspondence*. Tier 0 stays byte-identical; its rows are in the register only.
+  - The README's results are split into "The notebook argument" (Tiers 0–1, `Argument`, `ContinuousTime`, `Equilibrium`) and "Comparisons" (Tiers 2–5), each comparison introduced as a different question from Nietzsche's. Tier 5 notes that a finite-dimensional Hilbert space still has a continuum of possible states.
+  - New `scripts/check_quotes.py`: every German quotation in the repository is checked against saved eKGWB pages. It found two misquotes, both now corrected: 11[148] has "dem Augenblick", not *der*; 11[245] reads "es bewegt sich alles Werden in der Wiederholung", in that order.
+  - `LawConnectsAllStates` now notes 14[188] (1888), which states something close to it as a consequence: later evidence, not a settlement of the 1881 argument.
+
 - **PR D: what ticks assume.** `ContinuousTime.lean` no longer says the ticks are forced by Nietzsche's finite count. Finitely many separate arrangements rule out continuous change; the tick model adds three assumptions of its own (jumps; finite, positive durations; a positive lower bound). The module, README and `docs/Premises.md` list six ways a world could move, each with its status.
   - `zeno_without_lower_bound`: durations `2⁻ⁿ` that depend on the occurrence, not the arrangement. Two states and an autonomous law, yet the transition times converge to `c 0 + 2` and do not cover clock time. No duration function of the state fits.
   - `infinite_time_one_transition`: infinite clock time with a single transition, which no covering sequence of finite, strictly increasing spans that changes at every step can describe. Infinite time does not give infinitely many completed transitions; this is not a failure of the infinite past.

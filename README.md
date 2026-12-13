@@ -22,7 +22,11 @@ So the left column proves Nietzsche's claim and the right column shows what repl
 
 ## Results
 
-| Tier | Theorem | In words | Mathematics | Lean proof |
+### The notebook argument
+
+Nietzsche's own argument, from the notebooks of 1881: the abstract core (Tiers 0 and 1), the six premises and what each does ([`Argument.lean`](EternalRecurrence/Argument.lean)), clock time ([`ContinuousTime.lean`](EternalRecurrence/ContinuousTime.lean)) and equilibrium ([`Equilibrium.lean`](EternalRecurrence/Equilibrium.lean)). [`docs/ClaimRegister.md`](docs/ClaimRegister.md) gives the status of every hypothesis of every theorem here, and [`docs/TextualFoundations.md`](docs/TextualFoundations.md) the passages behind each premise.
+
+| Part | Theorem | In words | Mathematics | Lean proof |
 |---|---|---|---|---|
 | [0](EternalRecurrence/Tier0.lean) | `eternal_recurrence` | A world with `n` states and a fixed rule ends up in a loop. | Classical | Proved from scratch |
 | 0 | `counting_never_returns` | Counting 0, 1, 2, … never repeats. | Classical | Proved from scratch |
@@ -40,16 +44,28 @@ So the left column proves Nietzsche's claim and the right column shows what repl
 | Argument | `never_at_rest_without_infinite_future` | Without an infinite future the world still never rests. | This project's model | Proved |
 | Argument | `returns_backward_forever` | With an infinite past, a great year also runs backwards: every moment repeats as far back as you like. | This project's model | Proved |
 | Argument | `great_year_iff_finite_states` | With an infinite past and a fixed law, the great year holds exactly when the world takes only finitely many states. | This project's model | Proved |
-| [Continuous time](EternalRecurrence/ContinuousTime.lean) | `finite_world_cannot_flow` | A world of finitely many separate states cannot change continuously; with infinitely many it can (`infinitely_many_states_can_flow`). | Classical (connectedness) | Proved |
-| Continuous time | `no_zeno` | If no arrangement lasts less than some fixed time, infinitely many arrangements take infinitely long. The lower bound is assumed. | Classical | Proved |
-| Continuous time | `zeno_without_lower_bound` | Positive durations that depend on the occurrence, not the arrangement: infinitely many transitions crowd into a finite stretch of time, even with finitely many states and an autonomous law. | Classical (Zeno) | Proved |
-| Continuous time | `infinite_time_one_transition` | Infinite clock time with a single transition: infinite time does not give infinitely many completed transitions. | This project's model | Proved |
-| [Equilibrium](EternalRecurrence/Equilibrium.lean) | `no_permanent_condition_from_present_absence` | Under the first five premises, a condition of the complete arrangement that fails now is never established for good. `NeverAtRest` alone cannot tell a constant macrostate from a standstill (`never_at_rest_compatible_with_constant_macrostate`), and each premise is needed (`permanent_condition_without_…`). Not a claim that heat death is physically impossible. | This project's model | Proved |
-| Continuous time | `clock_recurrence_of_lawful_tempo` | Finitely many states, a law, and a tempo fixed by each arrangement: the world recurs exactly in clock time. Without repeating durations it need not (`clock_needs_repeating_durations`). | This project's model | Proved |
 | Argument | `finite_states_need_law`, `finite_states_need_infinite_past` | Without the law, or without the infinite past, finitely many states need not give a great year. | This project's model | Proved |
 | Argument | `possible_states_need_not_occur` | The six premises do not imply that every possible state occurs. | This project's model | Proved |
 | Argument | `every_possible_state_recurs` | A law connecting all possible states makes every one of them recur forever, given only a fixed force and an infinite future besides. | This project's model | Proved |
 | Argument | `every_possible_state_occurs` | The same law, with an infinite future alone, makes every possible state occur. | This project's model | Proved |
+| [Continuous time](EternalRecurrence/ContinuousTime.lean) | `finite_world_cannot_flow` | A world of finitely many separate states cannot change continuously; with infinitely many it can (`infinitely_many_states_can_flow`). | Classical (connectedness) | Proved |
+| Continuous time | `no_zeno` | If no arrangement lasts less than some fixed time, infinitely many arrangements take infinitely long. The lower bound is assumed. | Classical | Proved |
+| Continuous time | `zeno_without_lower_bound` | Positive durations that depend on the occurrence, not the arrangement: infinitely many transitions crowd into a finite stretch of time, even with finitely many states and an autonomous law. | Classical (Zeno) | Proved |
+| Continuous time | `infinite_time_one_transition` | Infinite clock time with a single transition: infinite time does not give infinitely many completed transitions. | This project's model | Proved |
+| Continuous time | `clock_recurrence_of_lawful_tempo` | Finitely many states, a law, and a tempo fixed by each arrangement: the world recurs exactly in clock time. Without repeating durations it need not (`clock_needs_repeating_durations`). | This project's model | Proved |
+| [Equilibrium](EternalRecurrence/Equilibrium.lean) | `no_permanent_condition_from_present_absence` | Under the first five premises, a condition of the complete arrangement that fails now is never established for good. `NeverAtRest` alone cannot tell a constant macrostate from a standstill (`never_at_rest_compatible_with_constant_macrostate`), and each premise is needed (`permanent_condition_without_…`). Not a claim that heat death is physically impossible. | This project's model | Proved |
+
+### Comparisons: different questions from Nietzsche's
+
+Each tier below asks a different question from Nietzsche's: what happens without finitely many states, or with chance in place of necessity. None formalizes a passage of his.
+
+- **Tier 2** answers Georg Simmel's objection (1907): with a continuum of states, wheels at an irrational speed ratio never realign.
+- **Tier 3** is what survives that objection: Poincaré's approximate recurrence.
+- **Tier 4** replaces necessity by chance.
+- **Tier 5** is quantum recurrence. A finite-dimensional Hilbert space has finitely many energy levels but still infinitely many possible states, a continuum of them, so the return is approximate, not Nietzsche's exact return.
+
+| Tier | Theorem | In words | Mathematics | Lean proof |
+|---|---|---|---|---|
 | [2](EternalRecurrence/Tier2.lean) | `irrational_sqrt_iff_no_square_ratio` | `√n` is irrational exactly when `k² = nt²` has no solution with `t > 0`. | Classical | Proved |
 | 2 | `irrational_wheel_never_returns` | A wheel turning by an irrational step never repeats a position. | Classical | Proved |
 | 2 | `rational_wheel_returns` | A wheel turning by `p/q` is back after `q` ticks. | Classical | Proved |
@@ -99,7 +115,7 @@ Every ✗ world satisfies all five other premises, so each conclusion has exactl
 
 The asymmetry has a source: the law runs forward, each state fixing the next one. With a law running backward, the infinite past and the infinite future would trade roles.
 
-**Becoming in steps.** Nietzsche's own picture of becoming is one of steps: in 11[245] "alles Werden bewegt sich in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (all becoming moves in the repetition of a determinate number of perfectly identical states). [`ContinuousTime.lean`](EternalRecurrence/ContinuousTime.lean) puts clock time back and separates what is proved from what is assumed. A world of finitely many separate states cannot change continuously, since it would need arrangements in between, and two different total arrangements "can have nothing the same" (11[202]; `finite_world_cannot_flow`). That does not force ticks. The tick model adds three assumptions of its own: change happens by jumps; each arrangement lasts a finite, positive time; and those times have a positive lower bound. Nietzsche reasons from infinite time to infinitely many states (11[202]). That needs every arrangement to end, which the model assumes, reading his "never at rest" in clock time (36[15]); without it, infinite time can hold a single transition (`infinite_time_one_transition`). The other direction needs the lower bound (`no_zeno`). It follows if each arrangement fixes its own duration, since among finitely many there is a shortest; if the duration depends on the occurrence instead, infinitely many transitions can crowd into a finite stretch of time (`zeno_without_lower_bound`). The world recurs exactly in clock time if the durations repeat with the arrangements (`clock_period_of_repeating_durations`). That holds if each arrangement fixes its own duration, a premise Nietzsche does not state (`clock_recurrence_of_lawful_tempo`). If the tempo can change, the arrangements still recur but the clock need not (`clock_needs_repeating_durations`). So the return that holds unconditionally is a return of kind, the same arrangement after the same number of steps, not of the same clock instant. Nietzsche's name for the doctrine says as much: "Die Wiederkunft des Gleichen" (11[141]), the return of the same. "Time is discrete in its arrangements and continuous as becoming" and the return of kind are MARKUS-LEARNING's formulations, worked out with the answers behind these results and formalized with Claude; that duration may be relative is the project's reading, not Nietzsche's.
+**Becoming in steps.** Nietzsche's own picture of becoming is one of steps: in 11[245] "es bewegt sich alles Werden in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (all becoming moves in the repetition of a determinate number of perfectly identical states). [`ContinuousTime.lean`](EternalRecurrence/ContinuousTime.lean) puts clock time back and separates what is proved from what is assumed. A world of finitely many separate states cannot change continuously, since it would need arrangements in between, and two different total arrangements "can have nothing the same" (11[202]; `finite_world_cannot_flow`). That does not force ticks. The tick model adds three assumptions of its own: change happens by jumps; each arrangement lasts a finite, positive time; and those times have a positive lower bound. Nietzsche reasons from infinite time to infinitely many states (11[202]). That needs every arrangement to end, which the model assumes, reading his "never at rest" in clock time (36[15]); without it, infinite time can hold a single transition (`infinite_time_one_transition`). The other direction needs the lower bound (`no_zeno`). It follows if each arrangement fixes its own duration, since among finitely many there is a shortest; if the duration depends on the occurrence instead, infinitely many transitions can crowd into a finite stretch of time (`zeno_without_lower_bound`). The world recurs exactly in clock time if the durations repeat with the arrangements (`clock_period_of_repeating_durations`). That holds if each arrangement fixes its own duration, a premise Nietzsche does not state (`clock_recurrence_of_lawful_tempo`). If the tempo can change, the arrangements still recur but the clock need not (`clock_needs_repeating_durations`). So the return that holds unconditionally is a return of kind, the same arrangement after the same number of steps, not of the same clock instant. Nietzsche's name for the doctrine says as much: "Die Wiederkunft des Gleichen" (11[141]), the return of the same. "Time is discrete in its arrangements and continuous as becoming" and the return of kind are MARKUS-LEARNING's formulations, worked out with the answers behind these results and formalized with Claude; that duration may be relative is the project's reading, not Nietzsche's.
 
 **The great year is exactly a finite world.** Given an infinite past and an autonomous law, one period brings every moment back if and only if the world only ever takes finitely many states (`great_year_iff_finite_states`). One direction is the argument above. For the other, take any `p` consecutive moments, where `p` is the period: a moment before them walks forward into them a period at a time, a moment after them walks back, and the state never changes on the way. So the world shows at most `p` states. This is Nietzsche's own formulation: in 11[245] all becoming moves "in the repetition of a determinate number of perfectly identical states". It also locates the dispute. Fixed force and finite arrangements do one job, to make the world's states finitely many (`finite_states_of_force`). Any world with an infinite past and a law but no great year must take infinitely many states, and that is exactly what Simmel's wheels do. Both hypotheses are needed (`finite_states_need_law`, `finite_states_need_infinite_past`). The window argument was worked out by MARKUS-LEARNING and formalized with Claude.
 
@@ -172,16 +188,22 @@ EternalRecurrence/
   Tier5.lean                   quantum recurrence
   Equilibrium.lean             standstill vs constant macrostate; no permanent condition reached
   ContinuousTime.lean          clock time: what ticks assume, Zeno, recurrence in clock time
+  Audit.lean                   the axiom audit commands
   Axioms.lean                  tests what each theorem rests on
+docs/Premises.md               each premise beside Nietzsche's words; rival readings
+docs/TextualFoundations.md     each premise's passages, in context, and what they establish
+docs/ClaimRegister.md          every headline theorem's hypotheses, with their status
 docs/QuantumRecurrence.md      the quantum story in words
 docs/KindsOfRecurrence.md      the senses of "return", and which imply which
-docs/Premises.md               each premise beside Nietzsche's words; rival readings
+docs/AxiomReport.txt           every declaration and the axioms it rests on
+scripts/                       the coverage check, the axiom report, the quotation check
+test/AuditFixture/             modules the axiom audit must reject
 .github/workflows/lean.yml     rebuilds everything on each push
 ```
 
 **Names.** Tier 0 is kept byte-for-byte as first written, so its names (`orbit`, `eternal_recurrence`, …) sit outside any namespace, and its two `#print axioms` lines print on every build. Everything else lives in the `EternalRecurrence` namespace and follows [Mathlib's naming conventions](https://mathlib.org/contribute/naming.html), except the premise-dropping theorems in `Argument.lean` (`needs_fixed_force`, …), which are named for the reader. Renamed theorems keep their old name as a deprecated alias for a while.
 
-New to Lean? Read `Tier0.lean` first, then `Argument.lean`. A `theorem` line states the claim, and everything after `:=` is the proof. You can understand the project by reading only the comments and the claims.
+New to Lean? Read `Tier0.lean` first, then `Argument.lean`. A `theorem` line states the claim, and everything after `:=` is the proof. You can understand the project by reading only the comments and the claims. Each headline theorem's comment ends in five fields: what it shows, what it does not show, its hypotheses, its textual status and any physical correspondence.
 
 ## Axioms
 

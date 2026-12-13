@@ -58,7 +58,16 @@ as many steps as there are states.
 3. `N + p ≤ card α`.
 
 Part 2 makes `N` the true tail length, the smallest that works, and not just some time after
-which the loop has begun. -/
+which the loop has begun.
+
+*What it shows.* History in a finite world with a fixed rule is a tail followed by a loop, and late
+moments match exactly when their times differ by a multiple of the loop length.
+*What it does not show.* That the first moments return: without reversibility they need not
+(`transient_never_returns`). Nothing about force or time; those come in `Argument.lean`.
+*Hypotheses.* Finitely many states and one rule `f`: formal assumptions.
+*Textual status.* The abstract core of the step in 11[202] from finitely many states to repetition.
+The hypotheses are the model's, not quotations.
+*Physical correspondence.* None claimed. -/
 theorem eternal_recurrence_fintype [Fintype α] (f : α → α) (s : α) :
     ∃ N p, 0 < p ∧ N + p ≤ Fintype.card α ∧
       (∀ a b, N ≤ a → N ≤ b → (f^[a] s = f^[b] s ↔ a ≡ b [MOD p])) ∧
@@ -128,7 +137,15 @@ then the whole history repeats, starting with the very first moment.
 for every moment `m`, including `m = 0`, and for every number `r` of laps, with no waiting
 time `N`.
 
-*Where it is narrower.* Reversibility is an extra assumption. Nietzsche never states it. -/
+*Where it is narrower.* Reversibility is an extra assumption. Nietzsche never states it.
+
+*What it shows.* With a reversible rule every moment, the first included, comes back.
+*What it does not show.* That Nietzsche's law is reversible. In `Argument.lean` the infinite past
+does this work instead (`returns_backward_forever`).
+*Hypotheses.* Finitely many states and a reversible rule: formal assumptions.
+*Textual status.* Bears on 11[245]'s "vorwärts — und rückwärts" (forwards and backwards): here
+reversibility gives the backward returns.
+*Physical correspondence.* None claimed. -/
 theorem this_very_moment_returns [Fintype α] (f : α → α) (hf : Bijective f) (s : α) :
     ∃ p, 0 < p ∧ p ≤ Fintype.card α ∧ ∀ m r, f^[m + r * p] s = f^[m] s := by
   obtain ⟨N, p, hp, hle, h⟩ := eternal_recurrence_forever f s
@@ -139,7 +156,14 @@ theorem this_very_moment_returns [Fintype α] (f : α → α) (hf : Bijective f)
   exact h (N + m) (by omega) r
 
 /-- In a finite world, reversibility is not just enough for every state to return: it is
-exactly what is needed. -/
+exactly what is needed.
+
+*What it shows.* In a finite world, reversibility is exactly what makes every state return.
+*What it does not show.* Anything about states the world never visits being excluded; it is stated
+for every starting state.
+*Hypotheses.* Finitely many states and one rule: formal assumptions.
+*Textual status.* None: a lemma about finite rules.
+*Physical correspondence.* None claimed. -/
 theorem every_state_returns_iff_bijective [Finite α] (f : α → α) :
     (∀ s, ∃ p, 0 < p ∧ f^[p] s = s) ↔ Bijective f := by
   constructor
@@ -155,7 +179,14 @@ theorem every_state_returns_iff_bijective [Finite α] (f : α → α) :
 
 /-- **A moment that never comes back.** Two states, and a rule sending both to `true`.
 Start at `false`: it is left at the first tick and never seen again, although the world is
-finite and deterministic. So the bijectivity in `this_very_moment_returns` cannot be dropped. -/
+finite and deterministic. So the bijectivity in `this_very_moment_returns` cannot be dropped.
+
+*What it shows.* Without reversibility, a moment can be lost for good even in a finite world.
+*What it does not show.* That such a world contradicts Nietzsche: with an infinite past there is no
+first moment (`Argument.lean`).
+*Hypotheses.* None; a countermodel.
+*Textual status.* None.
+*Physical correspondence.* None claimed. -/
 theorem transient_never_returns :
     ∃ (f : Bool → Bool) (s : Bool), ¬ Bijective f ∧ ∀ t, 0 < t → f^[t] s ≠ s := by
   refine ⟨fun _ => true, false, fun h => ?_, fun t ht => ?_⟩
