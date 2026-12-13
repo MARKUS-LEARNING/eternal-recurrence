@@ -63,6 +63,7 @@ Each tier below asks a different question from Nietzsche's: what happens without
 - **Tier 3** is what survives that objection: Poincaré's approximate recurrence.
 - **Tier 4** replaces necessity by chance.
 - **Tier 5** is quantum recurrence. A finite-dimensional Hilbert space has finitely many energy levels but still infinitely many possible states, a continuum of them, so the return is approximate, not Nietzsche's exact return.
+- **The oscillator** is the physical counterpart of `recurrence_without_finite_arrangements`. A mass on a spring conserves its energy, obeys an autonomous law and has infinitely many states of each energy, yet returns exactly. So finitely many arrangements are one route to Nietzsche's conclusion, not a necessity of it. Observed at ticks, it has a great year exactly when the tick is a rational fraction of the period: `great_year_iff_finite_states` in a physical system.
 
 | Tier | Theorem | In words | Mathematics | Lean proof |
 |---|---|---|---|---|
@@ -81,6 +82,10 @@ Each tier below asks a different question from Nietzsche's: what happens without
 | 4 | `swap_chain_periodic` | Chance does not rule out a loop: an irreducible chain can be exactly periodic. | Classical | Proved |
 | [5](EternalRecurrence/Tier5.lean) | `quantum_recurrence` | A quantum system with a finite-dimensional space of states (so finitely many energy levels) nearly returns to its starting state infinitely often. | Classical (Bocchieri and Loinger, 1957) | Proved |
 | 5 | Infinitely many energy levels | Bocchieri and Loinger's full 1957 theorem. | Classical (Bocchieri and Loinger, 1957) | Not formalized; see the [note](docs/QuantumRecurrence.md) |
+| [Oscillator](EternalRecurrence/Oscillator.lean) | `flow_solves`, `energy_flow`, `flow_periodic` | A mass on a spring: the explicit motion solves Newton's equation, conserves energy, and returns exactly after `2π/ω`. | Classical | Proved |
+| Oscillator | `energy_level_infinite`, `orbit_infinite` | Each positive energy has infinitely many states, and the motion passes continuously through infinitely many of them. | Classical | Proved |
+| Oscillator | `sampled_great_year_of_rational`, `sampled_no_great_year_of_irrational` | Observed every `τ` seconds: a great year if `ωτ/2π` is rational, none if it is irrational. | Classical | Proved |
+| Oscillator | `oscillator_recurrence_without_finite_arrangements` | Observed at half-turns: every premise but finitely many arrangements, and the whole conclusion. | This project's model | Proved |
 
 **What is new here.** The *Mathematics* column says where each result comes from. Everything marked *Classical* is known mathematics: what this project adds there is a Lean proof and an explanation, and for the rows wrapped from Mathlib little more than a restatement. The rows marked *This project's model* are about the formal model of Nietzsche's argument built here. They are simple, and they are only as good as the match between that model and his text. The note on [kinds of recurrence](docs/KindsOfRecurrence.md) sets out which of these results imply which.
 
@@ -187,6 +192,7 @@ EternalRecurrence/
   Tier4.lean                   worlds run by chance
   Tier5.lean                   quantum recurrence
   Equilibrium.lean             standstill vs constant macrostate; no permanent condition reached
+  Oscillator.lean              a mass on a spring: exact return with infinitely many states
   ContinuousTime.lean          clock time: what ticks assume, Zeno, recurrence in clock time
   Audit.lean                   the axiom audit commands
   Axioms.lean                  tests what each theorem rests on
@@ -294,6 +300,16 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 'EternalRecurrence.markov_chain_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.swap_chain_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.quantum_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Oscillator.flow_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Oscillator.energy_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Oscillator.flow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Oscillator.flow_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Oscillator.flow_clock_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Oscillator.energy_level_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Oscillator.orbit_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Oscillator.sampled_great_year_of_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Oscillator.sampled_no_great_year_of_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Oscillator.oscillator_recurrence_without_finite_arrangements' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 </details>
