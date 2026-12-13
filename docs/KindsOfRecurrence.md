@@ -10,7 +10,7 @@ An informal companion to the results table in the [README](../README.md).
 |---|---|---|
 | **Ends in a loop** | After some first stretch, the history repeats with a fixed period. | `eternal_recurrence`, `eternal_recurrence_fintype` (Tiers 0 and 1) |
 | **The start returns** | The starting state itself occurs again. | `this_very_moment_returns`, `every_state_returns_iff_bijective` (Tier 1) |
-| **A great year** | One period brings every moment back, with no first stretch left over. | `nietzsche_argument` (Argument) |
+| **A great year** | One period brings every moment back, with no first stretch left over. If time stops, the last moments repeat earlier ones instead of later ones. | `nietzsche_argument`, `great_year_without_infinite_future`, `returns_backward_forever` (Argument) |
 | **Close return, from every start** | For any tolerance, the state comes back that close to where it started, infinitely often, whatever the start. | `wheels_return_approximately` (Tier 3), `quantum_recurrence` (Tier 5) |
 | **Close return, from almost every start** | The same, except for a set of starts of total size zero. | `poincare_recurrence_nhds` (Tier 3) |
 | **Return to a region, from almost every start** | A state in a region comes back to that region infinitely often, except for a set of starts of total size zero. | `poincare_recurrence` (Tier 3) |
@@ -39,7 +39,7 @@ These do **not** hold. Each comes with the counterexample that shows it:
 Two results in this project move from a weaker sense to a stronger one, and in each case it takes an extra fact:
 
 - **From almost every start to every start.** `wheels_return_approximately` starts from Poincaré's theorem, which allows exceptions. Rotating all the wheels by the same amount changes nothing about how they turn, so a start that returns can be shifted onto any other start. That removes the exceptions.
-- **From a loop to a great year.** In Tier 1 a finite world may have a first stretch that never comes back. In `nietzsche_argument` the infinite past leaves no room for one, so every moment returns.
+- **From a loop to a great year.** In Tier 1 a finite world may have a first stretch that never comes back. In `nietzsche_argument` the infinite past leaves no room for one, so every moment returns. The infinite future is not needed for this step: `great_year_without_infinite_future` gets the great year from the infinite past alone.
 
 ## Quantum states
 
