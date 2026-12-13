@@ -70,7 +70,8 @@ theorem compactSpace_unitary : CompactSpace (unitary (E →L[ℂ] E)) := by
 
 /-- **Quantum recurrence, finite-dimensional case.**
 
-*Informal claim.* A quantum system with finitely many energy levels returns arbitrarily close to
+*Informal claim.* A quantum system whose space of states is finite-dimensional (so it has finitely
+many energy levels) returns arbitrarily close to
 its starting state, infinitely often.
 
 *How the statement matches.* `H` is the energy operator. For each initial state `ψ`, each

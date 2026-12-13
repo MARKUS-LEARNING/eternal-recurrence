@@ -1,10 +1,11 @@
 # Eternal Recurrence, checked in Lean
 
 [![Lean](https://github.com/MARKUS-LEARNING/eternal-recurrence/actions/workflows/lean.yml/badge.svg)](https://github.com/MARKUS-LEARNING/eternal-recurrence/actions/workflows/lean.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25139608.svg)](https://doi.org/10.5281/zenodo.25139608)
 
 In 1881 Friedrich Nietzsche wrote down an argument that everything that happens will happen again, forever. This project writes that argument, the main objection to it, and its true modern descendants in Lean 4, a language in which a computer checks every step of a proof.
 
-**What was proved.** Nietzsche's argument is valid: from six explicit premises it follows that every moment returns, infinitely often. Each premise is needed, since dropping any one of them allows a world where the conclusion fails. His stronger claim, that every *possible* state of the world must occur, does not follow: it needs a seventh premise that he never states. Georg Simmel's objection is also right: two wheels turning at speeds 1 and √2 never line up again. Henri Poincaré's theorem reconciles the two: the wheels never return *exactly*, but they return *as closely as you like*, infinitely often. The same holds for finite worlds run by chance, with probability 1, and for quantum systems with finitely many energy levels.
+**What was proved.** Nietzsche's argument is valid: from six explicit premises it follows that every moment returns, infinitely often. Each premise is needed, since dropping any one of them allows a world where the conclusion fails. His stronger claim, that every *possible* state of the world must occur, does not follow. A further premise rescues it, but one so strong that it does most of the work itself. Georg Simmel's objection is also right: two wheels turning at speeds 1 and √2 never line up again. Henri Poincaré's theorem reconciles the two: the wheels never return *exactly*, but they return *as closely as you like*, infinitely often. The same holds, with probability 1, for finite worlds run by fixed odds in which every state can reach every other, and for quantum systems whose space of states is finite-dimensional.
 
 ## Results
 
@@ -18,9 +19,11 @@ In 1881 Friedrich Nietzsche wrote down an argument that everything that happens 
 | 1 | `every_state_returns_iff_bijective` | In a finite world, every state returns if and only if the rule is reversible. | Proved |
 | 1 | `transient_never_returns` | Without reversibility a moment can be lost for good. | Proved |
 | [Argument](EternalRecurrence/Argument.lean) | `nietzsche_argument` | The six premises imply a great year that brings back every moment, returns without end, and a world that never rests. | Proved |
-| Argument | `needs_…` (six theorems) | Drop any one premise: exactly which parts of the conclusion fail. | Proved |
+| Argument | `needs_…` (six theorems) | Drop any one premise: a world where the other five hold and the conclusion fails. | Proved |
+| Argument | `rest_without_fixed_force`, `rest_without_finite_arrangements` | Without either of the first two premises, the world may come to rest. | Proved |
+| Argument | `returns_without_still_moving` | Without "not yet at rest", the great year and the returns still follow. | Proved |
 | Argument | `possible_states_need_not_occur` | The six premises do not imply that every possible state occurs. | Proved |
-| Argument | `every_possible_state_recurs` | A seventh premise, a law connecting all possible states, makes every one of them recur forever. | Proved |
+| Argument | `every_possible_state_recurs` | A law connecting all possible states makes every one of them recur forever, given only a fixed force and an infinite future besides. | Proved |
 | [2](EternalRecurrence/Tier2.lean) | `irrational_sqrt_iff_no_square_ratio` | `√n` is irrational exactly when `k² = nt²` has no solution with `t > 0`. | Proved |
 | 2 | `irrational_wheel_never_returns` | A wheel turning by an irrational step never repeats a position. | Proved |
 | 2 | `rational_wheel_returns` | A wheel turning by `p/q` is back after `q` ticks. | Proved |
@@ -28,13 +31,13 @@ In 1881 Friedrich Nietzsche wrote down an argument that everything that happens 
 | 2 | `wheels_never_repeat` | Two wheels at an irrational speed ratio never show the same configuration twice. | Proved |
 | 2 | `irrational_wheel_dense` | The irrational wheel comes arbitrarily close to every position. | Short proof from Mathlib results |
 | [3](EternalRecurrence/Tier3.lean) | `poincare_recurrence` | If the rule preserves a finite total size, almost every state returns to its region infinitely often. | Wrapped from Mathlib |
-| 3 | `poincare_recurrence_nhds` | Under the same conditions, almost every state comes back arbitrarily close to itself. | Wrapped from Mathlib |
+| 3 | `poincare_recurrence_nhds` | If the states also form a space with a countable basis of regions, almost every state comes back arbitrarily close to itself. | Wrapped from Mathlib |
 | 3 | `wheels_return_approximately` | Any finite set of wheels, at any speeds, nearly realigns infinitely often. | Proved |
 | 3 | `sqrt_two_wheels_return_approximately`, `three_wheels_return_approximately` | The 1 : √2 pair, and Simmel's three wheels, nearly realign infinitely often, and never exactly. | Proved |
 | [4](EternalRecurrence/Tier4.lean) | `markov_recurrence` | In a finite world run by chance, where every state can reach every other, each state is visited infinitely often with probability 1. | Proved |
 | 4 | `markov_chain_exists` | Such random worlds exist for every table of odds. | Proved, using Mathlib's Ionescu-Tulcea theorem |
 | 4 | `swap_chain_periodic` | Chance does not rule out a loop: an irreducible chain can be exactly periodic. | Proved |
-| [5](EternalRecurrence/Tier5.lean) | `quantum_recurrence` | A quantum system with finitely many energy levels nearly returns to its starting state infinitely often. | Proved |
+| [5](EternalRecurrence/Tier5.lean) | `quantum_recurrence` | A quantum system with a finite-dimensional space of states (so finitely many energy levels) nearly returns to its starting state infinitely often. | Proved |
 | 5 | Infinitely many energy levels | Bocchieri and Loinger's full 1957 theorem. | Not formalized; see the [note](docs/QuantumRecurrence.md) |
 
 "Proved" means proved in this repository, with Mathlib's general lemmas as tools. "Wrapped" means Mathlib already had the theorem, and it is restated here in plain terms.
@@ -43,24 +46,24 @@ In 1881 Friedrich Nietzsche wrote down an argument that everything that happens 
 
 **The logic is valid.** [`Argument.lean`](EternalRecurrence/Argument.lean) lists the premises: a fixed quantity of force, finitely many arrangements of that force, an infinite past, an infinite future, a fixed law, and a world not yet at rest. The conclusion follows from exactly these. It has three parts: a *great year* (one period brings every moment back), *returns forever* (each moment comes back after any time you name), and *never at rest*.
 
-**Each premise does a specific job.** Dropping one premise at a time gives this table, every entry of which is a theorem (✓ holds, ✗ fails):
+**Each premise does a specific job.** Drop one premise and ask which parts of the conclusion still follow from the other five. A world where a part fails shows it does not follow (✗). Showing that a part does follow (✓) takes a proof about every world. Every ✓ and ✗ below is a theorem:
 
 | Premise dropped | Great year | Returns forever | Never at rest |
 |---|:-:|:-:|:-:|
-| fixed force | ✗ | ✗ | ✓ |
-| finitely many arrangements | ✗ | ✗ | ✓ |
+| fixed force | ✗ | ✗ | ✗ |
+| finitely many arrangements | ✗ | ✗ | ✗ |
 | infinite past | ✗ | ✗ | ✗ |
-| infinite future | ✓ | ✗ | ✓ |
+| infinite future | ? | ✗ | ? |
 | determinism | ✗ | ✗ | ✗ |
 | not yet at rest | ✓ | ✓ | ✗ |
 
-The infinite future has the smallest job: the returns already happen, and it only gives them room to happen infinitely often.
+The two cells marked ? are not settled yet. Without an infinite future, time may stop at a last moment, and whether the great year and the restlessness still follow is open here. The infinite future is at least what lets the returns happen infinitely often.
 
 **One step is a hidden premise.** Nietzsche infers "finitely many states" from "a fixed quantity of force". That does not follow. `needs_finite_arrangements` gives a world whose force never changes, with infinitely many states, where nothing returns. This is where Simmel's objection lands.
 
 **The infinite past does real work.** With only an infinite future, a finite world may have a first stretch that never comes back. With an infinite past there is no first stretch, so *every* moment returns. Nietzsche's remark that a final state "would already have been reached" uses the same premise.
 
-**The stronger claim fails.** In the 1885 note published as *The Will to Power* §1066, Nietzsche says that every *possible* combination of the world's force must occur, infinitely often. The six premises do not give this: `possible_states_need_not_occur` is a world with three possible states that only ever alternates between two. A seventh premise does give it: the law must lead from every possible state to every other (`every_possible_state_recurs`). Nothing in his notes argues for that premise.
+**The stronger claim fails.** In the 1888 note published as *The Will to Power* §1066, Nietzsche says that every *possible* combination of the world's force must occur, infinitely often. The six premises do not give this: `possible_states_need_not_occur` is a world with three possible states that only ever alternates between two. A further premise does give it: the law must lead from every possible state to every other (`every_possible_state_recurs`). But that premise is too strong to be an interesting repair. With it, a fixed force and an infinite future suffice, and the other four premises are not needed, because the law alone forces the world through a single cycle of all its states. Nothing in his notes argues for it, and the weakest premise that would rescue his claim is an open question.
 
 **Exact and approximate return are different claims.** With finitely many states, return is exact. With a continuum of states it is generally only approximate, and Poincaré's theorem has its own conditions.
 
@@ -138,6 +141,10 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 'EternalRecurrence.Argument.possible_states_need_not_occur' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.every_possible_state_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Argument.every_possible_state_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.rest_without_fixed_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.rest_without_finite_arrangements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Argument.returns_without_still_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.sqrt_two_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_sqrt_iff_no_square_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_wheel_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.rational_wheel_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -178,8 +185,8 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 
 ## Sources
 
-- Friedrich Nietzsche, notebooks of 1881, fragments 11[190], 11[202] and 11[245] (KSA 9). In the digital critical edition, [eKGWB](http://www.nietzschesource.org/#eKGWB/NF-1881,11[202]), they are `NF-1881,11[190]`, `NF-1881,11[202]` and `NF-1881,11[245]`. The German text is also on [Projekt Gutenberg](https://projekt-gutenberg.org/authors/friedrich-wilhelm-nietzsche/books/fragmente-anfang-1880-bis-sommer-1882-band-3/chapter/12).
-- Nietzsche, note 38[12] of 1885 (KSA 11; eKGWB [`NF-1885,38[12]`](http://www.nietzschesource.org/#eKGWB/NF-1885,38[12])), published as *The Will to Power* §1066 (tr. Kaufmann and Hollingdale, 1968). The concordance is from Neil Sinhababu, [*Nietzsche on the Eternal Recurrence*](https://doi.org/10.1017/9781009443180) (Cambridge Elements, 2024).
+- Friedrich Nietzsche, notebooks of 1881, fragments 11[190], 11[202] and 11[245] (KSA 9). In the digital critical edition, eKGWB, they are `NF-1881,11[190]`, `NF-1881,11[202]` and `NF-1881,11[245]` ([notebook 11 on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/NF-1881,11)). The German text is also on [Projekt Gutenberg](https://projekt-gutenberg.org/authors/friedrich-wilhelm-nietzsche/books/fragmente-anfang-1880-bis-sommer-1882-band-3/chapter/12).
+- Nietzsche, note 14[188] of spring 1888 (KSA 13, p. 374; eKGWB `NF-1888,14[188]`, [notebook 14 on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/NF-1888,14)), published as *The Will to Power* §1066 (tr. Kaufmann and Hollingdale, 1968). Version 0.2.0 of this project wrongly gave this note as 38[12] of 1885.
 - Nietzsche, *The Gay Science* §341 (1882), the published, hypothetical form of the thought.
 - Georg Simmel, *Schopenhauer und Nietzsche* (Leipzig: Duncker & Humblot, 1907). The three-wheel example, with speeds 1, 2 and 1/π, follows Walter Kaufmann, *Nietzsche: Philosopher, Psychologist, Antichrist* (4th ed., Princeton University Press, 1974). The 1 : √2 pair is a simplification made for this project.
 - Henri Poincaré, "Sur le problème des trois corps et les équations de la dynamique", *Acta Mathematica* 13 (1890), 1–270.
@@ -187,6 +194,10 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 - [Mathlib](https://github.com/leanprover-community/mathlib4), the Lean community's mathematical library.
 
 The proofs were written with Claude and checked by Lean.
+
+## Citing
+
+Every release is archived on [Zenodo](https://zenodo.org). To cite the project in general, use the DOI [10.5281/zenodo.25139608](https://doi.org/10.5281/zenodo.25139608), which always points to the newest version. GitHub's "Cite this repository" button gives the same in standard formats.
 
 ## License
 

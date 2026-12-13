@@ -26,8 +26,10 @@ jobs:
       # elaborator that produced it.
       - name: Independent check with leanchecker
         run: |
-          for m in Tier1 Argument Tier2 Tier3 Tier4 Tier5; do
-            echo "::group::EternalRecurrence.$m"
-            lake env leanchecker "EternalRecurrence.$m"
+          for m in EternalRecurrence EternalRecurrence.Tier0 EternalRecurrence.Tier1 \
+              EternalRecurrence.Argument EternalRecurrence.Tier2 EternalRecurrence.Tier3 \
+              EternalRecurrence.Tier4 EternalRecurrence.Tier5 EternalRecurrence.Axioms; do
+            echo "::group::$m"
+            lake env leanchecker "$m"
             echo "::endgroup::"
           done
