@@ -10,6 +10,7 @@ import EternalRecurrence.Tier2
 import EternalRecurrence.Tier3
 import EternalRecurrence.Tier4
 import EternalRecurrence.Tier5
+import EternalRecurrence.ContinuousTime
 
 /-!
 # What every proof rests on
@@ -239,5 +240,37 @@ namespace EternalRecurrence
 /-- info: 'EternalRecurrence.quantum_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms quantum_recurrence
+
+/-- info: 'EternalRecurrence.ContinuousTime.finite_world_cannot_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ContinuousTime.finite_world_cannot_flow
+
+/-- info: 'EternalRecurrence.ContinuousTime.infinitely_many_states_can_flow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms ContinuousTime.infinitely_many_states_can_flow
+
+/-- info: 'EternalRecurrence.ContinuousTime.no_zeno' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ContinuousTime.no_zeno
+
+/-- info: 'EternalRecurrence.ContinuousTime.clock_period_of_repeating_durations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms ContinuousTime.clock_period_of_repeating_durations
+
+/-- info: 'EternalRecurrence.ContinuousTime.clock_recurrence_of_lawful_tempo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms ContinuousTime.clock_recurrence_of_lawful_tempo
+
+/-- info: 'EternalRecurrence.ContinuousTime.clock_needs_repeating_durations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms ContinuousTime.clock_needs_repeating_durations
 
 end EternalRecurrence

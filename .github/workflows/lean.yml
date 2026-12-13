@@ -32,7 +32,8 @@ jobs:
           # replay of its own.
           for m in EternalRecurrence.Tier0 EternalRecurrence.Tier1 \
               EternalRecurrence.Argument EternalRecurrence.Tier2 EternalRecurrence.Tier3 \
-              EternalRecurrence.Tier4 EternalRecurrence.Tier5 EternalRecurrence.Axioms; do
+              EternalRecurrence.Tier4 EternalRecurrence.Tier5 EternalRecurrence.ContinuousTime \
+              EternalRecurrence.Axioms; do
             echo "::group::$m"
             lake env leanchecker "$m"
             echo "::endgroup::"
