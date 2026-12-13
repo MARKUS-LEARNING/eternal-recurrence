@@ -149,6 +149,17 @@ namespace EternalRecurrence
 #guard_msgs in
 #print axioms Argument.finite_states_need_infinite_past
 
+/-- info: 'EternalRecurrence.Argument.premises_consistent' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.premises_consistent
+
+/-- info: 'EternalRecurrence.Argument.great_year_iff_finite_states_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.great_year_iff_finite_states_nonvacuous
+
 /-- info: 'EternalRecurrence.Argument.returns_backward_forever' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Argument.returns_backward_forever

@@ -2,6 +2,8 @@
 
 This note sets each part of the formal argument in [`Argument.lean`](../EternalRecurrence/Argument.lean) beside the words of Nietzsche's that it formalizes. It covers the argument in his notebooks of 1881–1888, read alongside his published works. It makes no claim about whether the recurrence was his settled doctrine.
 
+**Two kinds of entry.** Every row below is marked. *Interpretive* means a reading of Nietzsche's words as a formal statement: it can be argued with, and Lean cannot check it. *Proved* means a consequence that Lean has checked, given the interpretive entries. The proofs are only as faithful as the interpretations they start from.
+
 **Citations.** Notebook fragments are cited by volume and fragment number in the *Kritische Studienausgabe* (KSA), the standard form, and by their identifier in the digital critical edition, eKGWB, on [Nietzsche Source](http://www.nietzschesource.org/). Published works are cited by section. The German follows the eKGWB, including Nietzsche's spelling. Translations are this project's own.
 
 | Fragment | KSA | eKGWB |
@@ -14,32 +16,32 @@ This note sets each part of the formal argument in [`Argument.lean`](../EternalR
 
 ## The six premises
 
-| Premise | Lean | Nietzsche | Translation |
-|---|---|---|---|
-| Fixed force | `FixedForce` | "Das Maaß der All-Kraft ist bestimmt, nichts „Unendliches“" (11[202]); "die Kraft ist ewig gleich" (11[202]); "bestimmte Größe von Kraft" (14[188]) | The measure of the all-force is determinate, nothing "infinite"; the force is eternally the same; a determinate quantity of force |
-| Finitely many arrangements | `FiniteArrangements` | "die Zahl der Lagen Veränderungen Combinationen und Entwicklungen dieser Kraft … bestimmt und nicht unendlich" (11[202]); "eine berechenbare Zahl von Combinationen" (14[188]) | The number of positions, changes, combinations and developments of this force … determinate and not infinite; a calculable number of combinations |
-| Infinite past | `InfinitePast` | "bis diesen Augenblick ist schon eine Unendlichkeit abgelaufen" (11[202]); "regressus in infinitum" (14[188]) | Up to this moment an infinity has already elapsed |
-| Infinite future | `InfiniteFuture` | "die Zeit, in der das All seine Kraft übt, [ist] unendlich"; "ewig thätig" (11[202]) | The time in which the universe exerts its force is infinite; eternally active |
-| Determinism | `Deterministic` | "die, welche sie gebar und die, welche aus ihr entsteht" (11[202]); "der, der ihn gebar" (11[245]) | The one that gave birth to it and the one that arises from it; the one that gave birth to it |
-| Not yet at rest | `StillMoving` | "Der augenblickliche Zustand widerspricht der Annahme" (11[245]) | The present state contradicts the assumption (that an equilibrium was ever reached) |
+| Premise | Lean | Nietzsche | Translation | Status |
+|---|---|---|---|---|
+| Fixed force | `FixedForce` | "Das Maaß der All-Kraft ist bestimmt, nichts „Unendliches“" (11[202]); "die Kraft ist ewig gleich" (11[202]); "bestimmte Größe von Kraft" (14[188]) | The measure of the all-force is determinate, nothing "infinite"; the force is eternally the same; a determinate quantity of force | Interpretive |
+| Finitely many arrangements | `FiniteArrangements` | "die Zahl der Lagen Veränderungen Combinationen und Entwicklungen dieser Kraft … bestimmt und nicht unendlich" (11[202]); "eine berechenbare Zahl von Combinationen" (14[188]) | The number of positions, changes, combinations and developments of this force … determinate and not infinite; a calculable number of combinations | Interpretive |
+| Infinite past | `InfinitePast` | "bis diesen Augenblick ist schon eine Unendlichkeit abgelaufen" (11[202]); "regressus in infinitum" (14[188]) | Up to this moment an infinity has already elapsed | Interpretive |
+| Infinite future | `InfiniteFuture` | "die Zeit, in der das All seine Kraft übt, [ist] unendlich"; "ewig thätig" (11[202]) | The time in which the universe exerts its force is infinite; eternally active | Interpretive |
+| Determinism | `Deterministic` | "die, welche sie gebar und die, welche aus ihr entsteht" (11[202]); "der, der ihn gebar" (11[245]) | The one that gave birth to it and the one that arises from it; the one that gave birth to it | Interpretive (unstated by Nietzsche) |
+| Not yet at rest | `StillMoving` | "Der augenblickliche Zustand widerspricht der Annahme" (11[245]) | The present state contradicts the assumption (that an equilibrium was ever reached) | Interpretive |
 
 Determinism is the one premise Nietzsche uses without stating. His step from the return of the present state to the return of "the one that gave birth to it" and "the one that arises from it" needs each state to fix its successor.
 
 ## The conclusion
 
-| Part | Lean | Nietzsche | Translation |
-|---|---|---|---|
-| A great year | `GreatYear` | "Alles ist unzählige Male dagewesen, insofern die Gesammtlage aller Kräfte immer wiederkehrt" (11[202]); "ein grosses Jahr des Werdens" (*Zarathustra* III) | Everything has been here countless times, insofar as the total arrangement of all forces always returns; a great year of becoming |
-| Returns forever | `ReturnsForever`, `returns_backward_forever` | "ein zweites drittes Mal … unzählige Male, vorwärts — und rückwärts" (11[245]) | A second, a third time … countless times, forwards and backwards |
-| Never at rest | `NeverAtRest` | "Wäre der Stillstand möglich, so wäre er eingetreten!" (11[190]); "Wäre ein Gleichgewicht der Kraft irgendwann einmal erreicht worden, so dauerte es noch" (11[245]) | If standstill were possible, it would have occurred! Had an equilibrium of force ever been reached, it would still last |
+| Part | Lean | Nietzsche | Translation | Status |
+|---|---|---|---|---|
+| A great year | `GreatYear` | "Alles ist unzählige Male dagewesen, insofern die Gesammtlage aller Kräfte immer wiederkehrt" (11[202]); "ein grosses Jahr des Werdens" (*Zarathustra* III) | Everything has been here countless times, insofar as the total arrangement of all forces always returns; a great year of becoming | Statement interpretive; follows: proved (`nietzsche_argument`) |
+| Returns forever | `ReturnsForever`, `returns_backward_forever` | "ein zweites drittes Mal … unzählige Male, vorwärts — und rückwärts" (11[245]) | A second, a third time … countless times, forwards and backwards | Statement interpretive; follows: proved (`nietzsche_argument`) |
+| Never at rest | `NeverAtRest` | "Wäre der Stillstand möglich, so wäre er eingetreten!" (11[190]); "Wäre ein Gleichgewicht der Kraft irgendwann einmal erreicht worden, so dauerte es noch" (11[245]) | If standstill were possible, it would have occurred! Had an equilibrium of force ever been reached, it would still last | Statement interpretive; follows: proved (`nietzsche_argument`) |
 
-All three follow from the six premises (`nietzsche_argument`), and each premise is needed for some part (`needs_fixed_force`, `needs_finite_arrangements` and the rest). The great year and the restlessness need only the infinite past, not the infinite future (`great_year_without_infinite_future`, `never_at_rest_without_infinite_future`). That is the shape of his own reasoning in 11[245] and 36[15], which runs backwards from the present.
+All three follow from the six premises (`nietzsche_argument`). The six premises can all hold together, so this is not vacuous (`premises_consistent`). Each premise is needed for some part (`needs_fixed_force`, `needs_finite_arrangements` and the rest). The great year and the restlessness need only the infinite past, not the infinite future (`great_year_without_infinite_future`, `never_at_rest_without_infinite_future`). That is the shape of his own reasoning in 11[245] and 36[15], which runs backwards from the present.
 
-**The great year is exactly a finite world.** In 11[245] Nietzsche describes the recurrence as all becoming moving "in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (in the repetition of a determinate number of perfectly identical states): recurrence and a finite number of states in one breath. Given an infinite past and a law, the two are the same thing: the great year holds if and only if the world only ever takes finitely many states (`great_year_iff_finite_states`). Neither hypothesis can be dropped (`finite_states_need_law`, `finite_states_need_infinite_past`).
+**The great year is exactly a finite world.** In 11[245] Nietzsche describes the recurrence as all becoming moving "in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (in the repetition of a determinate number of perfectly identical states): recurrence and a finite number of states in one breath. Given an infinite past and a law, the two are the same thing: the great year holds if and only if the world only ever takes finitely many states (`great_year_iff_finite_states`). Neither hypothesis can be dropped (`finite_states_need_law`, `finite_states_need_infinite_past`), and both sides can be true or false (`great_year_iff_finite_states_nonvacuous`). *Proved.*
 
 ## The interpretive choices
 
-A formal model has to fix some things the notes leave open. Each choice below rests on his words.
+A formal model has to fix some things the notes leave open. Each choice below rests on his words. All four are *interpretive*.
 
 1. **A state is a total arrangement.** The model's state is the whole world at one moment: his "Gesammtlage aller Kräfte" (11[202]). He says the recurrence holds only for that: whether anything less than the total arrangement has ever been here before "ist ganz unerweislich" (is quite unprovable).
 2. **Moments count successive arrangements, not seconds.** In 11[245] "alles Werden" (all becoming) moves "in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (in the repetition of a determinate number of perfectly identical states). With only finitely many arrangements there is nothing between one and the next, so the world passes from one to another. How long each lasts in clock time is not modelled.
@@ -47,6 +49,8 @@ A formal model has to fix some things the notes leave open. Each choice below re
 4. **The law is necessity, not a law of nature.** *The Gay Science* §109: "Hüten wir uns, zu sagen, dass es Gesetze in der Natur gebe. Es giebt nur Nothwendigkeiten" (let us beware of saying that there are laws in nature; there are only necessities). The rule `f` says only that the present state necessarily fixes the next one.
 
 ## Where his inferences fail
+
+Both failures are *proved*: each comes with a world in which his premises hold and the inferred claim fails.
 
 1. **From fixed force to finitely many arrangements.** In 11[202] the second follows from the first with a "Folglich" (consequently). It does not follow: a fixed quantity can be arranged in infinitely many ways, and then nothing need return (`needs_finite_arrangements`). This is where Georg Simmel's objection lands. The project keeps it as a premise of its own, stated as strongly as his words and no more.
 2. **From the actual to the possible.** 11[202] says "alle möglichen Entwicklungen müssen schon dagewesen sein" (all possible developments must already have been here), and 14[188] says every possible combination is reached infinitely often. The six premises do not give this (`possible_states_need_not_occur`). A premise that does give it is so strong that it makes four of the six unnecessary (`every_possible_state_recurs`).
@@ -66,7 +70,8 @@ The fixed quantity of force is the first law of thermodynamics. Rudolf Clausius 
 Interpreters disagree about what the recurrence is.
 
 - **Cosmological readings** take the notebook argument as a claim about the world and assess it as one. Arthur Danto (1965) reconstructs it this way; Joe Krueger (1978) treats it as a cosmological hypothesis; Paul Loeb (2010) defends a cosmological reading of *Zarathustra*.
-- **Practical readings** put the weight on *The Gay Science* §341, where the thought is a hypothesis ("What if a demon…"), and read the recurrence as a test or ideal of affirming one's life. Bernd Magnus (1978) reads it as an existential imperative; Alexander Nehamas (1985) as a claim about the self; Maudemarie Clark (1990) argues that Nietzsche did not accept the cosmology and reads the recurrence as an ideal of affirmation.
+- **A divided doctrine.** Karl Löwith (1935) reads the recurrence as joining a cosmological doctrine and an ethical one that cannot be reconciled.
+- **Practical readings** put the weight on *The Gay Science* §341, where the thought is a hypothesis ("What if a demon…"), and read the recurrence as a test or ideal of affirming one's life. Bernd Magnus (1978) reads it as an existential imperative; Alexander Nehamas (1985) as a claim about the self; Maudemarie Clark (1990) argues that Nietzsche did not accept the cosmology and reads the recurrence as an ideal of affirmation. Ivan Soll (1973) asks whether, with nothing carried over from one cycle to the next, the return of one's life should matter to one at all.
 - **The objection.** Georg Simmel (1907) argued that the cosmology fails, with his wheels whose speeds have an irrational ratio.
 - Neil Sinhababu (2024) surveys the debate.
 
@@ -78,7 +83,9 @@ Interpreters disagree about what the recurrence is.
 - Rudolf Clausius, "Über verschiedene für die Anwendung bequeme Formen der Hauptgleichungen der mechanischen Wärmetheorie", *Annalen der Physik und Chemie* 125 (1865), 353–400.
 - William Thomson, "On a Universal Tendency in Nature to the Dissipation of Mechanical Energy", *Philosophical Magazine* 4 (1852), 304–306.
 - Georg Simmel, *Schopenhauer und Nietzsche: Ein Vortragszyklus* (Leipzig: Duncker & Humblot, 1907), lecture VIII.
+- Karl Löwith, *Nietzsches Philosophie der ewigen Wiederkehr des Gleichen* (1935); tr. J. Harvey Lomax, *Nietzsche's Philosophy of the Eternal Recurrence of the Same* (Berkeley: University of California Press, 1997).
 - Arthur C. Danto, *Nietzsche as Philosopher* (New York: Macmillan, 1965).
+- Ivan Soll, "Reflections on Recurrence: A Re-examination of Nietzsche's Doctrine, *die Ewige Wiederkehr des Gleichen*", in Robert C. Solomon (ed.), *Nietzsche: A Collection of Critical Essays* (Garden City, NY: Anchor Press, 1973).
 - Bernd Magnus, *Nietzsche's Existential Imperative* (Bloomington: Indiana University Press, 1978).
 - Joe Krueger, "Nietzschean Recurrence as a Cosmological Hypothesis", *Journal of the History of Philosophy* 16 (1978), 435–444.
 - Alexander Nehamas, *Nietzsche: Life as Literature* (Cambridge, MA: Harvard University Press, 1985).

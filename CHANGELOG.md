@@ -4,6 +4,10 @@
 
 - **The great year is exactly a finite world.** `great_year_iff_finite_states`: with an infinite past and a fixed law, one period brings every moment back if and only if the world only ever takes finitely many states. This is Nietzsche's "repetition of a determinate number of perfectly identical states" (11[245]). The new direction, `finite_states_of_great_year`, is a window argument worked out by MARKUS-LEARNING and formalized with Claude; it needs only the infinite past.
 - **Both hypotheses are needed.** `finite_states_need_law` and `finite_states_need_infinite_past` give worlds with two states and no great year, one without a law and one with time starting at a first moment.
+- **No vacuous premises.** `premises_consistent`: all six premises hold together in one world, and there the conclusion holds. `great_year_iff_finite_states_nonvacuous`: the equivalence's hypotheses hold both in a world with a great year and in one without.
+- **Exact or approximate return** is now a headline section of the README, setting the finite-state theorems beside Simmel's wheels, Poincaré and the quantum theorem.
+- **The ledger marks each entry.** In `docs/Premises.md` every row is marked *interpretive* (a reading of Nietzsche's words, open to argument) or *proved* (checked by Lean). Löwith (1935) and Soll (1973) are added to the rival readings.
+- **Cosmology.** The quantum note says that whether recurrence applies to our universe is open, citing Dyson, Kleban and Susskind (2002).
 - **Premises 1 and 2, isolated.** `finite_states_of_force` shows their only use is to make the world's states finitely many. `great_year_of_finite_states` is the v0.3.0 proof stated for finitely many states, and `great_year_without_infinite_future` is now a corollary of it. Its statement is unchanged.
 
 ## 0.4.1 (2026-12-13)
