@@ -48,6 +48,8 @@ In 1881 Friedrich Nietzsche wrote down an argument that everything that happens 
 
 **What is new here.** The *Mathematics* column says where each result comes from. Everything marked *Classical* is known mathematics: what this project adds there is a Lean proof and an explanation, and for the rows wrapped from Mathlib little more than a restatement. The rows marked *This project's model* are about the formal model of Nietzsche's argument built here. They are simple, and they are only as good as the match between that model and his text. The note on [kinds of recurrence](docs/KindsOfRecurrence.md) sets out which of these results imply which.
 
+**Related work.** Formalizing a classic philosophical argument and asking which premises it really needs has precedents. Paul Oppenheimer and Edward Zalta ran Anselm's ontological argument through an automated theorem prover, which found a proof needing only one of its three non-logical premises. Christoph Benzmüller and Bruno Woltzenlogel Paleo checked Gödel's ontological proof with higher-order provers and found an inconsistency in one version of it. This project applies the method to the eternal recurrence. Its premise table settles all 64 combinations of the six premises, and the [premises note](docs/Premises.md) sets each premise beside Nietzsche's words and the rival readings of the recurrence.
+
 "Proved" means proved in this repository, with Mathlib's general lemmas as tools. "Wrapped" means Mathlib already had the theorem, and it is restated here in plain terms.
 
 ## What Lean settled about Nietzsche
@@ -134,6 +136,7 @@ EternalRecurrence/
   Axioms.lean                  tests what each theorem rests on
 docs/QuantumRecurrence.md      the quantum story in words
 docs/KindsOfRecurrence.md      the senses of "return", and which imply which
+docs/Premises.md               each premise beside Nietzsche's words; rival readings
 .github/workflows/lean.yml     rebuilds everything on each push
 ```
 
@@ -222,6 +225,8 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 - Nietzsche, *The Gay Science* §341 (1882), the published, hypothetical form of the thought, and §109, on necessity rather than laws of nature (eKGWB `FW`, [on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/FW)).
 - Nietzsche, *Thus Spoke Zarathustra* III, "The Convalescent" (1884), for the "great year of becoming" (eKGWB `Za-III`, [on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/Za-III)).
 - Rudolf Clausius, "Über verschiedene für die Anwendung bequeme Formen der Hauptgleichungen der mechanischen Wärmetheorie", *Annalen der Physik und Chemie* 125 (1865), 353–400. William Thomson, "On a Universal Tendency in Nature to the Dissipation of Mechanical Energy", *Philosophical Magazine* 4 (1852), 304–306.
+- Each premise beside Nietzsche's words, with KSA citations and the rival readings (Danto, Magnus, Nehamas, Clark, Loeb): [docs/Premises.md](docs/Premises.md).
+- Related work: Paul E. Oppenheimer and Edward N. Zalta, "A Computationally-Discovered Simplification of the Ontological Argument", *Australasian Journal of Philosophy* 89 (2011), 333–349; Christoph Benzmüller and Bruno Woltzenlogel Paleo, "Automating Gödel's Ontological Proof of God's Existence with Higher-order Automated Theorem Provers", *ECAI 2014*, Frontiers in Artificial Intelligence and Applications 263, 93–98, [doi:10.3233/978-1-61499-419-0-93](https://doi.org/10.3233/978-1-61499-419-0-93).
 - Secondary literature: Neil Sinhababu, [*Nietzsche on the Eternal Recurrence*](https://doi.org/10.1017/9781009443180) (Cambridge Elements, 2024), a recent survey; Paul S. Loeb, *The Death of Nietzsche's Zarathustra* (Cambridge University Press, 2010), a reading of the eternal recurrence in *Thus Spoke Zarathustra*; Joe Krueger, "Nietzschean Recurrence as a Cosmological Hypothesis", *Journal of the History of Philosophy* 16 (1978), 435–444.
 - Georg Simmel, *Schopenhauer und Nietzsche: Ein Vortragszyklus* (Leipzig: Duncker & Humblot, 1907), lecture VIII, footnote on pp. 250–251: three equal wheels on one axle, the second turning twice as fast as the first and the third at 1/π of the first's speed. Simmel only checks the moments when the first wheel has made whole turns; `three_wheels_never_realign` covers every moment. Walter Kaufmann, *Nietzsche: Philosopher, Psychologist, Antichrist* (4th ed., Princeton University Press, 1974), gives the example in English. The 1 : √2 pair is a simplification made for this project.
 - Henri Poincaré, "Sur le problème des trois corps et les équations de la dynamique", *Acta Mathematica* 13 (1890), 1–270.
