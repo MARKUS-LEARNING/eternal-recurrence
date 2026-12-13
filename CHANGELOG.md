@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 (2026-12-13)
+
+- **The great year is exactly a finite world.** `great_year_iff_finite_states`: with an infinite past and a fixed law, one period brings every moment back if and only if the world only ever takes finitely many states. This is Nietzsche's "repetition of a determinate number of perfectly identical states" (11[245]). The new direction, `finite_states_of_great_year`, is a window argument worked out by MARKUS-LEARNING and formalized with Claude; it needs only the infinite past.
+- **Both hypotheses are needed.** `finite_states_need_law` and `finite_states_need_infinite_past` give worlds with two states and no great year, one without a law and one with time starting at a first moment.
+- **Premises 1 and 2, isolated.** `finite_states_of_force` shows their only use is to make the world's states finitely many. `great_year_of_finite_states` is the v0.3.0 proof stated for finitely many states, and `great_year_without_infinite_future` is now a corollary of it. Its statement is unchanged.
+
 ## 0.4.1 (2026-12-13)
 
 - **The premises against the text.** New note [docs/Premises.md](docs/Premises.md): each premise and each part of the conclusion beside Nietzsche's German, with translation and KSA citation; the interpretive choices and the words that support each; where his inferences fail; how 11[245] already claims only that *actual* states recur; its argument from chance and Tier 4; the thermodynamics he answered; and the rival readings (Danto, Magnus, Nehamas, Clark, Loeb, Simmel), with where this project stands among them.

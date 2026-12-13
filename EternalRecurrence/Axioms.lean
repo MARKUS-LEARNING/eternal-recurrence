@@ -124,6 +124,31 @@ namespace EternalRecurrence
 #guard_msgs in
 #print axioms Argument.never_at_rest_without_infinite_future
 
+/-- info: 'EternalRecurrence.Argument.great_year_of_finite_states' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.great_year_of_finite_states
+
+/-- info: 'EternalRecurrence.Argument.finite_states_of_great_year' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.finite_states_of_great_year
+
+/-- info: 'EternalRecurrence.Argument.great_year_iff_finite_states' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.great_year_iff_finite_states
+
+/-- info: 'EternalRecurrence.Argument.finite_states_need_law' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.finite_states_need_law
+
+/-- info: 'EternalRecurrence.Argument.finite_states_need_infinite_past' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.finite_states_need_infinite_past
+
 /-- info: 'EternalRecurrence.Argument.returns_backward_forever' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Argument.returns_backward_forever
