@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Global axiom audit.** `#audit_axioms` in `Axioms.lean` checks every declaration in every project module, not only the headline theorems, against an allowlist of `propext`, `Classical.choice` and `Quot.sound`. A `sorry` or a project-declared axiom now fails the build. `lake build --wfail` and `leanchecker` do not reject declared axioms, so this closes a gap in the trust boundary. Tested against a planted axiom and a planted `sorry`.
+
 ## 0.6.0 (2026-12-13)
 
 - **Continuous time.** New module `ContinuousTime.lean`. The answers behind it were worked out by MARKUS-LEARNING and formalized with Claude.

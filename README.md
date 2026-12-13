@@ -167,7 +167,7 @@ New to Lean? Read `Tier0.lean` first, then `Argument.lean`. A `theorem` line sta
 
 ## Axioms
 
-Lean reports every axiom a proof uses. An unfinished proof would show `sorryAx`. None does. [`Axioms.lean`](EternalRecurrence/Axioms.lean) makes these lists part of the build, so a change breaks it. It covers the headline theorems only. Helper lemmas are covered in two other ways: `lake build --wfail` fails on any unfinished proof anywhere, and CI re-checks every declaration with `leanchecker`, Lean's independent proof checker.
+Lean reports every axiom a proof uses. An unfinished proof would show `sorryAx`. None does. [`Axioms.lean`](EternalRecurrence/Axioms.lean) makes these lists part of the build, so a change breaks it. The listings cover the headline theorems. A global audit, `#audit_axioms` in the same file, covers every declaration in every module, helper lemmas included: each may use only the three axioms below, so a `sorry` or an axiom the project declared itself fails the build. That closes a gap the other two checks leave open. `lake build --wfail` fails on any unfinished proof, and CI re-checks every declaration with `leanchecker`, Lean's independent proof checker, but both accept a declared axiom as legitimate.
 
 The three axioms are Lean's standard ones: `propext` (equivalent statements are equal), `Classical.choice` (one can pick an element from any nonempty type) and `Quot.sound` (equivalent things become equal in a quotient). The three Tier 0 theorems do not use `Classical.choice`, so they need neither the axiom of choice nor the law of excluded middle.
 
