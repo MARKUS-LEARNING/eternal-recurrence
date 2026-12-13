@@ -315,11 +315,19 @@ use only Lean's three standard axioms. -/
 #guard_msgs in
 #print axioms Equilibrium.standstill_is_permanent
 
-/-- info: 'EternalRecurrence.Equilibrium.never_at_rest_compatible_with_equilibrium' depends on axioms: [propext,
+/-- info: 'EternalRecurrence.Equilibrium.macro_constant_is_permanent' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Equilibrium.macro_constant_is_permanent
+
+/-- info: 'EternalRecurrence.Equilibrium.macro_constant_of_standstill' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Equilibrium.macro_constant_of_standstill
+
+/-- info: 'EternalRecurrence.Equilibrium.never_at_rest_compatible_with_constant_macrostate' depends on axioms: [propext,
  Classical.choice,
  Quot.sound] -/
 #guard_msgs in
-#print axioms Equilibrium.never_at_rest_compatible_with_equilibrium
+#print axioms Equilibrium.never_at_rest_compatible_with_constant_macrostate
 
 /-- info: 'EternalRecurrence.Equilibrium.state_condition_always_of_permanent' depends on axioms: [propext,
  Classical.choice,
@@ -331,41 +339,41 @@ use only Lean's three standard axioms. -/
 #guard_msgs in
 #print axioms Equilibrium.great_year_of_first_five
 
-/-- info: 'EternalRecurrence.Equilibrium.no_permanent_equilibrium_from_non_equilibrium' depends on axioms: [propext,
+/-- info: 'EternalRecurrence.Equilibrium.no_permanent_condition_from_present_absence' depends on axioms: [propext,
  Classical.choice,
  Quot.sound] -/
 #guard_msgs in
-#print axioms Equilibrium.no_permanent_equilibrium_from_non_equilibrium
+#print axioms Equilibrium.no_permanent_condition_from_present_absence
 
-/-- info: 'EternalRecurrence.Equilibrium.permanent_equilibrium_without_finite_arrangements' depends on axioms: [propext,
+/-- info: 'EternalRecurrence.Equilibrium.permanent_condition_without_finite_arrangements' depends on axioms: [propext,
  Classical.choice,
  Quot.sound] -/
 #guard_msgs in
-#print axioms Equilibrium.permanent_equilibrium_without_finite_arrangements
+#print axioms Equilibrium.permanent_condition_without_finite_arrangements
 
-/-- info: 'EternalRecurrence.Equilibrium.permanent_equilibrium_without_fixed_force' depends on axioms: [propext,
+/-- info: 'EternalRecurrence.Equilibrium.permanent_condition_without_fixed_force' depends on axioms: [propext,
  Classical.choice,
  Quot.sound] -/
 #guard_msgs in
-#print axioms Equilibrium.permanent_equilibrium_without_fixed_force
+#print axioms Equilibrium.permanent_condition_without_fixed_force
 
-/-- info: 'EternalRecurrence.Equilibrium.permanent_equilibrium_without_infinite_past' depends on axioms: [propext,
+/-- info: 'EternalRecurrence.Equilibrium.permanent_condition_without_infinite_past' depends on axioms: [propext,
  Classical.choice,
  Quot.sound] -/
 #guard_msgs in
-#print axioms Equilibrium.permanent_equilibrium_without_infinite_past
+#print axioms Equilibrium.permanent_condition_without_infinite_past
 
-/-- info: 'EternalRecurrence.Equilibrium.permanent_equilibrium_without_infinite_future' depends on axioms: [propext,
+/-- info: 'EternalRecurrence.Equilibrium.permanent_condition_without_infinite_future' depends on axioms: [propext,
  Classical.choice,
  Quot.sound] -/
 #guard_msgs in
-#print axioms Equilibrium.permanent_equilibrium_without_infinite_future
+#print axioms Equilibrium.permanent_condition_without_infinite_future
 
-/-- info: 'EternalRecurrence.Equilibrium.permanent_equilibrium_without_determinism' depends on axioms: [propext,
+/-- info: 'EternalRecurrence.Equilibrium.permanent_condition_without_autonomous_law' depends on axioms: [propext,
  Classical.choice,
  Quot.sound] -/
 #guard_msgs in
-#print axioms Equilibrium.permanent_equilibrium_without_determinism
+#print axioms Equilibrium.permanent_condition_without_autonomous_law
 
 /-- info: 'EternalRecurrence.Equilibrium.observable_great_year' depends on axioms: [propext] -/
 #guard_msgs in
