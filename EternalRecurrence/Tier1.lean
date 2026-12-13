@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 MARKUS-LEARNING. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: MARKUS-LEARNING
+-/
 import Mathlib.Dynamics.PeriodicPts.Lemmas
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.Nat.ModEq
@@ -135,7 +140,7 @@ theorem this_very_moment_returns [Fintype α] (f : α → α) (hf : Bijective f)
 
 /-- In a finite world, reversibility is not just enough for every state to return: it is
 exactly what is needed. -/
-theorem every_state_returns_iff_bijective [Fintype α] (f : α → α) :
+theorem every_state_returns_iff_bijective [Finite α] (f : α → α) :
     (∀ s, ∃ p, 0 < p ∧ f^[p] s = s) ↔ Bijective f := by
   constructor
   · intro h
@@ -144,6 +149,7 @@ theorem every_state_returns_iff_bijective [Fintype α] (f : α → α) :
     obtain ⟨q, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hp.ne'
     exact ⟨f^[q] s, by rw [← iterate_succ_apply' f q s]; exact hs⟩
   · intro hf s
+    have := Fintype.ofFinite α
     obtain ⟨p, hp, -, h⟩ := this_very_moment_returns f hf s
     exact ⟨p, hp, by simpa using h 0 1⟩
 

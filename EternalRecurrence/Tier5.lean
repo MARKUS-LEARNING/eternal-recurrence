@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 MARKUS-LEARNING. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: MARKUS-LEARNING
+-/
 import Mathlib.Analysis.CStarAlgebra.Exponential
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Topology.Algebra.Group.SubmonoidClosure
@@ -14,9 +19,9 @@ discrete, the state returns arbitrarily close to where it began.
 
 This file proves the case of a finite-dimensional state space. Physically, each energy level is a
 wheel turning at its own speed, so this is Simmel's machine once more (see
-`docs/QuantumRecurrence.md`). The proof takes a shorter route: the evolution operators are
-unitary, the unitary operators form a compact group, and in a compact group the powers of any
-element come back near the identity infinitely often.
+`docs/QuantumRecurrence.md`). The proof does not use wheels. It takes a shorter route: the
+evolution operators are unitary, the unitary operators form a compact group, and in a compact
+group the powers of any element come back near the identity infinitely often.
 -/
 
 namespace EternalRecurrence
@@ -24,6 +29,9 @@ namespace EternalRecurrence
 open Filter Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
+
+/-- A finite-dimensional space is complete, so callers need not say so. -/
+local instance : CompleteSpace E := FiniteDimensional.completeSpace ℂ E
 
 /-- The evolution operator `exp(-i t H)`. -/
 noncomputable def evolve (H : E →L[ℂ] E) (t : ℝ) : E →L[ℂ] E :=
@@ -50,7 +58,7 @@ theorem evolve_mem_unitary [CompleteSpace E] {H : E →L[ℂ] E} (hH : IsSelfAdj
   simp
 
 /-- In finite dimension the unitary operators form a compact space: closed and bounded. -/
-theorem compactSpace_unitary [CompleteSpace E] : CompactSpace (unitary (E →L[ℂ] E)) := by
+theorem compactSpace_unitary : CompactSpace (unitary (E →L[ℂ] E)) := by
   have : ProperSpace (E →L[ℂ] E) := FiniteDimensional.proper ℂ _
   refine isCompact_iff_compactSpace.1 (Metric.isCompact_of_isClosed_isBounded ?_ ?_)
   · exact isClosed_unitary
@@ -71,7 +79,7 @@ after time `n * τ` the state is within `ε` of `ψ`.
 
 *Where it is narrower.* The state space is finite-dimensional. The theorem of 1957 allows
 infinitely many discrete levels. -/
-theorem quantum_recurrence [CompleteSpace E] {H : E →L[ℂ] E} (hH : IsSelfAdjoint H) (ψ : E)
+theorem quantum_recurrence {H : E →L[ℂ] E} (hH : IsSelfAdjoint H) (ψ : E)
     (τ : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ᶠ n : ℕ in atTop, ‖evolve H (n * τ) ψ - ψ‖ < ε := by
   have := compactSpace_unitary (E := E)

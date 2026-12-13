@@ -1,15 +1,21 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-12)
 
-Every claim in the documentation now matches what is proved.
+Every claim in the documentation now matches what is proved, and the project follows Mathlib's conventions and style linters.
 
 - **Argument.** Premise 1 is now a *fixed* quantity of force, as in fragment 11[202], instead of a bounded one. The conclusion is split into three parts (great year, returns forever, never at rest), and each dropped-premise theorem states which parts survive. New: Nietzsche's stronger claim that every possible state occurs, shown not to follow from the six premises, and shown to follow from a seventh.
 - **Tier 1.** `eternal_recurrence_fintype` now gives the true tail length: moments in the tail never return. `exists_first_repeat` is renamed `exists_repeat`, since it need not find the first repeat.
 - **Tier 2.** New `wheels_never_repeat`: no configuration occurs twice, not just the starting one.
 - **Tier 3.** New `poincare_recurrence_nhds`, the "arbitrarily close to itself" form that the module description promised.
 - **Tier 4.** The docstring no longer claims that random histories are aperiodic. New `swap_chain_periodic`: an irreducible chain that is exactly periodic.
-- **Tier 5 and the quantum note.** The proof's route through compactness is described as it is. The return-time estimate is now Dirichlet's approximation theorem, stated as an upper bound.
+- **Tier 5 and the quantum note.** The proof's route through compactness is described as it is. The return-time estimate is now Dirichlet's approximation theorem, stated as an upper bound. The theorems no longer ask callers for `CompleteSpace E`, which finite dimension already gives.
+- **Names.** `simmel_wheels_return_approximately` is renamed `sqrt_two_wheels_return_approximately`, since Simmel's own example has three wheels (`three_wheels_return_approximately`). `sqrt_two_is_irrational` is deprecated in favour of Mathlib's `irrational_sqrt_two`. Old names remain as deprecated aliases.
+- **Weaker assumptions.** `every_state_returns_iff_bijective`, `wheels_return_approximately` and `step_null` now ask for `Finite` rather than `Fintype`.
+- **Style.** Mathlib's standard linters run on every build, and each file carries a standard header.
+- **Sources.** Nietzsche's notes are cited by their critical-edition (eKGWB) identifiers, with fuller entries for Simmel and Poincaré.
+- **CI.** Actions are pinned by commit hash and kept current by Dependabot. `leanchecker` re-checks every module. A weekly job builds against Mathlib's newest commit.
+- **Citation.** `CITATION.cff` adds GitHub's "Cite this repository" button.
 
 ## 0.1.0 (2026-12-12)
 

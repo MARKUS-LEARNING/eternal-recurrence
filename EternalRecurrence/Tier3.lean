@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 MARKUS-LEARNING. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: MARKUS-LEARNING
+-/
 import Mathlib.Dynamics.Ergodic.Conservative
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import EternalRecurrence.Tier2
@@ -17,7 +22,7 @@ that the space of states may be infinite.
 "Size" is made precise by a *measure* `μ`: length, area, volume, or probability.
 
 Applied to the wheels, this closes the circle: they never realign exactly (Tier 2), and they come
-back as nearly as you please, infinitely often (`simmel_wheels_return_approximately`).
+back as nearly as you please, infinitely often (`sqrt_two_wheels_return_approximately`).
 -/
 
 namespace EternalRecurrence
@@ -85,9 +90,10 @@ are simultaneously within `ε` of where they started.
 turning them all preserves volume. So Poincaré recurrence gives *some* starting position `y` that
 returns. A turn moves every position by the same amount, so if `y` nearly returns, every
 position does. That is how "almost every" becomes "every" here. -/
-theorem wheels_return_approximately {ι : Type*} [Fintype ι] (a x : ι → UnitAddCircle)
+theorem wheels_return_approximately {ι : Type*} [Finite ι] (a x : ι → UnitAddCircle)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ᶠ n in atTop, ∀ i, dist ((rotate (a i))^[n] (x i)) (x i) < ε := by
+  have := Fintype.ofFinite ι
   have hiter : ∀ (n : ℕ) (y : ι → UnitAddCircle), (· + a)^[n] y = y + n • a := by
     intro n y
     induction n with
@@ -112,7 +118,7 @@ theorem wheels_return_approximately {ι : Type*} [Fintype ι] (a x : ι → Unit
 theorem wheel_natCast (v : ℝ) (n : ℕ) : wheel v n = (rotate (v : UnitAddCircle))^[n] 0 := by
   rw [rotate_iterate, zero_add, wheel, ← AddCircle.coe_nsmul, nsmul_eq_mul]
 
-/-- **Simmel's wheels return approximately, infinitely often, and never exactly.**
+/-- **Two wheels at speeds `1` and `√2` return approximately, infinitely often, and never exactly.**
 
 *Informal claim.* One wheel turns once per second, the other `√2` times per second. For any
 tolerance `ε`, there are infinitely many seconds at which the first wheel is exactly on its mark
@@ -120,7 +126,7 @@ and the second is within `ε` of its mark, yet still off it.
 
 *How the statement matches.* `dist` is distance along the circle, in turns. `0 < dist …` is
 Simmel's half of the truth, and `dist … < ε` is Poincaré's. -/
-theorem simmel_wheels_return_approximately {ε : ℝ} (hε : 0 < ε) :
+theorem sqrt_two_wheels_return_approximately {ε : ℝ} (hε : 0 < ε) :
     ∃ᶠ n : ℕ in atTop, wheel 1 n = 0 ∧
       0 < dist (wheel (√2) n) 0 ∧ dist (wheel (√2) n) 0 < ε := by
   have h := wheels_return_approximately (fun _ : Unit => ((√2 : ℝ) : UnitAddCircle)) 0 hε
@@ -130,7 +136,11 @@ theorem simmel_wheels_return_approximately {ε : ℝ} (hε : 0 < ε) :
   refine ⟨h1, dist_pos.2 fun h2 => sqrt_two_wheels_never_realign hn0 ⟨h1, h2⟩, ?_⟩
   simpa [wheel_natCast] using hn.1 ()
 
-/-- The three-wheel machine, speeds `1`, `2` and `1/π`, behaves the same way. -/
+@[deprecated sqrt_two_wheels_return_approximately (since := "2026-12-13")]
+alias simmel_wheels_return_approximately := sqrt_two_wheels_return_approximately
+
+/-- **Simmel's own machine returns approximately, infinitely often, and never exactly.** Its three
+wheels turn at speeds `1`, `2` and `1/π` (`three_wheels_never_realign`). -/
 theorem three_wheels_return_approximately {ε : ℝ} (hε : 0 < ε) :
     ∃ᶠ n : ℕ in atTop, wheel 1 n = 0 ∧ wheel 2 n = 0 ∧
       0 < dist (wheel (1 / Real.pi) n) 0 ∧ dist (wheel (1 / Real.pi) n) 0 < ε := by

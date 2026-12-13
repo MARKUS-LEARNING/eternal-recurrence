@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use or discuss this formalization, please cite it as below."
+title: "Eternal Recurrence, checked in Lean"
+abstract: >-
+  Nietzsche's argument for eternal recurrence, Simmel's objection, and their modern
+  descendants (Poincaré recurrence, recurrence of Markov chains, quantum recurrence),
+  formalized in Lean 4 with Mathlib. The proofs were written with Claude and checked by Lean.
+type: software
+authors:
+  - name: "MARKUS-LEARNING"
+repository-code: "https://github.com/MARKUS-LEARNING/eternal-recurrence"
+license: Apache-2.0
+version: "0.2.0"
+date-released: "2026-12-12"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - Nietzsche
+  - eternal recurrence
+  - Poincaré recurrence
+  - philosophy of time
