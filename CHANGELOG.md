@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **PR D: what ticks assume.** `ContinuousTime.lean` no longer says the ticks are forced by Nietzsche's finite count. Finitely many separate arrangements rule out continuous change; the tick model adds three assumptions of its own (jumps; finite, positive durations; a positive lower bound). The module, README and `docs/Premises.md` list six ways a world could move, each with its status.
+  - `zeno_without_lower_bound`: durations `2⁻ⁿ` that depend on the occurrence, not the arrangement. Two states and an autonomous law, yet the transition times converge to `c 0 + 2` and do not cover clock time. No duration function of the state fits.
+  - `infinite_time_one_transition`: infinite clock time with a single transition, which no covering sequence of finite, strictly increasing spans that changes at every step can describe. Infinite time does not give infinitely many completed transitions; this is not a failure of the infinite past.
+  - `no_zeno` now says it assumes its lower bound; `clock_recurrence_of_lawful_tempo` says the bound follows there, from a lawful tempo and finitely many states.
+
 - **PR A: autonomy, the clock, and three kinds of state.** Breaking rename: premise 5 `Deterministic` is now `AutonomousLaw`, and `needs_determinism` is now `needs_autonomous_law`. The old names remain as deprecated aliases for one release.
   - `TimeDependentLaw` and `every_history_has_time_dependent_law`: determinism with a law that may depend on time constrains no single history, so the premise's content is autonomy.
   - `needs_autonomy`: three states, a fixed force, all of time, change at every step and a time-dependent law, with no recurrence. `two_states_never_at_rest_period_two`: three states are the fewest.

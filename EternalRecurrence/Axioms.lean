@@ -311,6 +311,16 @@ use only Lean's three standard axioms. -/
 #guard_msgs in
 #print axioms ContinuousTime.clock_needs_repeating_durations
 
+/-- info: 'EternalRecurrence.ContinuousTime.zeno_without_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ContinuousTime.zeno_without_lower_bound
+
+/-- info: 'EternalRecurrence.ContinuousTime.infinite_time_one_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms ContinuousTime.infinite_time_one_transition
+
 /-- info: 'EternalRecurrence.Equilibrium.standstill_is_permanent' does not depend on any axioms -/
 #guard_msgs in
 #print axioms Equilibrium.standstill_is_permanent
