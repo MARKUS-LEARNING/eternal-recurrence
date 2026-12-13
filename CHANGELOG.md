@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Audit coverage.** `scripts/check_module_coverage.py` discovers every Lean source module under `EternalRecurrence/` on the filesystem, tracked or not. It fails unless `Axioms.lean` (the audit environment) and the root each import every one, matched by exact `import` lines, and it compiles a generated file that imports exactly the discovered modules and runs the audit. CI runs it, plus a negative test: an untracked, unreferenced probe module must make it fail. Its first run found that the root did not import `Audit` directly; it now does.
+- **Wording.** The README no longer calls `leanchecker` an independent proof checker: it replays declarations through the same kernel, separately from the elaborator. The audit is described as establishing that declarations use only the three standard axioms, not that the project uses none.
+
 - **Global axiom audit.** New module `Audit.lean`; `#audit_axioms` in `Axioms.lean` runs it.
   - Every declaration in every project module, helper lemmas and definitions included, is checked through its whole dependency closure against `propext`, `Classical.choice` and `Quot.sound`. A `sorry`, or an axiom declared anywhere and used even indirectly, fails the build. `lake build --wfail` and `leanchecker` do not reject declared axioms, so this closes a gap in the trust boundary.
   - Negative tests in `test/AuditFixture`: an axiom planted in one helper module and a `sorry` in another must be caught in a third module that only imports them. CI builds them.
