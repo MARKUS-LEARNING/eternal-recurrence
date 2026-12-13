@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 (2026-12-13)
+
+- **The premises against the text.** New note [docs/Premises.md](docs/Premises.md): each premise and each part of the conclusion beside Nietzsche's German, with translation and KSA citation; the interpretive choices and the words that support each; where his inferences fail; how 11[245] already claims only that *actual* states recur; its argument from chance and Tier 4; the thermodynamics he answered; and the rival readings (Danto, Magnus, Nehamas, Clark, Loeb, Simmel), with where this project stands among them.
+- **Related work.** The README places the project beside earlier formalizations of philosophical arguments: Oppenheimer and Zalta on Anselm (2011), Benzmüller and Woltzenlogel Paleo on Gödel (2014).
+- **Tier 4.** Removed the `[IsProbabilityMeasure μ]` instance argument that duplicated the `isProbability` field of `IsMarkovChain`. The proofs now take it from the chain, so each theorem assumes it once.
+
 ## 0.4.0 (2026-12-13)
 
 - **A narrower second premise.** `FiniteArrangements` now asks only that the amounts of force the world actually has be arranged in finitely many ways, as in 11[202] ("of this force"). Before, it asked this of every possible amount. Every theorem now assumes less, so each covers more worlds; the premise table is unchanged. MARKUS-LEARNING chose to keep it a separate premise from the fixed quantity of force, so that the gap between the two (Simmel's objection) stays visible.

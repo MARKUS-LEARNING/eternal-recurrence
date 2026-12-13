@@ -186,7 +186,7 @@ structure IsMarkovChain (P : Matrix S S ℝ) (X : ℕ → Ω → S) (μ : Measur
   step : ∀ n h j, μ.real (Past X n h ∩ {ω | X (n + 1) ω = j}) = μ.real (Past X n h) * P (h n) j
   isProbability : IsProbabilityMeasure μ
 
-variable {P : Matrix S S ℝ} {X : ℕ → Ω → S} {μ : Measure Ω} [IsProbabilityMeasure μ]
+variable {P : Matrix S S ℝ} {X : ℕ → Ω → S} {μ : Measure Ω}
 
 omit [Fintype S] [DecidableEq S] in
 theorem measurableSet_past (hX : ∀ n, Measurable (X n)) (n : ℕ) (h : ℕ → S) :
@@ -216,6 +216,7 @@ history. -/
 theorem prob_avoid (hX : IsMarkovChain P X μ) (j : S) (k : ℕ) : ∀ (n : ℕ) (h : ℕ → S),
     μ.real (Past X n h ∩ {ω | ∀ m < k, X (n + 1 + m) ω ≠ j})
       = μ.real (Past X n h) * avoid P j k (h n) := by
+  have := hX.isProbability
   induction k with
   | zero => intro n h; simp [avoid]
   | succ k ih =>
@@ -268,6 +269,7 @@ theorem prob_avoid (hX : IsMarkovChain P X μ) (j : S) (k : ℕ) : ∀ (n : ℕ)
 theorem never_again_null (hP : P ∈ Matrix.rowStochastic ℝ S) (hirr : P.IsIrreducible)
     (hX : IsMarkovChain P X μ) (j : S) (n : ℕ) :
     μ {ω | ∀ m, X (n + 1 + m) ω ≠ j} = 0 := by
+  have := hX.isProbability
   -- For a fixed history the probability is below every `δ > 0`.
   have hist : ∀ h : ℕ → S, μ (Past X n h ∩ {ω | ∀ m, X (n + 1 + m) ω ≠ j}) = 0 := by
     intro h
@@ -323,6 +325,7 @@ omit [Fintype S] [DecidableEq S] [MeasurableSingletonClass S] in
 theorem step_null [Finite S] (hX : IsMarkovChain P X μ) {i j : S} (hij : P i j = 0) (n : ℕ) :
     μ {ω | X n ω = i ∧ X (n + 1) ω = j} = 0 := by
   have := Fintype.ofFinite S
+  have := hX.isProbability
   let ext (g : Fin (n + 1) → S) : ℕ → S := fun k => if hk : k < n + 1 then g ⟨k, hk⟩ else i
   have hcover : {ω | X n ω = i ∧ X (n + 1) ω = j} ⊆ ⋃ g : Fin (n + 1) → S,
       (Past X n (ext g) ∩ {ω | X (n + 1) ω = j}) ∩ {ω | X n ω = i} := by
