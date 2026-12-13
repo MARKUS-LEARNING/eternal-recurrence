@@ -24,15 +24,15 @@ namespace EternalRecurrence
 
 /-! ## Tier0 -/
 
-/-- info: 'eternal_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'eternal_recurrence' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms _root_.eternal_recurrence
 
-/-- info: 'counting_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'counting_never_returns' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms counting_never_returns
 
-/-- info: 'simmel_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'simmel_wheels_never_realign' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms _root_.simmel_wheels_never_realign
 

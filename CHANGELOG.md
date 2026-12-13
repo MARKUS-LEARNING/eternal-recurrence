@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.3 (2026-12-13)
+
+Changes from a third outside review.
+
+- **README.** The results table has a new column saying where each result comes from: classical mathematics, or this project's model of Nietzsche's argument. A paragraph says what is new here and what is not.
+- **Kinds of recurrence.** A new note, [`docs/KindsOfRecurrence.md`](docs/KindsOfRecurrence.md), separates the senses of "return" proved here and shows which imply which, with the counterexample for each implication that fails.
+- **Simmel.** The three-wheel example is now cited from Simmel's own book (1907, pp. 250–251), checked against the 1907 printing, rather than through Kaufmann.
+- **Toolchain.** The project now builds on the stable releases Lean v4.36.0 and Mathlib v4.36.0 instead of the release candidate v4.37.0-rc2. On this toolchain the three Tier 0 theorems no longer depend on `Classical.choice`, and the axiom guard records that.
+- **Argument.** `NeverAtRest` explains that "rest" means a world that has stopped changing, not physical equilibrium.
+
 ## 0.2.2 (2026-12-12)
 
 Follow-up fixes from a second outside review.
