@@ -25,3 +25,4 @@ name = "EternalRecurrence"
 name = "AuditFixture"
 srcDir = "test"
 roots = ["AuditFixture.Check"]
+globs = ["AuditFixture.+"]
