@@ -12,11 +12,33 @@ import EternalRecurrence.Tier2
 # Continuous time
 
 The argument in `Argument.lean` counts time in ticks: tick `n` is the `n`-th arrangement of the
-world. This file puts continuous clock time back. It shows that, given one reading of his words,
-the ticks are forced by Nietzsche's finite count rather than imposed by the model. His own picture
-of becoming is already one of steps: in 11[245] "alles Werden bewegt sich in der Wiederholung
-einer bestimmten Zahl vollkommen gleicher Zustände" (all becoming moves in the repetition of a
-determinate number of perfectly identical states).
+world. This file puts continuous clock time back and separates what is proved from what is assumed.
+
+Finitely many separate arrangements rule out continuous change (`finite_world_cannot_flow`). They
+do not force the world to move in ticks. The tick model adds three assumptions of its own: change
+happens by jumps; each arrangement lasts a finite, positive time; and those times have a positive
+lower bound. With finitely many arrangements, the third follows if each arrangement fixes its own
+duration (`clock_recurrence_of_lawful_tempo`), and fails otherwise (`zeno_without_lower_bound`).
+Nietzsche's picture of becoming is one of steps: in 11[245] "alles Werden bewegt sich in der
+Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (all becoming moves in the
+repetition of a determinate number of perfectly identical states).
+
+## Ways a world could move, and their status
+
+* *Continuous trajectories.* Ruled out for finitely many separate states (*proved*,
+  `finite_world_cannot_flow`); possible with infinitely many (`infinitely_many_states_can_flow`).
+* *Jumps* between arrangements. A *formal assumption*.
+* *Discrete time*, ticks indexed by the integers. A *formal assumption* (`Argument.lean`).
+* *Piecewise-constant histories* in clock time. A *formal assumption* (`ClockHistory`).
+* *An arrangement lasting for ever.* Excluded only by assumption: each duration is a finite
+  number. Without it, infinite time can hold a single transition (`infinite_time_one_transition`).
+* *Transitions accumulating in finite time.* Excluded only by a positive lower bound on durations
+  (`no_zeno`). Without it, they can (`zeno_without_lower_bound`).
+
+Two non-implications are kept apart. Infinite elapsed time does not give infinitely many completed
+transitions (`infinite_time_one_transition`); this is not a failure of the infinite past.
+Infinitely many transitions of positive duration do not give unbounded elapsed time
+(`zeno_without_lower_bound`).
 
 * **A finite world cannot flow** (`finite_world_cannot_flow`). To pass continuously from one
   arrangement to another, the world would have to pass through others in between, and between
@@ -29,9 +51,10 @@ determinate number of perfectly identical states).
   that is, all possible developments must already have been here; 11[202]). That direction needs
   every arrangement to end. The model assumes it: each duration is a finite number. This is his
   "never at rest" in clock time, as in 36[15], where the world never has the capacity for "being"
-  for even "Einen Augenblick" (one moment). The other direction is proved: among finitely many
-  arrangements, each lasting a positive time, there is a shortest, so infinitely many
-  arrangements take infinitely long and there is no Zeno crowding (`no_zeno`).
+  for even "Einen Augenblick" (one moment). The other direction needs a positive lower bound on
+  durations, which `no_zeno` assumes. With finitely many arrangements, each lasting a positive
+  time fixed by the arrangement, there is a shortest, so the bound follows
+  (`clock_recurrence_of_lawful_tempo`).
 * **Exact recurrence in clock time** (`clock_period_of_repeating_durations`,
   `clock_recurrence_of_lawful_tempo`). If the durations repeat along with the arrangements, one
   stretch of clock time brings every instant back. They do repeat if each arrangement fixes its
@@ -105,10 +128,15 @@ def Covers (c : ℤ → ℝ) : Prop :=
 def ClockPeriodic (x : ℝ → S) : Prop :=
   ∃ P, 0 < P ∧ ∀ t, x (t + P) = x t
 
-/-- **No Zeno.** If no arrangement lasts less than some `δ > 0`, the arrangements fill all of
-clock time, past and future: infinitely many of them take infinitely long. This is the direction
-from infinitely many arrangements to infinite time. Nietzsche's direction, from infinite time to
-infinitely many arrangements, rests on each arrangement ending, which the model assumes. -/
+/-- **No Zeno, given a lower bound.** If no arrangement lasts less than some `δ > 0`, the
+arrangements fill all of clock time, past and future: infinitely many of them take infinitely long.
+
+*What it shows.* The direction from infinitely many arrangements to infinite time, under a lower
+bound. *What it does not show.* The lower bound itself, which it *assumes*: positive durations
+alone do not give it (`zeno_without_lower_bound`). Nor Nietzsche's direction, from infinite time to
+infinitely many arrangements, which rests on each arrangement ending
+(`infinite_time_one_transition`). *Hypotheses.* A positive lower bound on durations.
+*Textual status.* None: a lemma. *Physical correspondence.* None claimed. -/
 theorem no_zeno {d c : ℤ → ℝ} {δ : ℝ} (hδ : 0 < δ) (hmin : ∀ n, δ ≤ d n)
     (hc : ∀ n, c (n + 1) = c n + d n) : Covers c := by
   have up : ∀ m : ℕ, c 0 + m * δ ≤ c m := by
@@ -242,7 +270,9 @@ arrangement lasting a positive time fixed by the arrangement itself: then the ar
 all of clock time, and one stretch of clock time brings every instant back.
 
 *How the statement matches.* `D s` is how long arrangement `s` lasts. Among finitely many states
-there is a shortest duration, so `no_zeno` applies. The great year comes from
+there is a shortest duration, so the lower bound that `no_zeno` assumes *follows* here, from the
+lawful tempo and finitude. If the duration depended on the occurrence instead, it would not
+(`zeno_without_lower_bound`). The great year comes from
 `great_year_of_finite_states`, and since each duration is fixed by its arrangement, the durations
 repeat with it.
 
@@ -342,5 +372,97 @@ theorem clock_needs_repeating_durations :
     rw [show (1 : ℝ) - k * P = (0 - k * P) + 1 by ring, Int.floor_add_one] at h1
     norm_num [Int.floor_eq_iff] at h0 h1
     omega
+
+/-! ## What finitude does not give -/
+
+/-- **Without a lower bound on durations, transitions can crowd together.** Every arrangement
+lasts a positive time, and the world alternates between two arrangements under an autonomous law.
+But arrangement `n ≥ 0` lasts `2⁻ⁿ`, so the transition times converge to `c 0 + 2`: infinitely
+many transitions fill a finite stretch of clock time, and no arrangement holds at `c 0 + 2`.
+
+*What it shows.* Infinitely many transitions of positive duration need not take unbounded time.
+Finitely many states and an autonomous law do not give `no_zeno`'s lower bound when the duration
+depends on the occurrence rather than on the arrangement: the same arrangement lasts `1` at tick
+`0` and `1/4` at tick `2`, so no duration function of the state fits. *What it does not show.*
+That Nietzsche's durations depend on the occurrence. *Hypotheses.* None; a countermodel.
+*Textual status.* Nietzsche says nothing about durations; see `clock_recurrence_of_lawful_tempo`.
+*Physical correspondence.* None claimed. -/
+theorem zeno_without_lower_bound :
+    ∃ (w : ℤ → Bool) (d c : ℤ → ℝ), (∀ n, 0 < d n) ∧ (∀ n, c (n + 1) = c n + d n) ∧
+      AutonomousLaw Set.univ w ∧ (¬ ∃ D : Bool → ℝ, ∀ n, d n = D (w n)) ∧
+      (∀ n : ℕ, c n < c 0 + 2) ∧
+      Filter.Tendsto (fun n : ℕ => c n) Filter.atTop (nhds (c 0 + 2)) ∧ ¬ Covers c := by
+  set d : ℤ → ℝ := fun n => if n < 0 then 1 else (1 / 2) ^ n.toNat with hd
+  set c : ℤ → ℝ := fun n => if n < 0 then (n : ℝ) else 2 - 2 * (1 / 2) ^ n.toNat with hcdef
+  have c0 : c 0 = 0 := by simp [hcdef]
+  have cnat : ∀ n : ℕ, c n = 2 - 2 * (1 / 2) ^ n := fun n => by simp [hcdef]
+  have clt : ∀ n, c n < 2 := by
+    intro n
+    simp only [hcdef]
+    split_ifs with h
+    · have : (n : ℝ) < 0 := by exact_mod_cast h
+      linarith
+    · have : (0 : ℝ) < (1 / 2) ^ n.toNat := by positivity
+      linarith
+  have hc : ∀ n, c (n + 1) = c n + d n := by
+    intro n
+    rcases lt_trichotomy n (-1) with h | rfl | h
+    · simp only [hcdef, hd, show n < 0 by omega, show n + 1 < 0 by omega, ↓reduceIte]
+      push_cast
+      ring
+    · norm_num [hcdef, hd]
+    · lift n to ℕ using (by omega)
+      rw [show (n : ℤ) + 1 = ((n + 1 : ℕ) : ℤ) by push_cast; ring, cnat, cnat]
+      simp only [hd, show ¬ (n : ℤ) < 0 by omega, ↓reduceIte, Int.toNat_natCast]
+      ring
+  refine ⟨fun n => decide (n % 2 = 0), d, c, fun n => ?_, hc, ⟨fun b => !b, fun t _ _ => ?_⟩,
+    ?_, fun n => by rw [c0]; linarith [clt n], ?_, fun hcov => ?_⟩
+  · simp only [hd]
+    split_ifs <;> positivity
+  · rcases Int.emod_two_eq_zero_or_one t with h | h <;>
+      simp [h, Int.add_emod]
+  · rintro ⟨D, hD⟩
+    have a := hD 0
+    have b := hD 2
+    simp only [hd] at a b
+    norm_num at a b
+    linarith
+  · have e : (fun n : ℕ => c n) = fun n => 2 - 2 * (1 / 2 : ℝ) ^ n := funext cnat
+    have lim := (tendsto_const_nhds (x := (2 : ℝ))).sub ((tendsto_pow_atTop_nhds_zero_of_lt_one
+      (r := (1 / 2 : ℝ)) (by norm_num) (by norm_num)).const_mul 2)
+    rw [mul_zero, sub_zero] at lim
+    rw [e, c0, zero_add]
+    exact lim
+  · obtain ⟨n, -, hn⟩ := hcov 2
+    linarith [clt (n + 1)]
+
+/-- **Infinite clock time with a single transition.** The world shows one arrangement before
+clock time `0` and another from `0` on, for ever. Clock time is infinite in both directions, yet
+the world cannot be read as a sequence of arrangements that fill all of clock time, each lasting a
+finite, positive time and each different from the last.
+
+*What it shows.* Infinite elapsed time does not give infinitely many completed transitions.
+Nietzsche's step in 11[202], "bis diesen Augenblick ist schon eine Unendlichkeit abgelaufen, d.h.
+alle möglichen Entwicklungen müssen schon dagewesen sein" (up to this moment an infinity has
+already elapsed, that is, all possible developments must already have been here), needs every
+arrangement to end. The tick model builds that in: each duration is a finite number.
+*What it does not show.* A failure of the infinite past: time here has no beginning. Nor that
+Nietzsche allowed an arrangement to last for ever; 11[148]'s "nie einen Augenblick der Ruhe"
+(never a moment of rest) suggests he did not. *Hypotheses.* None; a countermodel.
+*Textual status.* The premise it isolates, that every arrangement ends, is a *formal assumption*
+of the tick model. *Physical correspondence.* None claimed. -/
+theorem infinite_time_one_transition :
+    ∃ x : ℝ → Bool, (∀ t, t < 0 → x t = false) ∧ (∀ t, 0 ≤ t → x t = true) ∧
+      ¬ ∃ (w : ℤ → Bool) (c : ℤ → ℝ), ClockHistory x w c ∧ Covers c ∧
+        (∀ n, c n < c (n + 1)) ∧ NeverAtRest Set.univ w := by
+  refine ⟨fun t => decide (0 ≤ t), fun t ht => by simp [not_le.mpr ht],
+    fun t ht => by simp [ht], ?_⟩
+  rintro ⟨w, c, hx, hcov, hinc, hrest⟩
+  obtain ⟨n, hn1, hn2⟩ := hcov 0
+  have a := hx n 0 hn1 hn2
+  have b := hx (n + 1) (c (n + 1)) le_rfl (hinc (n + 1))
+  simp only [le_refl, decide_true] at a
+  simp only [hn2.le, decide_true] at b
+  exact hrest n trivial trivial (b.symm.trans a)
 
 end EternalRecurrence.ContinuousTime
