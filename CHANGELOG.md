@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0 (2026-12-13)
+
+- **Continuous time.** New module `ContinuousTime.lean`. The answers behind it were worked out by MARKUS-LEARNING and formalized with Claude.
+  - `finite_world_cannot_flow`: a world of finitely many separate states cannot change continuously, so its becoming comes in steps. `infinitely_many_states_can_flow`: Simmel's wheel shows the finiteness is needed.
+  - `no_zeno`: if no arrangement lasts less than a fixed time, infinitely many arrangements take infinitely long.
+  - `clock_period_of_repeating_durations`: arrangements with a great year and repeating durations recur exactly in clock time. `clock_recurrence_of_lawful_tempo`: finitely many states, a law and a tempo fixed by each arrangement give both no Zeno and exact recurrence in clock time.
+  - `clock_needs_repeating_durations`: if the tempo slows once, the arrangements recur but the clock does not. Nietzsche does not state this premise; it holds if the total arrangement includes its tempo.
+- **Fidelity.** Every claim in the new module is tied to Nietzsche's text or marked interpretive.
+  - Separateness of arrangements rests on 11[202] ("zwei verschiedene Gesammtlagen [können] nichts Gleiches haben").
+  - The model's assumption that every arrangement ends is named; it is his "never at rest" in clock time (36[15]) and supports his inference from infinite time to infinitely many states (11[202]).
+  - MARKUS-LEARNING's distinction between a return of kind and a return in clock time is credited and tied to the doctrine's name, "Die Wiederkunft des Gleichen" (11[141]).
+  - Formulations that are the project's own, not Nietzsche's, are labelled as such.
+- The README, `docs/Premises.md` and the CI checker list cover the new module.
+
 ## 0.5.0 (2026-12-13)
 
 - **The great year is exactly a finite world.** `great_year_iff_finite_states`: with an infinite past and a fixed law, one period brings every moment back if and only if the world only ever takes finitely many states. This is Nietzsche's "repetition of a determinate number of perfectly identical states" (11[245]). The new direction, `finite_states_of_great_year`, is a window argument worked out by MARKUS-LEARNING and formalized with Claude; it needs only the infinite past.

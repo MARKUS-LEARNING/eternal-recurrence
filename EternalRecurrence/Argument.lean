@@ -43,8 +43,8 @@ with the words of his that support it.
   moves "in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (in the repetition
   of a determinate number of perfectly identical states). With only finitely many arrangements
   there is nothing between one arrangement and the next, so the world passes from one to another.
-  How long each arrangement lasts in clock time is not modelled. Integers rather than natural
-  numbers, so that "before" can go on forever, not just "after".
+  How long each arrangement lasts in clock time is treated in `ContinuousTime.lean`. Integers
+  rather than natural numbers, so that "before" can go on forever, not just "after".
 * **Force is one quantity per state.** `force : S → ℝ` is how much force a state contains.
   Nietzsche does not say what kind of quantity force is. The model uses only that each state has
   an amount of force and that the world's amount stays fixed, and a real number is the simplest
