@@ -2,7 +2,18 @@
 
 This note sets each part of the formal argument in [`Argument.lean`](../EternalRecurrence/Argument.lean) beside the words of Nietzsche's that it formalizes. It covers the argument in his notebooks of 1881–1888, read alongside his published works. It makes no claim about whether the recurrence was his settled doctrine.
 
-**Two kinds of entry.** Every row below is marked. *Interpretive* means a reading of Nietzsche's words as a formal statement: it can be argued with, and Lean cannot check it. *Proved* means a consequence that Lean has checked, given the interpretive entries. The proofs are only as faithful as the interpretations they start from.
+**Claim status.** Every entry is marked with one vocabulary, used throughout `docs/` and in the docstrings:
+
+| Status | Meaning |
+|---|---|
+| Direct textual statement | the passage says it |
+| Textual inference | a reasonable reading of the passage |
+| Formal assumption | the model needs it, whether or not Nietzsche states it |
+| Proved consequence | Lean verifies it from the hypotheses |
+| Physical correspondence | an independently justified link to physics |
+| Open problem | unresolved |
+
+A direct textual statement is still put into Lean by a choice of formalization; [`TextualFoundations.md`](TextualFoundations.md) gives, for each premise, the passage in context, what it supports and what it does not establish. [`ClaimRegister.md`](ClaimRegister.md) gives, for each headline theorem, every hypothesis with its status. The proofs are only as faithful as the readings they start from.
 
 **Citations.** Notebook fragments are cited by volume and fragment number in the *Kritische Studienausgabe* (KSA), the standard form, and by their identifier in the digital critical edition, eKGWB, on [Nietzsche Source](http://www.nietzschesource.org/). Published works are cited by section. The German follows the eKGWB, including Nietzsche's spelling. Translations are this project's own.
 
@@ -18,12 +29,12 @@ This note sets each part of the formal argument in [`Argument.lean`](../EternalR
 
 | Premise | Lean | Nietzsche | Translation | Status |
 |---|---|---|---|---|
-| Fixed force | `FixedForce` | "Das Maaß der All-Kraft ist bestimmt, nichts „Unendliches“" (11[202]); "die Kraft ist ewig gleich" (11[202]); "bestimmte Größe von Kraft" (14[188]) | The measure of the all-force is determinate, nothing "infinite"; the force is eternally the same; a determinate quantity of force | Interpretive |
-| Finitely many arrangements | `FiniteArrangements` | "die Zahl der Lagen Veränderungen Combinationen und Entwicklungen dieser Kraft … bestimmt und nicht unendlich" (11[202]); "eine berechenbare Zahl von Combinationen" (14[188]) | The number of positions, changes, combinations and developments of this force … determinate and not infinite; a calculable number of combinations | Interpretive |
-| Infinite past | `InfinitePast` | "bis diesen Augenblick ist schon eine Unendlichkeit abgelaufen" (11[202]); "regressus in infinitum" (14[188]) | Up to this moment an infinity has already elapsed | Interpretive |
-| Infinite future | `InfiniteFuture` | "die Zeit, in der das All seine Kraft übt, [ist] unendlich"; "ewig thätig" (11[202]) | The time in which the universe exerts its force is infinite; eternally active | Interpretive |
+| Fixed force | `FixedForce` | "Das Maaß der All-Kraft ist bestimmt, nichts „Unendliches“" (11[202]); "die Kraft ist ewig gleich" (11[202]); "bestimmte Größe von Kraft" (14[188]) | The measure of the all-force is determinate, nothing "infinite"; the force is eternally the same; a determinate quantity of force | Direct textual statement |
+| Finitely many arrangements | `FiniteArrangements` | "die Zahl der Lagen Veränderungen Combinationen und Entwicklungen dieser Kraft … bestimmt und nicht unendlich" (11[202]); "eine berechenbare Zahl von Combinationen" (14[188]) | The number of positions, changes, combinations and developments of this force … determinate and not infinite; a calculable number of combinations | Direct textual statement. He presents it as following from premise 1; it does not (`needs_finite_arrangements`) |
+| Infinite past | `InfinitePast` | "bis diesen Augenblick ist schon eine Unendlichkeit abgelaufen" (11[202]); "regressus in infinitum" (14[188]) | Up to this moment an infinity has already elapsed | Direct textual statement |
+| Infinite future | `InfiniteFuture` | "die Zeit, in der das All seine Kraft übt, [ist] unendlich"; "ewig thätig" (11[202]) | The time in which the universe exerts its force is infinite; eternally active | Textual inference: he says time is infinite and the force eternally active |
 | Autonomous law | `AutonomousLaw` | "die, welche sie gebar und die, welche aus ihr entsteht" (11[202]); "der, der ihn gebar" (11[245]) | The one that gave birth to it and the one that arises from it; the one that gave birth to it | Formal assumption, with textual motivation: necessary succession is a direct textual statement; excluding every law that depends on time is an open problem |
-| Not yet at rest | `StillMoving` | "Der augenblickliche Zustand widerspricht der Annahme" (11[245]) | The present state contradicts the assumption (that an equilibrium was ever reached) | Interpretive |
+| Not yet at rest | `StillMoving` | "Der augenblickliche Zustand widerspricht der Annahme" (11[245]) | The present state contradicts the assumption (that an equilibrium was ever reached) | Textual inference: it reads his equilibrium as rest, the narrow reading (see Equilibrium) |
 
 The autonomous law is the one premise Nietzsche uses without stating. His step from the return of the present state to the return of "the one that gave birth to it" and "the one that arises from it" needs each state to fix its successor, the same way whenever it occurs.
 
@@ -31,7 +42,7 @@ The autonomous law is the one premise Nietzsche uses without stating. His step f
 
 | Claim | Status |
 |---|---|
-| Nietzsche describes necessary succession between moments: "der Augenblick, der diesen gebar … das Kind des jetzigen" (11[148]); "die, welche sie gebar und die, welche aus ihr entsteht" (11[202]); "Es giebt nur Nothwendigkeiten" (FW §109) | Direct textual statement |
+| Nietzsche describes necessary succession between moments: "dem Augenblick, der diesen gebar … das Kind des jetzigen" (11[148]); "die, welche sie gebar und die, welche aus ihr entsteht" (11[202]); "Es giebt nur Nothwendigkeiten" (FW §109) | Direct textual statement |
 | The argument assumes an autonomous, time-homogeneous law (`AutonomousLaw`) | Formal assumption, with the passages above as motivation |
 | Nietzsche meant to exclude every law that depends on time | Open problem: "die Zeit, in der das All seine Kraft übt" (11[202]) leaves room for absolute time as a parameter of the law, without time being a further force |
 
@@ -61,20 +72,20 @@ Conservation does not imply finitely many admissible states (`needs_finite_arran
 
 | Part | Lean | Nietzsche | Translation | Status |
 |---|---|---|---|---|
-| A great year | `GreatYear` | "Alles ist unzählige Male dagewesen, insofern die Gesammtlage aller Kräfte immer wiederkehrt" (11[202]); "ein grosses Jahr des Werdens" (*Zarathustra* III) | Everything has been here countless times, insofar as the total arrangement of all forces always returns; a great year of becoming | Statement interpretive; follows: proved (`nietzsche_argument`) |
-| Returns forever | `ReturnsForever`, `returns_backward_forever` | "ein zweites drittes Mal … unzählige Male, vorwärts — und rückwärts" (11[245]) | A second, a third time … countless times, forwards and backwards | Statement interpretive; follows: proved (`nietzsche_argument`) |
-| Never at rest | `NeverAtRest` | "Wäre der Stillstand möglich, so wäre er eingetreten!" (11[190]); "Wäre ein Gleichgewicht der Kraft irgendwann einmal erreicht worden, so dauerte es noch" (11[245]) | If standstill were possible, it would have occurred! Had an equilibrium of force ever been reached, it would still last | Statement interpretive; follows: proved (`nietzsche_argument`) |
+| A great year | `GreatYear` | "Alles ist unzählige Male dagewesen, insofern die Gesammtlage aller Kräfte immer wiederkehrt" (11[202]); "ein grosses Jahr des Werdens" (*Zarathustra* III) | Everything has been here countless times, insofar as the total arrangement of all forces always returns; a great year of becoming | Statement: direct textual statement. That it follows from the six premises: proved consequence (`nietzsche_argument`) |
+| Returns forever | `ReturnsForever`, `returns_backward_forever` | "ein zweites drittes Mal … unzählige Male, vorwärts — und rückwärts" (11[245]) | A second, a third time … countless times, forwards and backwards | Statement: direct textual statement. That it follows from the six premises: proved consequence (`nietzsche_argument`) |
+| Never at rest | `NeverAtRest` | "Wäre der Stillstand möglich, so wäre er eingetreten!" (11[190]); "Wäre ein Gleichgewicht der Kraft irgendwann einmal erreicht worden, so dauerte es noch" (11[245]) | If standstill were possible, it would have occurred! Had an equilibrium of force ever been reached, it would still last | Statement: direct textual statement. That it follows from the six premises: proved consequence (`nietzsche_argument`) |
 
 All three follow from the six premises (`nietzsche_argument`). The six premises can all hold together, so this is not vacuous (`premises_consistent`). Each premise is needed for some part (`needs_fixed_force`, `needs_finite_arrangements` and the rest). The great year and the restlessness need only the infinite past, not the infinite future (`great_year_without_infinite_future`, `never_at_rest_without_infinite_future`). That is the shape of his own reasoning in 11[245] and 36[15], which runs backwards from the present.
 
 **The great year is exactly a finite world.** In 11[245] Nietzsche describes the recurrence as all becoming moving "in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (in the repetition of a determinate number of perfectly identical states): recurrence and a finite number of states in one breath. Given an infinite past and a law, the two are the same thing: the great year holds if and only if the world only ever takes finitely many states (`great_year_iff_finite_states`). Neither hypothesis can be dropped (`finite_states_need_law`, `finite_states_need_infinite_past`), and both sides can be true or false (`great_year_iff_finite_states_nonvacuous`). *Proved.*
 
-## The interpretive choices
+## The modelling choices
 
-A formal model has to fix some things the notes leave open. Each choice below rests on his words. All four are *interpretive*.
+A formal model has to fix some things the notes leave open. Each choice below is a *formal assumption*, motivated by his words as described.
 
 1. **A state is a total arrangement.** The model's state is the whole world at one moment: his "Gesammtlage aller Kräfte" (11[202]). He says the recurrence holds only for that: whether anything less than the total arrangement has ever been here before "ist ganz unerweislich" (is quite unprovable).
-2. **Moments count successive arrangements, not seconds.** In 11[245] "alles Werden" (all becoming) moves "in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (in the repetition of a determinate number of perfectly identical states). With only finitely many arrangements there is nothing between one and the next, so the world passes from one to another. That the world cannot change continuously is *proved* (`finite_world_cannot_flow`), given that two different arrangements have nothing in between; that it moves in ticks is a *formal assumption* (see Clock time). That is an *interpretive* reading of 11[202]: "zwei verschiedene Gesammtlagen [können] nichts Gleiches haben" (two different total arrangements can have nothing the same). Clock time is added in `ContinuousTime.lean`.
+2. **Moments count successive arrangements, not seconds.** In 11[245] "alles Werden" (all becoming) moves "in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (in the repetition of a determinate number of perfectly identical states). With only finitely many arrangements there is nothing between one and the next, so the world passes from one to another. That the world cannot change continuously is *proved* (`finite_world_cannot_flow`), given that two different arrangements have nothing in between; that it moves in ticks is a *formal assumption* (see Clock time). That is a *textual inference* from 11[202]: "zwei verschiedene Gesammtlagen [können] nichts Gleiches haben" (two different total arrangements can have nothing the same). Clock time is added in `ContinuousTime.lean`.
 3. **Force is one quantity per state.** He does not say what kind of quantity force is. The model uses only that each state has an amount and that the world's amount is fixed.
 4. **The law is necessity, not a law of nature.** *The Gay Science* §109: "Hüten wir uns, zu sagen, dass es Gesetze in der Natur gebe. Es giebt nur Nothwendigkeiten" (let us beware of saying that there are laws in nature; there are only necessities). The rule `f` says only that the present state necessarily fixes the next one.
 
@@ -95,8 +106,8 @@ Finitely many separate arrangements rule out continuous change. They do not forc
 
 The duration stays explicit: `clock_recurrence_of_lawful_tempo` takes `D : S → ℝ`, a positive duration for each arrangement. With finitely many actual states, the shortest of them is a positive lower bound. If the duration depends on the occurrence, on absolute time or on outside conditions, finitude gives no lower bound.
 
-- **Infinite time, infinitely many states.** Nietzsche's inference runs from infinite time to infinitely many states: "bis diesen Augenblick ist schon eine Unendlichkeit abgelaufen, d.h. alle möglichen Entwicklungen müssen schon dagewesen sein" (11[202]). That needs every arrangement to end. The model assumes it, reading his "never at rest" in clock time: in 36[15] the world never has the capacity for "being" for even "Einen Augenblick". *Interpretive.* Without it, infinite time can hold a single transition (`infinite_time_one_transition`); that is not a failure of the infinite past. The converse, that infinitely many arrangements take infinite time, is *proved* given a positive lower bound on durations (`no_zeno`), and fails without one (`zeno_without_lower_bound`).
-- **A premise he needs for clock recurrence.** Exact recurrence in clock time needs the durations to repeat with the arrangements (`clock_period_of_repeating_durations`); without it the clock need not recur (`clock_needs_repeating_durations`). Nietzsche does not state this premise. It holds if "vollkommen gleiche" states, being perfectly identical, also last equally long (`clock_recurrence_of_lawful_tempo`). *Interpretive* as a reading; its consequences are *proved*.
+- **Infinite time, infinitely many states.** Nietzsche's inference runs from infinite time to infinitely many states: "bis diesen Augenblick ist schon eine Unendlichkeit abgelaufen, d.h. alle möglichen Entwicklungen müssen schon dagewesen sein" (11[202]). That needs every arrangement to end. The model assumes it, reading his "never at rest" in clock time: in 36[15] the world never has the capacity for "being" for even "Einen Augenblick". *Textual inference.* Without it, infinite time can hold a single transition (`infinite_time_one_transition`); that is not a failure of the infinite past. The converse, that infinitely many arrangements take infinite time, is *proved* given a positive lower bound on durations (`no_zeno`), and fails without one (`zeno_without_lower_bound`).
+- **A premise he needs for clock recurrence.** Exact recurrence in clock time needs the durations to repeat with the arrangements (`clock_period_of_repeating_durations`); without it the clock need not recur (`clock_needs_repeating_durations`). Nietzsche does not state this premise. It holds if "vollkommen gleiche" states, being perfectly identical, also last equally long (`clock_recurrence_of_lawful_tempo`). *Textual inference* as a reading; its consequences are *proved consequences*.
 - **The return of the same.** The return that holds whatever the durations is a return of kind: the same arrangement after the same number of steps. Nietzsche's name for the doctrine, "Die Wiederkunft des Gleichen" (11[141]), the return of the same, speaks of exactly this. The distinction is MARKUS-LEARNING's. The thought that duration may be relative is the project's, not Nietzsche's.
 
 ## Where his inferences fail
@@ -120,7 +131,7 @@ Whether Nietzsche's argument answers Thomson depends on what his "Gleichgewicht"
 
 Heat death is a *motivating example* here and an *open problem*, not something modelled. Uniform temperature alone is not thermodynamic equilibrium; a model would need the relevant gradients and the impossibility of extracting work. Nothing here models that.
 
-What is *proved* holds on every reading. `NeverAtRest` alone cannot tell a constant macrostate from a standstill (`never_at_rest_compatible_with_constant_macrostate`). Under the first five premises, any condition of the complete arrangement that fails now is never established for good (`no_permanent_condition_from_present_absence`), through the great year (`great_year_of_first_five`, `state_condition_always_of_permanent`). The present-state premise is 11[245]'s "Der augenblickliche Zustand widerspricht der Annahme", read at the level of whichever condition is meant: *interpretive*. It is not a claim that heat death is physically impossible.
+What is *proved* holds on every reading. `NeverAtRest` alone cannot tell a constant macrostate from a standstill (`never_at_rest_compatible_with_constant_macrostate`). Under the first five premises, any condition of the complete arrangement that fails now is never established for good (`no_permanent_condition_from_present_absence`), through the great year (`great_year_of_first_five`, `state_condition_always_of_permanent`). The present-state premise is 11[245]'s "Der augenblickliche Zustand widerspricht der Annahme", read at the level of whichever condition is meant: *textual inference*. It is not a claim that heat death is physically impossible.
 
 Each premise of that theorem is needed:
 

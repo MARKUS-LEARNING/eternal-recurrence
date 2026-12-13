@@ -42,7 +42,18 @@ says the states that land in a region have the same total size as the region. `�
 *Where it is narrower.* It promises a return to the *region*, not to the exact state, and it
 allows exceptions of total size zero. If `s` itself has size zero, it says nothing.
 
-*Source.* Wrapped from Mathlib's theory of conservative systems. -/
+*Source.* Wrapped from Mathlib's theory of conservative systems.
+
+*What it shows.* Poincaré's recurrence theorem: what survives Simmel's objection without finitely
+many states.
+*What it does not show.* Exact return, or return of every point: only almost every point, and only
+to a region.
+*Hypotheses.* A measure-preserving map on a space of finite total measure (formal assumption, not
+Nietzsche's).
+*Textual status.* None: a different question from Nietzsche's.
+*Physical correspondence.* Established physics, not formalized here: a Hamiltonian flow preserves
+phase-space volume (Liouville's theorem), so on a bounded energy surface this theorem applies to it.
+Mathlib has no Hamiltonian flows. -/
 theorem poincare_recurrence {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
     {f : X → X} (hf : MeasurePreserving f μ μ) {s : Set X} (hs : MeasurableSet s) :
     ∀ᵐ x ∂μ, x ∈ s → ∃ᶠ n in atTop, f^[n] x ∈ s :=
@@ -59,7 +70,15 @@ state close enough to `x`. The conclusion holds for all of them at once, for alm
 *Where it is narrower.* The space must have a countable basis of open sets (true of every space in
 this project), and the open sets must be measurable.
 
-*Source.* Wrapped from Mathlib. -/
+*Source.* Wrapped from Mathlib.
+
+*What it shows.* Approximate return to the starting point itself.
+*What it does not show.* Exact return.
+*Hypotheses.* As `poincare_recurrence`, with a second-countable topology (formal assumption).
+*Textual status.* None: a different question from Nietzsche's.
+*Physical correspondence.* Established physics, not formalized here: a Hamiltonian flow preserves
+phase-space volume (Liouville's theorem), so on a bounded energy surface this theorem applies to it.
+Mathlib has no Hamiltonian flows. -/
 theorem poincare_recurrence_nhds {X : Type*} [TopologicalSpace X] [SecondCountableTopology X]
     [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
     {f : X → X} (hf : MeasurePreserving f μ μ) :
@@ -89,7 +108,16 @@ are simultaneously within `ε` of where they started.
 *How the proof goes.* The joint position of the wheels is a point of a finite-volume space, and
 turning them all preserves volume. So Poincaré recurrence gives *some* starting position `y` that
 returns. A turn moves every position by the same amount, so if `y` nearly returns, every
-position does. That is how "almost every" becomes "every" here. -/
+position does. That is how "almost every" becomes "every" here.
+
+*What it shows.* Any finite set of wheels comes back as close as you like, infinitely often
+(Dirichlet, Kronecker).
+*What it does not show.* Exact return: at irrational ratios it never happens
+(`wheels_never_realign`).
+*Hypotheses.* Finitely many wheels at any speeds.
+*Textual status.* None: a different question from Nietzsche's. Georg Simmel's objection (1907), not
+a passage of Nietzsche's.
+*Physical correspondence.* None claimed. -/
 theorem wheels_return_approximately {ι : Type*} [Finite ι] (a x : ι → UnitAddCircle)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ᶠ n in atTop, ∀ i, dist ((rotate (a i))^[n] (x i)) (x i) < ε := by
@@ -125,7 +153,14 @@ tolerance `ε`, there are infinitely many seconds at which the first wheel is ex
 and the second is within `ε` of its mark, yet still off it.
 
 *How the statement matches.* `dist` is distance along the circle, in turns. `0 < dist …` is
-Simmel's half of the truth, and `dist … < ε` is Poincaré's. -/
+Simmel's half of the truth, and `dist … < ε` is Poincaré's.
+
+*What it shows.* The answer to Simmel for his simplest case.
+*What it does not show.* Exact return.
+*Hypotheses.* None.
+*Textual status.* None: a different question from Nietzsche's. Georg Simmel's objection (1907), not
+a passage of Nietzsche's.
+*Physical correspondence.* None claimed. -/
 theorem sqrt_two_wheels_return_approximately {ε : ℝ} (hε : 0 < ε) :
     ∃ᶠ n : ℕ in atTop, wheel 1 n = 0 ∧
       0 < dist (wheel (√2) n) 0 ∧ dist (wheel (√2) n) 0 < ε := by
@@ -140,7 +175,14 @@ theorem sqrt_two_wheels_return_approximately {ε : ℝ} (hε : 0 < ε) :
 alias simmel_wheels_return_approximately := sqrt_two_wheels_return_approximately
 
 /-- **Simmel's own machine returns approximately, infinitely often, and never exactly.** Its three
-wheels turn at speeds `1`, `2` and `1/π` (`three_wheels_never_realign`). -/
+wheels turn at speeds `1`, `2` and `1/π` (`three_wheels_never_realign`).
+
+*What it shows.* The answer to Simmel for his own example.
+*What it does not show.* Exact return.
+*Hypotheses.* None.
+*Textual status.* None: a different question from Nietzsche's. Georg Simmel's objection (1907), not
+a passage of Nietzsche's.
+*Physical correspondence.* None claimed. -/
 theorem three_wheels_return_approximately {ε : ℝ} (hε : 0 < ε) :
     ∃ᶠ n : ℕ in atTop, wheel 1 n = 0 ∧ wheel 2 n = 0 ∧
       0 < dist (wheel (1 / Real.pi) n) 0 ∧ dist (wheel (1 / Real.pi) n) 0 < ε := by

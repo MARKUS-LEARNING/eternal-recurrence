@@ -148,7 +148,7 @@ that broad sense says nothing about a single history. The content of this premis
 
 *Textual status.* Three claims, kept apart.
 * Nietzsche describes necessary succession between moments (*direct textual statement*):
-  11[148], "der Augenblick, der diesen gebar … das Kind des jetzigen" (the moment that gave
+  11[148], "dem Augenblick, der diesen gebar … das Kind des jetzigen" (the moment that gave
   birth to this one … the child of the present one); 11[202], "die, welche sie gebar und die,
   welche aus ihr entsteht" (the one that gave birth to it and the one that arises from it);
   *The Gay Science* §109, "Es giebt nur Nothwendigkeiten" (there are only necessities).
@@ -299,7 +299,16 @@ a final state, if it were possible, would already have been reached.
 
 *Where it is narrower.* Time is a sequence of ticks rather than a continuum, and `S` contains
 whatever the modeller counts as a state. Lean checks the step from premises to conclusion. It says
-nothing about whether our universe satisfies the premises. -/
+nothing about whether our universe satisfies the premises.
+
+*What it shows.* The six premises imply the whole conclusion.
+*What it does not show.* That the premises are true of our world. That every possible state occurs
+(`possible_states_need_not_occur`). That anything less than the total arrangement returns.
+*Hypotheses.* P1 (fixed force), P2 (finitely many arrangements), P3 (infinite past), P4 (infinite
+future), P5 (autonomous law), P6 (not yet at rest).
+*Textual status.* The three parts of the conclusion are direct textual statements (11[202], 11[245],
+11[148]); the premises' statuses are in `docs/Premises.md`.
+*Physical correspondence.* None claimed. -/
 theorem nietzsche_argument {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (h_future : InfiniteFuture T)
@@ -374,7 +383,15 @@ private theorem counting_no_return :
 
 /-- **Without fixed force.** The world counts `…, -1, 0, 1, 2, …`, and the force in state `s` is
 `s`, so the force keeps changing. Each fixed amount of force has exactly one arrangement. Nothing
-returns, though the world never rests. -/
+returns, though the world never rests.
+
+*What it shows.* Premise 1 (fixed force) is needed for part of the conclusion: without it, no great
+year and no returns, while the world never rests.
+*What it does not show.* That Nietzsche's world lacks fixed force, or how the premise should be
+read.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Isolates P1, whose status is in `docs/Premises.md`.
+*Physical correspondence.* None claimed. -/
 theorem needs_fixed_force :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
       ¬ FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
@@ -398,7 +415,15 @@ same force. A fixed force alone does not give recurrence: this is the gap in Nie
 *Scope.* This shows premise 2 is needed for *this deduction*: the other five premises do not give
 the conclusion. It does not show that recurrence needs finitely many possible arrangements; it
 does not (`recurrence_without_finite_arrangements`). What recurrence needs, given the law and the
-infinite past, is finitely many *actual* states (`great_year_iff_finite_states`). -/
+infinite past, is finitely many *actual* states (`great_year_iff_finite_states`).
+
+*What it shows.* Premise 2 (finitely many arrangements) is needed for part of the conclusion:
+without it, no great year and no returns, while the world never rests.
+*What it does not show.* That Nietzsche's world lacks finitely many arrangements, or how the premise
+should be read.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Isolates P2, whose status is in `docs/Premises.md`.
+*Physical correspondence.* None claimed. -/
 theorem needs_finite_arrangements :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
       FixedForce T w force ∧ ¬ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
@@ -418,7 +443,14 @@ whole conclusion holds.
 *How it matches.* A conserved quantity with infinitely many arrangements at its level, and an
 exact return: the situation of a harmonic oscillator, whose fixed energy allows a continuum of
 positions and momenta and which returns exactly once a period. Nietzsche's route to recurrence
-runs through finitely many possible arrangements; it is not the only route. -/
+runs through finitely many possible arrangements; it is not the only route.
+
+*What it shows.* Finitely many arrangements is sufficient for the conclusion, given the other
+premises, not necessary.
+*What it does not show.* That Nietzsche's premise 2 is idle: it is the route his argument takes.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Isolates P2 (direct textual statement).
+*Physical correspondence.* None claimed. -/
 theorem recurrence_without_finite_arrangements :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
       FixedForce T w force ∧ ¬ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
@@ -440,7 +472,15 @@ private theorem finite_states_premises {S : Type*} [Finite S] (T : Set ℤ) (w :
 
 /-- **Without an infinite past.** Time starts at `0` in state `false`, and the rule sends every
 state to `true`. The first moment is a preamble that never returns, and the world then runs down
-to rest. Every part of the conclusion fails. -/
+to rest. Every part of the conclusion fails.
+
+*What it shows.* Premise 3 (infinite past) is needed for part of the conclusion: without it, no
+great year, no returns, and the world comes to rest.
+*What it does not show.* That Nietzsche's world lacks infinite past, or how the premise should be
+read.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Isolates P3, whose status is in `docs/Premises.md`.
+*Physical correspondence.* None claimed. -/
 theorem needs_infinite_past :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ ¬ InfinitePast T ∧ InfiniteFuture T ∧
@@ -464,7 +504,15 @@ theorem needs_infinite_past :
 
 /-- **Without an infinite future.** Time stops at `0`. The world has alternated between two
 states forever, so it has a great year of two ticks and never rests. But a moment near the end
-has no time left in which to return. -/
+has no time left in which to return.
+
+*What it shows.* Premise 4 (infinite future) is needed for part of the conclusion: without it, a
+great year and a world never at rest, but the returns stop.
+*What it does not show.* That Nietzsche's world lacks infinite future, or how the premise should be
+read.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Isolates P4, whose status is in `docs/Premises.md`.
+*Physical correspondence.* None claimed. -/
 theorem needs_infinite_future :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ ¬ InfiniteFuture T ∧
@@ -488,7 +536,15 @@ theorem needs_infinite_future :
 /-- **Without an autonomous law.** The world is always `false`, except for a single flash of
 `true` at moment `0`, which no rule of the state explains. The flash never returns. Called
 `needs_determinism` before version 0.7.0; `needs_autonomy` is the stronger countermodel, which
-changes at every step. -/
+changes at every step.
+
+*What it shows.* Premise 5 (autonomous law) is needed for part of the conclusion: without it, no
+great year, no returns, and the world comes to rest.
+*What it does not show.* That Nietzsche's world lacks autonomous law, or how the premise should be
+read.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Isolates P5, whose status is in `docs/Premises.md`.
+*Physical correspondence.* None claimed. -/
 theorem needs_autonomous_law :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
@@ -513,7 +569,15 @@ theorem needs_autonomous_law :
 
 /-- **Without "not yet at rest".** A world frozen in one state forever satisfies the other five
 premises. Every moment does "return", but only because nothing ever happens. This premise is what
-makes the recurrence a genuine cycle. -/
+makes the recurrence a genuine cycle.
+
+*What it shows.* Premise 6 (not yet at rest) is needed for part of the conclusion: without it, a
+great year and returns forever, but the world is at rest.
+*What it does not show.* That Nietzsche's world lacks not yet at rest, or how the premise should be
+read.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Isolates P6, whose status is in `docs/Premises.md`.
+*Physical correspondence.* None claimed. -/
 theorem needs_still_moving :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
@@ -574,7 +638,14 @@ private theorem count_to_zero_premises :
 
 /-- **Without fixed force, the world may come to rest.** Count up to `0` and stop, with each
 state's force equal to the state itself. Each amount of force has one arrangement, the other
-four premises hold, and yet the world rests from `0` on. -/
+four premises hold, and yet the world rests from `0` on.
+
+*What it shows.* Never at rest needs P1 (fixed force).
+*What it does not show.* Anything about which premise Nietzsche relies on for restlessness in the
+text.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Isolates P1.
+*Physical correspondence.* None claimed. -/
 theorem rest_without_fixed_force :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
       ¬ FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
@@ -593,7 +664,14 @@ theorem rest_without_fixed_force :
 
 /-- **Without finitely many arrangements, the world may come to rest.** The same counting world,
 now with no force at all in any state: force is fixed, but the amount `0` has infinitely many
-arrangements. -/
+arrangements.
+
+*What it shows.* Never at rest needs P2 (finitely many arrangements).
+*What it does not show.* Anything about which premise Nietzsche relies on for restlessness in the
+text.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Isolates P2.
+*Physical correspondence.* None claimed. -/
 theorem rest_without_finite_arrangements :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
       FixedForce T w force ∧ ¬ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
@@ -605,7 +683,15 @@ theorem rest_without_finite_arrangements :
 
 /-- **Without "not yet at rest", the returns still follow.** If the world is still moving, this is
 `nietzsche_argument`. If it is not, it never changes, so every moment returns at once. Only "never
-at rest" is lost (`needs_still_moving`). -/
+at rest" is lost (`needs_still_moving`).
+
+*What it shows.* The great year and the returns do not need P6 (not yet at rest).
+*What it does not show.* That the world never rests: that needs P6 (`needs_still_moving`).
+*Hypotheses.* P1 (fixed force), P2 (finitely many arrangements), P3 (infinite past), P4 (infinite
+future), P5 (autonomous law).
+*Textual status.* 11[245] reasons to the returns from the present state; this shows the returns hold
+without its premise about equilibrium.
+*Physical correspondence.* None claimed. -/
 theorem returns_without_still_moving {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (h_future : InfiniteFuture T) (h_det : AutonomousLaw T w) :
@@ -736,7 +822,14 @@ future nor "not yet at rest" is assumed. Some state recurs ever further back in 
 
 *Where it is narrower.* If time stops at a last moment, the last moments of the great year look
 backwards: they repeat earlier moments rather than later ones (`returns_backward_forever`). With
-no moments at all (`T = ∅`) the statement holds trivially. -/
+no moments at all (`T = ∅`) the statement holds trivially.
+
+*What it shows.* The great year needs only four premises: not the infinite future.
+*What it does not show.* That the returns go on for ever: that needs P4 (`needs_infinite_future`).
+*Hypotheses.* P1 (fixed force), P2 (finitely many arrangements), P3 (infinite past), P5 (autonomous
+law).
+*Textual status.* The shape of 11[245] and 36[15], which reason backwards from the present.
+*Physical correspondence.* None claimed. -/
 theorem great_year_without_infinite_future {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (h_det : AutonomousLaw T w) : GreatYear T w :=
@@ -755,7 +848,14 @@ moment shows it, and the world never changed at all. This is Nietzsche's thought
 the world been able to stand still for one moment, all becoming would long since have ended.
 
 *Where it is narrower.* "At rest" means no change from one moment to the next (`NeverAtRest`),
-not physical equilibrium. -/
+not physical equilibrium.
+
+*What it shows.* Restlessness needs no infinite future.
+*What it does not show.* That the world goes on for ever.
+*Hypotheses.* P1 (fixed force), P2 (finitely many arrangements), P3 (infinite past), P5 (autonomous
+law), P6 (not yet at rest).
+*Textual status.* As for `great_year_without_infinite_future`.
+*Physical correspondence.* None claimed. -/
 theorem never_at_rest_without_infinite_future {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (h_det : AutonomousLaw T w) (h_moving : StillMoving T w) :
@@ -791,7 +891,15 @@ theorem never_at_rest_without_infinite_future {T : Set ℤ} {w : ℤ → S} {for
 
 /-- **With an infinite past, a great year also runs backwards.** Every moment, including the last
 ones if time stops, repeats at moments as early as you like. This is the "forwards and backwards"
-of 11[245]. -/
+of 11[245].
+
+*What it shows.* With an infinite past, a great year also runs backwards.
+*What it does not show.* That the law runs backwards: the past returns come from the period, not
+from reversibility.
+*Hypotheses.* P3 (infinite past); a great year (proved consequence of the premises).
+*Textual status.* 11[245]: "unzählige Male, vorwärts — und rückwärts" (countless times, forwards and
+backwards): direct textual statement.
+*Physical correspondence.* None claimed. -/
 theorem returns_backward_forever {T : Set ℤ} {w : ℤ → S} (h_past : InfinitePast T)
     (h_gy : GreatYear T w) : ∀ t ∈ T, ∀ N : ℤ, ∃ t' ∈ T, t' < N ∧ w t' = w t := by
   obtain ⟨p, hp, hgy⟩ := h_gy
@@ -890,7 +998,16 @@ is `great_year_of_finite_states`; the other, which needs only the infinite past,
 
 *Where it is narrower.* It concerns the great year. For weaker kinds of return the equivalence
 fails: with an infinite past, an endless run of new states can lead into a loop, so some states
-return while infinitely many occur. -/
+return while infinitely many occur.
+
+*What it shows.* Given an infinite past and an autonomous law, the great year and finitely many
+actual states are the same thing.
+*What it does not show.* That finitely many *possible* or *admissible* states are needed: they are
+sufficient, not necessary (`recurrence_without_finite_arrangements`).
+*Hypotheses.* P3 (infinite past), P5 (autonomous law).
+*Textual status.* 11[245] puts recurrence and a determinate number of states in one phrase: "in der
+Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände".
+*Physical correspondence.* None claimed. -/
 theorem great_year_iff_finite_states {T : Set ℤ} {w : ℤ → S} (h_past : InfinitePast T)
     (h_det : AutonomousLaw T w) : GreatYear T w ↔ (w '' T).Finite :=
   ⟨finite_states_of_great_year h_past, great_year_of_finite_states h_past h_det⟩
@@ -899,7 +1016,13 @@ theorem great_year_iff_finite_states {T : Set ℤ} {w : ℤ → S} (h_past : Inf
 both directions and the world takes only two states: it is `true` at moment `0` and `false` at
 every other moment. No law produces this history, since `false` is followed once by `true` and
 otherwise by `false`, and no period brings moment `0` back. So `great_year_iff_finite_states`
-needs its law. -/
+needs its law.
+
+*What it shows.* `great_year_iff_finite_states` needs P5 (autonomous law).
+*What it does not show.* Anything about laws that depend on time; see `needs_autonomy`.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Isolates P5.
+*Physical correspondence.* None claimed. -/
 theorem finite_states_need_law :
     ∃ (T : Set ℤ) (w : ℤ → Bool), InfinitePast T ∧ ¬ AutonomousLaw T w ∧ (w '' T).Finite ∧
       ¬ GreatYear T w := by
@@ -916,7 +1039,13 @@ theorem finite_states_need_law :
 /-- **Without an infinite past, finitely many states need not give a great year.** Time starts at
 moment `0` in state `0`; the law then moves the world to state `1`, where it stays. Two states
 and a law, but the opening moment never comes back. So `great_year_iff_finite_states` needs its
-infinite past. -/
+infinite past.
+
+*What it shows.* `great_year_iff_finite_states` needs P3 (infinite past).
+*What it does not show.* Anything about how long the past is in clock time.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Isolates P3.
+*Physical correspondence.* None claimed. -/
 theorem finite_states_need_infinite_past :
     ∃ (T : Set ℤ) (w : ℤ → ℤ), ¬ InfinitePast T ∧ AutonomousLaw T w ∧ (w '' T).Finite ∧
       ¬ GreatYear T w := by
@@ -960,23 +1089,36 @@ forces the world's own amount of force to have finitely many arrangements, all v
 cycle. (To show that every possible arrangement *occurs*, without the "infinitely often", even the
 fixed quantity of force is not needed: `every_possible_state_occurs`.) So this
 shows only that *some* extra premise suffices. Which is the weakest one, and whether anything in
-Nietzsche's text supplies it, is left open here. -/
+Nietzsche's text supplies it, is left open here. No 1881 passage states it. In 1888, 14[188]
+says that between each combination and its next return "alle überhaupt noch möglichen
+Combinationen abgelaufen sein müßten" (all combinations still possible must have run through),
+as a consequence rather than a premise: later evidence, which does not settle the 1881 argument
+(`docs/TextualFoundations.md`). -/
 
 /-- **Every possible state occurs.** Each arrangement of the world's amount of force is, at some
 moment, the actual state of the world. -/
 def EveryPossibleStateOccurs (T : Set ℤ) (w : ℤ → S) (force : S → ℝ) : Prop :=
   ∀ s, (∃ t ∈ T, force (w t) = force s) → ∃ t ∈ T, w t = s
 
-/-- **An extra premise, not Nietzsche's.** The world obeys a law `f` (so this includes
-determinism) that leads from every arrangement to every other arrangement of the same amount of
-force. -/
+/-- **An extra premise, not one of Nietzsche's six.** The world obeys a law `f` (so this includes
+an autonomous law) that leads from every arrangement to every other arrangement of the same amount
+of force. On 14[188], see the note above. -/
 def LawConnectsAllStates (T : Set ℤ) (w : ℤ → S) (force : S → ℝ) : Prop :=
   ∃ f : S → S, (∀ t ∈ T, t + 1 ∈ T → w (t + 1) = f (w t)) ∧
     ∀ s s', force s = force s' → ∃ n : ℕ, f^[n] s = s'
 
 /-- **The stronger claim does not follow.** All six premises hold in a three-state world that
 alternates between two states forever. The third arrangement is possible, holds the same force,
-and never occurs. -/
+and never occurs.
+
+*What it shows.* The premises do not imply that every possible state occurs.
+*What it does not show.* That Nietzsche claimed they do without qualification: his notes differ.
+*Hypotheses.* None; a countermodel.
+*Textual status.* Contested within notebook 11. 11[202]: "alle möglichen Entwicklungen müssen schon
+dagewesen sein" (all possible developments must already have been here). 11[245]: "folglich ist die
+Zahl der Möglichkeiten größer als die der Wirklichkeiten" (the number of possibilities is greater
+than that of actualities).
+*Physical correspondence.* None claimed. -/
 theorem possible_states_need_not_occur :
     ∃ (T : Set ℤ) (w : ℤ → Fin 3) (force : Fin 3 → ℝ),
       FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
@@ -1045,7 +1187,17 @@ infinitely often.
 *How the proof goes.* The state after `t₀` has the same force as the state at `t₀`, so the law
 leads back from it to the state at `t₀`: the history from `t₀` on is a loop. The law also leads
 from the state at `t₀` to any arrangement `s` of the same force. Go round the loop often enough to
-pass the time `N`, then on to `s`. -/
+pass the time `N`, then on to `s`.
+
+*What it shows.* Some extra premise makes every possible state recur.
+*What it does not show.* That it is the weakest such premise, or that it is Nietzsche's.
+*Hypotheses.* P1 (fixed force), P4 (infinite future); `LawConnectsAllStates`, a law leading from
+every arrangement to every other (formal assumption, not stated in 1881).
+*Textual status.* No 1881 passage states `LawConnectsAllStates`. Later evidence: 14[188] (1888) says
+that between each combination and its next return "alle überhaupt noch möglichen Combinationen
+abgelaufen sein müßten" (all combinations still possible must have run through), presenting it as a
+consequence, not a premise.
+*Physical correspondence.* None claimed. -/
 theorem every_possible_state_recurs {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_force : FixedForce T w force) (h_future : InfiniteFuture T)
     (h_law : LawConnectsAllStates T w force) :
@@ -1069,7 +1221,13 @@ theorem every_possible_state_recurs {T : Set ℤ} {w : ℤ → S} {force : S →
   rw [(hrun _).2, iterate_add_apply, iterate_mul, iterate_fixed hloop, hn]
 
 /-- **Every possible arrangement occurs**, given the law and an infinite future alone: follow the
-law from any moment to the arrangement wanted. -/
+law from any moment to the arrangement wanted.
+
+*What it shows.* With that extra law and an infinite future alone, every possible state occurs.
+*What it does not show.* That it recurs: that needs P1 as well (`every_possible_state_recurs`).
+*Hypotheses.* P4 (infinite future); `LawConnectsAllStates` (formal assumption).
+*Textual status.* As for `every_possible_state_recurs`.
+*Physical correspondence.* None claimed. -/
 theorem every_possible_state_occurs {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
     (h_future : InfiniteFuture T) (h_law : LawConnectsAllStates T w force) :
     EveryPossibleStateOccurs T w force := by

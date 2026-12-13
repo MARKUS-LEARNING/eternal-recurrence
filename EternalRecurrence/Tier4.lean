@@ -303,7 +303,18 @@ probability 1", and `∃ᶠ n in atTop` means "for infinitely many times `n`". T
 histories does not depend on the state `j`. The starting state may be random or fixed.
 
 *Where it is narrower.* Single states recur, but the *order* of events need not, so history
-need not be periodic. It can be: `swap_chain_periodic` gives an irreducible chain that is. -/
+need not be periodic. It can be: `swap_chain_periodic` gives an irreducible chain that is.
+
+*What it shows.* Recurrence survives replacing necessity by chance, in a finite world.
+*What it does not show.* Exact periodic recurrence: the returns come at random times. That Nietzsche
+allowed chance: FW §109 says "Es giebt nur Nothwendigkeiten".
+*Hypotheses.* A finite world run by chance: a Markov chain with an irreducible table of odds (formal
+assumption, not Nietzsche's).
+*Textual status.* None: a different question from Nietzsche's. 11[245] argues that, given an
+enormous number of cases, "ist die zufällige Erreichung des gleichen Wurfs wahrscheinlicher als die
+absolute Nie-Gleichheit" (the chance attainment of the same throw is more probable than absolute
+never-sameness); this theorem is a modern counterpart, not a formalization of that remark.
+*Physical correspondence.* None claimed. -/
 theorem markov_recurrence (hP : P ∈ Matrix.rowStochastic ℝ S) (hirr : P.IsIrreducible)
     (hX : IsMarkovChain P X μ) :
     ∀ᵐ ω ∂μ, ∀ j, ∃ᶠ n in atTop, X n ω = j := by
@@ -359,7 +370,13 @@ theorem swapTable_isIrreducible : swapTable.IsIrreducible := by
 
 /-- **An irreducible chain with a perfectly periodic history.** Every chain that follows
 `swapTable` repeats with period `2`, with probability `1`. So `markov_recurrence` cannot promise
-that history is aperiodic. -/
+that history is aperiodic.
+
+*What it shows.* Chance does not rule out an exact loop.
+*What it does not show.* That chance makes loops likely.
+*Hypotheses.* The swap table (formal assumption).
+*Textual status.* None.
+*Physical correspondence.* None claimed. -/
 theorem swap_chain_periodic {X : ℕ → Ω → Fin 2} (hX : IsMarkovChain swapTable X μ) :
     ∀ᵐ ω ∂μ, ∀ n, X (n + 2) ω = X n ω := by
   have hmove : ∀ m, ∀ᵐ ω ∂μ, X (m + 1) ω ≠ X m ω := by
@@ -394,7 +411,13 @@ theorem isProbabilityMeasure_rowMeasure (hP : P ∈ Matrix.rowStochastic ℝ S) 
     Matrix.sum_row_of_mem_rowStochastic hP i, ENNReal.ofReal_one]
 
 /-- **Every table of odds is realised by an actual random world**, started in any state `i₀`.
-Without this, `markov_recurrence` could in principle be a statement about nothing. -/
+Without this, `markov_recurrence` could in principle be a statement about nothing.
+
+*What it shows.* The hypotheses of `markov_recurrence` can be met.
+*What it does not show.* Anything about the world.
+*Hypotheses.* A table of odds and a starting state.
+*Textual status.* None.
+*Physical correspondence.* None claimed. -/
 theorem markov_chain_exists (hP : P ∈ Matrix.rowStochastic ℝ S) (i₀ : S) :
     ∃ (μ : Measure (ℕ → S)) (_ : IsProbabilityMeasure μ),
       IsMarkovChain P (fun n ω => ω n) μ ∧ ∀ᵐ ω ∂μ, ω 0 = i₀ := by

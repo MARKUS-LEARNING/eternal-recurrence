@@ -44,7 +44,14 @@ theorem sqrt_two_is_irrational : Irrational (√2) := irrational_sqrt_two
 
 Stated for a general `n` on purpose: for `n = 2` alone both sides are simply true, and an
 equivalence between two true statements says nothing. Here both sides can fail together, for
-example at `n = 4`. -/
+example at `n = 4`.
+
+*What it shows.* The arithmetic behind the wheels that never realign.
+*What it does not show.* Anything about the world.
+*Hypotheses.* A natural number `n`.
+*Textual status.* None: a different question from Nietzsche's. Georg Simmel's objection (1907), not
+a passage of Nietzsche's.
+*Physical correspondence.* None claimed. -/
 theorem irrational_sqrt_iff_no_square_ratio (n : ℕ) :
     Irrational (√(n : ℝ)) ↔ ¬ ∃ t k : ℕ, 0 < t ∧ k * k = n * (t * t) := by
   rw [Irrational, not_iff_not]
@@ -96,7 +103,15 @@ theorem on_mark_iff (x : ℝ) : (x : UnitAddCircle) = 0 ↔ ∃ k : ℤ, (k : �
 again points in a direction it has pointed in before.
 
 *How the statement matches.* For every start `x` and every `n > 0`, the position after `n` ticks
-differs from `x`. Since `x` is arbitrary, this covers repeats between any two moments. -/
+differs from `x`. Since `x` is arbitrary, this covers repeats between any two moments.
+
+*What it shows.* A world with a continuum of states and an irrational motion never returns exactly.
+*What it does not show.* That such a world is Nietzsche's: it has infinitely many states, which
+premise 2 excludes.
+*Hypotheses.* A wheel turning by an irrational step (formal assumption).
+*Textual status.* None: a different question from Nietzsche's. Georg Simmel's objection (1907), not
+a passage of Nietzsche's.
+*Physical correspondence.* None claimed. -/
 theorem irrational_wheel_never_returns {a : ℝ} (ha : Irrational a) (x : UnitAddCircle)
     {n : ℕ} (hn : 0 < n) : (rotate a)^[n] x ≠ x := by
   rw [rotate_iterate, Ne, add_eq_left, ← AddCircle.coe_nsmul, on_mark_iff]
@@ -105,7 +120,14 @@ theorem irrational_wheel_never_returns {a : ℝ} (ha : Irrational a) (x : UnitAd
   rw [hk, nsmul_eq_mul]
 
 /-- **A rational wheel returns on schedule.** If each tick turns the wheel by `p / q` of a
-circle, it is exactly back after `q` ticks, from any starting position. -/
+circle, it is exactly back after `q` ticks, from any starting position.
+
+*What it shows.* Rational motion returns exactly.
+*What it does not show.* Anything about irrational motion.
+*Hypotheses.* A wheel turning by `p/q` (formal assumption).
+*Textual status.* None: a different question from Nietzsche's. Georg Simmel's objection (1907), not
+a passage of Nietzsche's.
+*Physical correspondence.* None claimed. -/
 theorem rational_wheel_returns (p : ℤ) {q : ℕ} (hq : 0 < q) (x : UnitAddCircle) :
     (rotate ((p / q : ℝ) : UnitAddCircle))^[q] x = x := by
   rw [rotate_iterate, add_eq_left, ← AddCircle.coe_nsmul, on_mark_iff]
@@ -132,7 +154,14 @@ theorem wheel_returns_iff_rational (a : ℝ) (x : UnitAddCircle) :
 def wheel (v t : ℝ) : UnitAddCircle := ((t * v : ℝ) : UnitAddCircle)
 
 /-- **Two wheels at an irrational speed ratio never realign**, in continuous time: no real
-moment `t ≠ 0`, before or after the start, has both on their marks. -/
+moment `t ≠ 0`, before or after the start, has both on their marks.
+
+*What it shows.* Simmel's point: such wheels never come back together.
+*What it does not show.* That Nietzsche's world contains such wheels.
+*Hypotheses.* Two wheels at an irrational speed ratio (formal assumption).
+*Textual status.* None: a different question from Nietzsche's. Georg Simmel's objection (1907), not
+a passage of Nietzsche's.
+*Physical correspondence.* None claimed. -/
 theorem wheels_never_realign {u v : ℝ} (h : Irrational (v / u)) {t : ℝ}
     (ht : t ≠ 0) : ¬ (wheel u t = 0 ∧ wheel v t = 0) := by
   rintro ⟨h1, h2⟩
@@ -143,7 +172,14 @@ theorem wheels_never_realign {u v : ℝ} (h : Irrational (v / u)) {t : ℝ}
   rw [hj, hk, mul_div_mul_left _ _ ht]
 
 /-- **Two wheels at an irrational speed ratio never show the same configuration twice**: at two
-different real times, at least one wheel points in a different direction. -/
+different real times, at least one wheel points in a different direction.
+
+*What it shows.* No configuration of the pair ever recurs.
+*What it does not show.* That they do not nearly recur: they do (`wheels_return_approximately`).
+*Hypotheses.* Two wheels at an irrational speed ratio (formal assumption).
+*Textual status.* None: a different question from Nietzsche's. Georg Simmel's objection (1907), not
+a passage of Nietzsche's.
+*Physical correspondence.* None claimed. -/
 theorem wheels_never_repeat {u v : ℝ} (h : Irrational (v / u)) {t₁ t₂ : ℝ} (ht : t₁ ≠ t₂) :
     ¬ (wheel u t₁ = wheel u t₂ ∧ wheel v t₁ = wheel v t₂) := by
   rintro ⟨h1, h2⟩
@@ -154,7 +190,14 @@ theorem wheels_never_repeat {u v : ℝ} (h : Irrational (v / u)) {t₁ t₂ : �
   · rw [shift, h1, sub_self]
   · rw [shift, h2, sub_self]
 
-/-- Tier 0's two wheels, speeds `1` and `√2`, now for every real time `t ≠ 0`. -/
+/-- Tier 0's two wheels, speeds `1` and `√2`, now for every real time `t ≠ 0`.
+
+*What it shows.* The case of the speed ratio √2.
+*What it does not show.* Anything beyond that case.
+*Hypotheses.* None.
+*Textual status.* None: a different question from Nietzsche's. Georg Simmel's objection (1907), not
+a passage of Nietzsche's.
+*Physical correspondence.* None claimed. -/
 theorem sqrt_two_wheels_never_realign {t : ℝ} (ht : t ≠ 0) :
     ¬ (wheel 1 t = 0 ∧ wheel (√2) t = 0) :=
   wheels_never_realign (by simpa using irrational_sqrt_two) ht
@@ -162,7 +205,14 @@ theorem sqrt_two_wheels_never_realign {t : ℝ} (ht : t ≠ 0) :
 /-- **Simmel's own machine never realigns.** Three wheels at speeds `1`, `2` and `1/π`, as in
 Simmel's footnote (*Schopenhauer und Nietzsche*, 1907, pp. 250–251). Simmel checks only the
 moments when the first wheel has made whole turns; this covers every moment. The first and third
-wheels alone already prevent a return. -/
+wheels alone already prevent a return.
+
+*What it shows.* Simmel's own example.
+*What it does not show.* That it refutes Nietzsche's argument, whose premise 2 excludes it.
+*Hypotheses.* None.
+*Textual status.* None: a different question from Nietzsche's. Georg Simmel's objection (1907), not
+a passage of Nietzsche's.
+*Physical correspondence.* None claimed. -/
 theorem three_wheels_never_realign {t : ℝ} (ht : t ≠ 0) :
     ¬ (wheel 1 t = 0 ∧ wheel 2 t = 0 ∧ wheel (1 / Real.pi) t = 0) := fun ⟨h1, _, h3⟩ =>
   wheels_never_realign (by simp [irrational_pi]) ht ⟨h1, h3⟩
@@ -178,7 +228,14 @@ position on the circle, its starting point included.
 wheel's position at some tick `n = 0, 1, 2, …`. Only forward time is used.
 
 *Source.* Mathlib proves density for `n` ranging over all integers, and that in a compact group
-forward multiples have the same closure as two-sided ones. This theorem joins the two. -/
+forward multiples have the same closure as two-sided ones. This theorem joins the two.
+
+*What it shows.* Never exactly, but arbitrarily close.
+*What it does not show.* Exact return.
+*Hypotheses.* An irrational step (formal assumption).
+*Textual status.* None: a different question from Nietzsche's. Georg Simmel's objection (1907), not
+a passage of Nietzsche's.
+*Physical correspondence.* None claimed. -/
 theorem irrational_wheel_dense {a : ℝ} (ha : Irrational a) (x : UnitAddCircle) :
     DenseRange (fun n : ℕ => (rotate a)^[n] x) := by
   have hz : DenseRange (· • (a : UnitAddCircle) : ℤ → UnitAddCircle) :=
