@@ -36,4 +36,4 @@ The Lean proof takes a shortcut. The evolution operators of a finite-dimensional
 
 ## How long would it take?
 
-The theorem gives no time limit. As a rule of thumb, `n` unrelated wheels return to within `ε` of a turn after something like `(1/ε)ⁿ` ticks. For everyday objects `n` is astronomically large, so the return is certain in the mathematics and unobservable in practice.
+The theorem gives no time limit, but an older one does. Dirichlet's simultaneous approximation theorem says that for any `n` wheels and any whole number `M ≥ 1`, some tick `q` with `1 ≤ q ≤ Mⁿ` puts every wheel within `1/M` of a turn of its mark. It is a pigeonhole argument, like Tier 0's. So a return to within `ε` is guaranteed within about `(1/ε)ⁿ` ticks. That is an upper bound, not a prediction. For everyday objects `n` is astronomically large, so the return is certain in the mathematics and far beyond observation. (Not yet formalized here.)

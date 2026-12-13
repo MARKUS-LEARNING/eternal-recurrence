@@ -59,9 +59,9 @@ namespace EternalRecurrence
 #guard_msgs in
 #print axioms Argument.countless_times
 
-/-- info: 'EternalRecurrence.Argument.needs_finite_force' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'EternalRecurrence.Argument.needs_fixed_force' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Argument.needs_finite_force
+#print axioms Argument.needs_fixed_force
 
 /-- info: 'EternalRecurrence.Argument.needs_finite_arrangements' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -82,6 +82,18 @@ namespace EternalRecurrence
 /-- info: 'EternalRecurrence.Argument.needs_still_moving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Argument.needs_still_moving
+
+/-- info: 'EternalRecurrence.Argument.possible_states_need_not_occur' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.possible_states_need_not_occur
+
+/-- info: 'EternalRecurrence.Argument.every_possible_state_recurs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.every_possible_state_recurs
+
+/-- info: 'EternalRecurrence.Argument.every_possible_state_occurs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Argument.every_possible_state_occurs
 
 /-! ## Tier2 -/
 
@@ -105,6 +117,10 @@ namespace EternalRecurrence
 #guard_msgs in
 #print axioms wheels_never_realign
 
+/-- info: 'EternalRecurrence.wheels_never_repeat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms wheels_never_repeat
+
 /-- info: 'EternalRecurrence.three_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms three_wheels_never_realign
@@ -118,6 +134,10 @@ namespace EternalRecurrence
 /-- info: 'EternalRecurrence.poincare_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms poincare_recurrence
+
+/-- info: 'EternalRecurrence.poincare_recurrence_nhds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms poincare_recurrence_nhds
 
 /-- info: 'EternalRecurrence.wheels_return_approximately' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -140,6 +160,10 @@ namespace EternalRecurrence
 /-- info: 'EternalRecurrence.markov_chain_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms markov_chain_exists
+
+/-- info: 'EternalRecurrence.swap_chain_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms swap_chain_periodic
 
 /-! ## Tier5 -/
 

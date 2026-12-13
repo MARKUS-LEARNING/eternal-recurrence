@@ -10,7 +10,7 @@ import EternalRecurrence.Tier0
 
 Georg Simmel (1907) answered Nietzsche with a machine: wheels on one axle, turning at speeds
 whose ratio is irrational. Even this tiny, deterministic, perfectly regular world never shows
-the same configuration twice. What it lacks is finitely many states: a wheel can point in
+the same configuration twice (`wheels_never_repeat`). What it lacks is finitely many states: a wheel can point in
 infinitely many directions.
 
 A wheel's position is a point of `UnitAddCircle`, the real line wrapped around so that `0` and
@@ -135,6 +135,18 @@ theorem wheels_never_realign {u v : ℝ} (h : Irrational (v / u)) {t : ℝ}
   refine h ⟨(k : ℚ) / j, ?_⟩
   push_cast
   rw [hj, hk, mul_div_mul_left _ _ ht]
+
+/-- **Two wheels at an irrational speed ratio never show the same configuration twice**: at two
+different real times, at least one wheel points in a different direction. -/
+theorem wheels_never_repeat {u v : ℝ} (h : Irrational (v / u)) {t₁ t₂ : ℝ} (ht : t₁ ≠ t₂) :
+    ¬ (wheel u t₁ = wheel u t₂ ∧ wheel v t₁ = wheel v t₂) := by
+  rintro ⟨h1, h2⟩
+  have shift : ∀ w, wheel w (t₁ - t₂) = wheel w t₁ - wheel w t₂ := by
+    intro w
+    simp only [wheel, sub_mul, AddCircle.coe_sub]
+  refine wheels_never_realign h (sub_ne_zero.2 ht) ⟨?_, ?_⟩
+  · rw [shift, h1, sub_self]
+  · rw [shift, h2, sub_self]
 
 /-- Tier 0's two wheels, speeds `1` and `√2`, now for every real time `t ≠ 0`. -/
 theorem sqrt_two_wheels_never_realign {t : ℝ} (ht : t ≠ 0) :
