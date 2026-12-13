@@ -66,7 +66,7 @@ So the clock theorem does not show that laws depending on time need infinitely m
 | Admissible at the world's force (`Admissible`, premise 2) | formal assumption | sufficient for the conclusion with the other premises; not necessary (`recurrence_without_finite_arrangements`) |
 | Actual (`Actual`) | derived (`actual_subset_admissible`) | necessary and sufficient for a great year, under the hypotheses of `great_year_iff_finite_states`: an autonomous law and an infinite past |
 
-Conservation does not imply finitely many admissible states (`needs_finite_arrangements`), and infinitely many admissible states do not imply non-recurrence (`recurrence_without_finite_arrangements`).
+Conservation does not imply finitely many admissible states (`needs_finite_arrangements`), and infinitely many admissible states do not imply non-recurrence (`recurrence_without_finite_arrangements`). The second has a physical instance: a mass on a spring conserves its energy, has infinitely many states of each energy, and still returns exactly (`Oscillator.lean`, a comparison, not part of the notebook argument).
 
 ## The conclusion
 

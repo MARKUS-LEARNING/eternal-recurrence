@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **The harmonic oscillator.** New comparison module `Oscillator.lean`, the physical counterpart of `recurrence_without_finite_arrangements`. A unit mass on a spring, with its motion written out, since Mathlib has no Hamiltonian flows.
+  - `flow_solves`, `energy_flow`, `flow_add`, `flow_periodic`, `flow_clock_periodic`: the motion solves Newton's equation, conserves energy, obeys an autonomous law, and returns exactly in clock time.
+  - `energy_level_infinite`, `orbit_infinite`: infinitely many states of each positive energy, passed through continuously (the second uses `finite_world_cannot_flow`).
+  - `sampled_great_year_of_rational`, `sampled_no_great_year_of_irrational`: observed at ticks, a great year with finitely many actual states if the tick is a rational fraction of the period, and neither if it is irrational.
+  - `oscillator_recurrence_without_finite_arrangements`: observed at half-turns, every premise but finitely many arrangements, and the whole conclusion.
+  - Not a claim about Nietzsche's world: one degree of freedom, a comparison, and no replacement for his premise 2.
+
 - **PR E: claim status and textual foundations.**
   - One claim-status vocabulary throughout `docs/` and the docstrings: direct textual statement, textual inference, formal assumption, proved consequence, physical correspondence, open problem. `docs/Premises.md` moves from "Interpretive" and "Proved" to it.
   - New `docs/ClaimRegister.md`: every headline theorem (60 rows) with each hypothesis and its status, the conclusion, and any physical correspondence (default none).

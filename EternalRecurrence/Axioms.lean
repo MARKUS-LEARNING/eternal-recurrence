@@ -13,6 +13,7 @@ import EternalRecurrence.Tier4
 import EternalRecurrence.Tier5
 import EternalRecurrence.ContinuousTime
 import EternalRecurrence.Equilibrium
+import EternalRecurrence.Oscillator
 
 /-!
 # What every proof rests on
@@ -400,5 +401,52 @@ use only Lean's three standard axioms. -/
  Quot.sound] -/
 #guard_msgs in
 #print axioms Argument.recurrence_without_finite_arrangements
+
+
+/-! ## Oscillator -/
+
+/-- info: 'EternalRecurrence.Oscillator.flow_solves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Oscillator.flow_solves
+
+/-- info: 'EternalRecurrence.Oscillator.energy_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Oscillator.energy_flow
+
+/-- info: 'EternalRecurrence.Oscillator.flow_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Oscillator.flow_add
+
+/-- info: 'EternalRecurrence.Oscillator.flow_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Oscillator.flow_periodic
+
+/-- info: 'EternalRecurrence.Oscillator.flow_clock_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Oscillator.flow_clock_periodic
+
+/-- info: 'EternalRecurrence.Oscillator.energy_level_infinite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Oscillator.energy_level_infinite
+
+/-- info: 'EternalRecurrence.Oscillator.orbit_infinite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Oscillator.orbit_infinite
+
+/-- info: 'EternalRecurrence.Oscillator.sampled_great_year_of_rational' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Oscillator.sampled_great_year_of_rational
+
+/-- info: 'EternalRecurrence.Oscillator.sampled_no_great_year_of_irrational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Oscillator.sampled_no_great_year_of_irrational
+
+/-- info: 'EternalRecurrence.Oscillator.oscillator_recurrence_without_finite_arrangements' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Oscillator.oscillator_recurrence_without_finite_arrangements
 
 end EternalRecurrence
