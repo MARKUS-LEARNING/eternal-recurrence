@@ -159,9 +159,10 @@ theorem sqrt_two_wheels_never_realign {t : ℝ} (ht : t ≠ 0) :
     ¬ (wheel 1 t = 0 ∧ wheel (√2) t = 0) :=
   wheels_never_realign (by simpa using irrational_sqrt_two) ht
 
-/-- **Simmel's own machine never realigns.** Three wheels at speeds `1`, `2` and `1/π`, as
-Walter Kaufmann (*Nietzsche*, 1974) reports Simmel's example. The first and third wheels alone
-already prevent a return. -/
+/-- **Simmel's own machine never realigns.** Three wheels at speeds `1`, `2` and `1/π`, as in
+Simmel's footnote (*Schopenhauer und Nietzsche*, 1907, pp. 250–251). Simmel checks only the
+moments when the first wheel has made whole turns; this covers every moment. The first and third
+wheels alone already prevent a return. -/
 theorem three_wheels_never_realign {t : ℝ} (ht : t ≠ 0) :
     ¬ (wheel 1 t = 0 ∧ wheel 2 t = 0 ∧ wheel (1 / Real.pi) t = 0) := fun ⟨h1, _, h3⟩ =>
   wheels_never_realign (by simp [irrational_pi]) ht ⟨h1, h3⟩

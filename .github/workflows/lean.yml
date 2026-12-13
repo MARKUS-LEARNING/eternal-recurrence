@@ -26,7 +26,11 @@ jobs:
       # elaborator that produced it.
       - name: Independent check with leanchecker
         run: |
-          for m in EternalRecurrence EternalRecurrence.Tier0 EternalRecurrence.Tier1 \
+          # One module at a time. Given the root module `EternalRecurrence`, leanchecker also
+          # matches every submodule and replays them all at once, each with its own copy of
+          # Mathlib, which runs out of memory. The root file only imports, so it has nothing to
+          # replay of its own.
+          for m in EternalRecurrence.Tier0 EternalRecurrence.Tier1 \
               EternalRecurrence.Argument EternalRecurrence.Tier2 EternalRecurrence.Tier3 \
               EternalRecurrence.Tier4 EternalRecurrence.Tier5 EternalRecurrence.Axioms; do
             echo "::group::$m"

@@ -10,7 +10,7 @@ authors:
   - name: "MARKUS-LEARNING"
 repository-code: "https://github.com/MARKUS-LEARNING/eternal-recurrence"
 license: Apache-2.0
-version: "0.2.2"
+version: "0.2.3"
 doi: "10.5281/zenodo.25139608"
 date-released: "2026-12-12"
 keywords:

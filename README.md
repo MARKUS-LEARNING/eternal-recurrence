@@ -9,36 +9,38 @@ In 1881 Friedrich Nietzsche wrote down an argument that everything that happens 
 
 ## Results
 
-| Tier | Theorem | In words | Status |
-|---|---|---|---|
-| [0](EternalRecurrence/Tier0.lean) | `eternal_recurrence` | A world with `n` states and a fixed rule ends up in a loop. | Proved from scratch |
-| 0 | `counting_never_returns` | Counting 0, 1, 2, … never repeats. | Proved from scratch |
-| 0 | `simmel_wheels_never_realign` | `k² = 2t²` has no solution with `t > 0`. | Proved from scratch |
-| [1](EternalRecurrence/Tier1.lean) | `eternal_recurrence_fintype` | History is a tail whose moments never return, then a loop. Late moments match exactly when they differ by a multiple of the loop length. Tail and loop fit within the number of states. | Proved |
-| 1 | `this_very_moment_returns` | If the rule is reversible there is no tail: the first moment itself returns. | Proved |
-| 1 | `every_state_returns_iff_bijective` | In a finite world, every state returns if and only if the rule is reversible. | Proved |
-| 1 | `transient_never_returns` | Without reversibility a moment can be lost for good. | Proved |
-| [Argument](EternalRecurrence/Argument.lean) | `nietzsche_argument` | The six premises imply a great year that brings back every moment, returns without end, and a world that never rests. | Proved |
-| Argument | `needs_…` (six theorems) | Drop any one premise: a world where the other five hold and the conclusion fails. | Proved |
-| Argument | `rest_without_fixed_force`, `rest_without_finite_arrangements` | Without either of the first two premises, the world may come to rest. | Proved |
-| Argument | `returns_without_still_moving` | Without "not yet at rest", the great year and the returns still follow. | Proved |
-| Argument | `possible_states_need_not_occur` | The six premises do not imply that every possible state occurs. | Proved |
-| Argument | `every_possible_state_recurs` | A law connecting all possible states makes every one of them recur forever, given only a fixed force and an infinite future besides. | Proved |
-| [2](EternalRecurrence/Tier2.lean) | `irrational_sqrt_iff_no_square_ratio` | `√n` is irrational exactly when `k² = nt²` has no solution with `t > 0`. | Proved |
-| 2 | `irrational_wheel_never_returns` | A wheel turning by an irrational step never repeats a position. | Proved |
-| 2 | `rational_wheel_returns` | A wheel turning by `p/q` is back after `q` ticks. | Proved |
-| 2 | `wheels_never_realign`, `sqrt_two_wheels_never_realign`, `three_wheels_never_realign` | Wheels at an irrational speed ratio never realign, at any real time; this covers the 1 : √2 pair and Simmel's own three wheels (speeds 1, 2, 1/π). | Proved |
-| 2 | `wheels_never_repeat` | Two wheels at an irrational speed ratio never show the same configuration twice. | Proved |
-| 2 | `irrational_wheel_dense` | The irrational wheel comes arbitrarily close to every position. | Short proof from Mathlib results |
-| [3](EternalRecurrence/Tier3.lean) | `poincare_recurrence` | If the rule preserves a finite total size, almost every state returns to its region infinitely often. | Wrapped from Mathlib |
-| 3 | `poincare_recurrence_nhds` | If the states also form a space with a countable basis of regions, almost every state comes back arbitrarily close to itself. | Wrapped from Mathlib |
-| 3 | `wheels_return_approximately` | Any finite set of wheels, at any speeds, nearly realigns infinitely often. | Proved |
-| 3 | `sqrt_two_wheels_return_approximately`, `three_wheels_return_approximately` | The 1 : √2 pair, and Simmel's three wheels, nearly realign infinitely often, and never exactly. | Proved |
-| [4](EternalRecurrence/Tier4.lean) | `markov_recurrence` | In a finite world run by chance, where every state can reach every other, each state is visited infinitely often with probability 1. | Proved |
-| 4 | `markov_chain_exists` | Such random worlds exist for every table of odds. | Proved, using Mathlib's Ionescu-Tulcea theorem |
-| 4 | `swap_chain_periodic` | Chance does not rule out a loop: an irreducible chain can be exactly periodic. | Proved |
-| [5](EternalRecurrence/Tier5.lean) | `quantum_recurrence` | A quantum system with a finite-dimensional space of states (so finitely many energy levels) nearly returns to its starting state infinitely often. | Proved |
-| 5 | Infinitely many energy levels | Bocchieri and Loinger's full 1957 theorem. | Not formalized; see the [note](docs/QuantumRecurrence.md) |
+| Tier | Theorem | In words | Mathematics | Lean proof |
+|---|---|---|---|---|
+| [0](EternalRecurrence/Tier0.lean) | `eternal_recurrence` | A world with `n` states and a fixed rule ends up in a loop. | Classical | Proved from scratch |
+| 0 | `counting_never_returns` | Counting 0, 1, 2, … never repeats. | Classical | Proved from scratch |
+| 0 | `simmel_wheels_never_realign` | `k² = 2t²` has no solution with `t > 0`. | Classical (irrationality of √2) | Proved from scratch |
+| [1](EternalRecurrence/Tier1.lean) | `eternal_recurrence_fintype` | History is a tail whose moments never return, then a loop. Late moments match exactly when they differ by a multiple of the loop length. Tail and loop fit within the number of states. | Classical | Proved |
+| 1 | `this_very_moment_returns` | If the rule is reversible there is no tail: the first moment itself returns. | Classical | Proved |
+| 1 | `every_state_returns_iff_bijective` | In a finite world, every state returns if and only if the rule is reversible. | Classical | Proved |
+| 1 | `transient_never_returns` | Without reversibility a moment can be lost for good. | Classical | Proved |
+| [Argument](EternalRecurrence/Argument.lean) | `nietzsche_argument` | The six premises imply a great year that brings back every moment, returns without end, and a world that never rests. | This project's model | Proved |
+| Argument | `needs_…` (six theorems) | Drop any one premise: a world where the other five hold and the conclusion fails. | This project's model | Proved |
+| Argument | `rest_without_fixed_force`, `rest_without_finite_arrangements` | Without either of the first two premises, the world may come to rest. | This project's model | Proved |
+| Argument | `returns_without_still_moving` | Without "not yet at rest", the great year and the returns still follow. | This project's model | Proved |
+| Argument | `possible_states_need_not_occur` | The six premises do not imply that every possible state occurs. | This project's model | Proved |
+| Argument | `every_possible_state_recurs` | A law connecting all possible states makes every one of them recur forever, given only a fixed force and an infinite future besides. | This project's model | Proved |
+| [2](EternalRecurrence/Tier2.lean) | `irrational_sqrt_iff_no_square_ratio` | `√n` is irrational exactly when `k² = nt²` has no solution with `t > 0`. | Classical | Proved |
+| 2 | `irrational_wheel_never_returns` | A wheel turning by an irrational step never repeats a position. | Classical | Proved |
+| 2 | `rational_wheel_returns` | A wheel turning by `p/q` is back after `q` ticks. | Classical | Proved |
+| 2 | `wheels_never_realign`, `sqrt_two_wheels_never_realign`, `three_wheels_never_realign` | Wheels at an irrational speed ratio never realign, at any real time; this covers the 1 : √2 pair and Simmel's own three wheels (speeds 1, 2, 1/π, from his 1907 book). | Classical; three wheels from Simmel (1907) | Proved |
+| 2 | `wheels_never_repeat` | Two wheels at an irrational speed ratio never show the same configuration twice. | Classical | Proved |
+| 2 | `irrational_wheel_dense` | The irrational wheel comes arbitrarily close to every position. | Classical (Kronecker) | Short proof from Mathlib results |
+| [3](EternalRecurrence/Tier3.lean) | `poincare_recurrence` | If the rule preserves a finite total size, almost every state returns to its region infinitely often. | Classical (Poincaré, 1890) | Wrapped from Mathlib |
+| 3 | `poincare_recurrence_nhds` | If the states also form a space with a countable basis of regions, almost every state comes back arbitrarily close to itself. | Classical (Poincaré, 1890) | Wrapped from Mathlib |
+| 3 | `wheels_return_approximately` | Any finite set of wheels, at any speeds, nearly realigns infinitely often. | Classical (Dirichlet, Kronecker) | Proved |
+| 3 | `sqrt_two_wheels_return_approximately`, `three_wheels_return_approximately` | The 1 : √2 pair, and Simmel's three wheels, nearly realign infinitely often, and never exactly. | Classical | Proved |
+| [4](EternalRecurrence/Tier4.lean) | `markov_recurrence` | In a finite world run by chance, where every state can reach every other, each state is visited infinitely often with probability 1. | Classical | Proved |
+| 4 | `markov_chain_exists` | Such random worlds exist for every table of odds. | Classical (Ionescu-Tulcea, 1949) | Proved, using Mathlib's Ionescu-Tulcea theorem |
+| 4 | `swap_chain_periodic` | Chance does not rule out a loop: an irreducible chain can be exactly periodic. | Classical | Proved |
+| [5](EternalRecurrence/Tier5.lean) | `quantum_recurrence` | A quantum system with a finite-dimensional space of states (so finitely many energy levels) nearly returns to its starting state infinitely often. | Classical (Bocchieri and Loinger, 1957) | Proved |
+| 5 | Infinitely many energy levels | Bocchieri and Loinger's full 1957 theorem. | Classical (Bocchieri and Loinger, 1957) | Not formalized; see the [note](docs/QuantumRecurrence.md) |
+
+**What is new here.** The *Mathematics* column says where each result comes from. Everything marked *Classical* is known mathematics: what this project adds there is a Lean proof and an explanation, and for the rows wrapped from Mathlib little more than a restatement. The rows marked *This project's model* are about the formal model of Nietzsche's argument built here. They are simple, and they are only as good as the match between that model and his text. The note on [kinds of recurrence](docs/KindsOfRecurrence.md) sets out which of these results imply which.
 
 "Proved" means proved in this repository, with Mathlib's general lemmas as tools. "Wrapped" means Mathlib already had the theorem, and it is restated here in plain terms.
 
@@ -65,7 +67,7 @@ The two cells marked ? are not settled yet. Without an infinite future, time may
 
 **The stronger claim fails.** In the 1888 note published as *The Will to Power* §1066, Nietzsche says that every *possible* combination of the world's force must occur, infinitely often. The six premises do not give this: `possible_states_need_not_occur` is a world with three possible states that only ever alternates between two. A further premise does give it: the law must lead from every possible state to every other (`every_possible_state_recurs`). But that premise is too strong to be an interesting repair. With it, a fixed force and an infinite future suffice, and the other four premises are not needed, because the law alone forces the world through a single cycle of all its states. Nothing in his notes argues for it, and the weakest premise that would rescue his claim is an open question.
 
-**Exact and approximate return are different claims.** With finitely many states, return is exact. With a continuum of states it is generally only approximate, and Poincaré's theorem has its own conditions.
+**Exact and approximate return are different claims.** With finitely many states, return is exact. With a continuum of states it is generally only approximate, and Poincaré's theorem has its own conditions. The note on [kinds of recurrence](docs/KindsOfRecurrence.md) lists the senses of "return" proved here and which imply which.
 
 **What Lean cannot settle.** The premises are claims about the physical world. Lean checks that the conclusion follows from them, not that they are true. It cannot say whether the universe is finite, whether time had a beginning, or whether nature is deterministic. It also has nothing to say about eternal recurrence as an ethical test, the question in *The Gay Science* §341 of whether you could will your life to repeat. That question does not depend on the physics.
 
@@ -90,7 +92,7 @@ Tier 0 needs no Mathlib. Run inside the project folder, this checks it in about 
 lean EternalRecurrence/Tier0.lean
 ```
 
-Versions: Lean `v4.37.0-rc2`, Mathlib `v4.37.0-rc2` (commit `0c200c9b`).
+Versions: Lean `v4.36.0`, Mathlib `v4.36.0` (commit `fc4f59e5`), both stable releases.
 
 ## Layout
 
@@ -106,6 +108,7 @@ EternalRecurrence/
   Tier5.lean                   quantum recurrence
   Axioms.lean                  tests what each theorem rests on
 docs/QuantumRecurrence.md      the quantum story in words
+docs/KindsOfRecurrence.md      the senses of "return", and which imply which
 .github/workflows/lean.yml     rebuilds everything on each push
 ```
 
@@ -117,15 +120,15 @@ New to Lean? Read `Tier0.lean` first, then `Argument.lean`. A `theorem` line sta
 
 Lean reports every axiom a proof uses. An unfinished proof would show `sorryAx`. None does. [`Axioms.lean`](EternalRecurrence/Axioms.lean) makes these lists part of the build, so a change breaks it. It covers the headline theorems only. Helper lemmas are covered in two other ways: `lake build --wfail` fails on any unfinished proof anywhere, and CI re-checks every declaration with `leanchecker`, Lean's independent proof checker.
 
-The three axioms are Lean's standard ones: `propext` (equivalent statements are equal), `Classical.choice` (one can pick an element from any nonempty type) and `Quot.sound` (equivalent things become equal in a quotient).
+The three axioms are Lean's standard ones: `propext` (equivalent statements are equal), `Classical.choice` (one can pick an element from any nonempty type) and `Quot.sound` (equivalent things become equal in a quotient). The three Tier 0 theorems do not use `Classical.choice`, so they need neither the axiom of choice nor the law of excluded middle.
 
 <details>
 <summary><code>#print axioms</code> output for every headline theorem</summary>
 
 ```
-'eternal_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
-'simmel_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound]
-'counting_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'eternal_recurrence' depends on axioms: [propext, Quot.sound]
+'simmel_wheels_never_realign' depends on axioms: [propext, Quot.sound]
+'counting_never_returns' depends on axioms: [propext, Quot.sound]
 'EternalRecurrence.eternal_recurrence_fintype' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.this_very_moment_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.every_state_returns_iff_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -189,7 +192,7 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 - Nietzsche, note 14[188] of spring 1888 (KSA 13, p. 374; eKGWB `NF-1888,14[188]`, [notebook 14 on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/NF-1888,14)), published as *The Will to Power* §1066 (tr. Kaufmann and Hollingdale, 1968). Version 0.2.0 of this project wrongly gave this note as 38[12] of 1885.
 - Nietzsche, *The Gay Science* §341 (1882), the published, hypothetical form of the thought.
 - Secondary literature: Neil Sinhababu, [*Nietzsche on the Eternal Recurrence*](https://doi.org/10.1017/9781009443180) (Cambridge Elements, 2024), a recent survey; Paul S. Loeb, *The Death of Nietzsche's Zarathustra* (Cambridge University Press, 2010), which answers Simmel's objection; Joe Krueger, "Nietzschean Recurrence as a Cosmological Hypothesis", *Journal of the History of Philosophy* 16 (1978), 435–444.
-- Georg Simmel, *Schopenhauer und Nietzsche* (Leipzig: Duncker & Humblot, 1907). The three-wheel example, with speeds 1, 2 and 1/π, follows Walter Kaufmann, *Nietzsche: Philosopher, Psychologist, Antichrist* (4th ed., Princeton University Press, 1974). The 1 : √2 pair is a simplification made for this project.
+- Georg Simmel, *Schopenhauer und Nietzsche: Ein Vortragszyklus* (Leipzig: Duncker & Humblot, 1907), lecture VIII, footnote on pp. 250–251: three equal wheels on one axle, the second turning twice as fast as the first and the third at 1/π of the first's speed. Simmel only checks the moments when the first wheel has made whole turns; `three_wheels_never_realign` covers every moment. Walter Kaufmann, *Nietzsche: Philosopher, Psychologist, Antichrist* (4th ed., Princeton University Press, 1974), gives the example in English. The 1 : √2 pair is a simplification made for this project.
 - Henri Poincaré, "Sur le problème des trois corps et les équations de la dynamique", *Acta Mathematica* 13 (1890), 1–270.
 - P. Bocchieri and A. Loinger, "Quantum Recurrence Theorem", *Physical Review* 107, 337–338 (1957), [doi:10.1103/PhysRev.107.337](https://doi.org/10.1103/PhysRev.107.337).
 - [Mathlib](https://github.com/leanprover-community/mathlib4), the Lean community's mathematical library.
