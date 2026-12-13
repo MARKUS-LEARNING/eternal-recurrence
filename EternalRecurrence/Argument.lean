@@ -168,8 +168,8 @@ worden, so dauerte es noch" (had an equilibrium of force ever been reached, it w
 
 Literally: no moment shows the same state as the moment before it. This is Nietzsche's sense of
 "rest", a world that has stopped changing. It is not physical equilibrium, where the parts can
-keep moving while the whole looks still; the model has no such distinction between the whole and
-its parts. -/
+keep moving while the whole looks still. `Equilibrium.lean` draws that distinction and shows that
+recurrence, not this premise, rules out a final equilibrium of the whole. -/
 def NeverAtRest (T : Set ℤ) (w : ℤ → S) : Prop :=
   ∀ t ∈ T, t + 1 ∈ T → w (t + 1) ≠ w t
 

@@ -71,7 +71,9 @@ The 1881 notes are not of one mind about the possible and the actual. 11[245] cl
 
 ## The physics he was answering
 
-The fixed quantity of force is the first law of thermodynamics. Rudolf Clausius (1865) put the two laws together: the energy of the world is constant; the entropy of the world tends to a maximum. The second predicts a final equilibrium, the heat death of the universe. "Never at rest" denies it, and 14[188] answers it by name: if mechanism cannot escape the final state ("Finalzustand") that "Thompson" (William Thomson, Lord Kelvin) drew from it, then mechanism is refuted; and if the world could reach an equilibrium, "so müßte dieser Zustand erreicht sein. Aber er ist nicht erreicht" (this state would have to have been reached; but it has not been reached).
+The fixed quantity of force is the first law of thermodynamics. Rudolf Clausius (1865) put the two laws together: the energy of the world is constant; the entropy of the world tends to a maximum. The second predicts a final equilibrium, the heat death of the universe. 14[188] answers it by name: if mechanism cannot escape the final state ("Finalzustand") that "Thompson" (William Thomson, Lord Kelvin) drew from it, then mechanism is refuted; and if the world could reach an equilibrium, "so müßte dieser Zustand erreicht sein. Aber er ist nicht erreicht" (this state would have to have been reached; but it has not been reached).
+
+His equilibrium is a standstill (11[148], 11[190]); heat death is not one, since the molecules keep moving. So "never at rest" does not answer Thomson (`equilibrium_with_motion`), and without finitely many arrangements a restless world can settle into a final equilibrium (`heat_death_without_finite_arrangements`). Recurrence answers him: under the first five premises, a world not in equilibrium now never reaches one for good (`no_heat_death`). The present-state premise there is 11[245]'s "Der augenblickliche Zustand widerspricht der Annahme" read at the level of the whole: *interpretive* as a reading; the result is *proved*.
 
 ## Rival readings
 

@@ -6,6 +6,12 @@
   - Every declaration in every project module, helper lemmas and definitions included, is checked through its whole dependency closure against `propext`, `Classical.choice` and `Quot.sound`. A `sorry`, or an axiom declared anywhere and used even indirectly, fails the build. `lake build --wfail` and `leanchecker` do not reject declared axioms, so this closes a gap in the trust boundary.
   - Negative tests in `test/AuditFixture`: an axiom planted in one helper module and a `sorry` in another must be caught in a third module that only imports them. CI builds them.
   - An audit trail, `docs/AxiomReport.txt`: every declaration with the axioms in its closure. CI regenerates it with `scripts/AxiomReport.lean` and fails if the committed copy differs.
+- **Equilibrium.** New module `Equilibrium.lean`, separating Nietzsche's standstill from Thomson's heat death. The answers behind `final_state_was_always` and `no_heat_death` were worked out by MARKUS-LEARNING and formalized with Claude.
+  - `equilibrium_with_motion`: all six premises and the conclusion hold in a world whose temperature never changes, so "never at rest" alone does not answer heat death.
+  - `final_state_was_always`, `no_heat_death`: under the first five premises, a world not in macroscopic equilibrium now never settles into one for good (11[245], "Der augenblickliche Zustand widerspricht der Annahme").
+  - `heat_death_without_finite_arrangements`: with infinitely many states, a restless world can reach a final equilibrium.
+  - `observable_great_year`, `observable_great_year_without_micro`: returns of the arrangements give returns of every quantity read off them, not conversely.
+  - The README and `docs/Premises.md` no longer say that "never at rest" denies heat death.
 
 ## 0.6.0 (2026-12-13)
 

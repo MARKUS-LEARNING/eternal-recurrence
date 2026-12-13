@@ -12,6 +12,7 @@ import EternalRecurrence.Tier3
 import EternalRecurrence.Tier4
 import EternalRecurrence.Tier5
 import EternalRecurrence.ContinuousTime
+import EternalRecurrence.Equilibrium
 
 /-!
 # What every proof rests on
@@ -281,5 +282,33 @@ use only Lean's three standard axioms. -/
  Quot.sound] -/
 #guard_msgs in
 #print axioms ContinuousTime.clock_needs_repeating_durations
+
+/-- info: 'EternalRecurrence.Equilibrium.equilibrium_with_motion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Equilibrium.equilibrium_with_motion
+
+/-- info: 'EternalRecurrence.Equilibrium.final_state_was_always' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Equilibrium.final_state_was_always
+
+/-- info: 'EternalRecurrence.Equilibrium.no_heat_death' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Equilibrium.no_heat_death
+
+/-- info: 'EternalRecurrence.Equilibrium.heat_death_without_finite_arrangements' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Equilibrium.heat_death_without_finite_arrangements
+
+/-- info: 'EternalRecurrence.Equilibrium.observable_great_year' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms Equilibrium.observable_great_year
+
+/-- info: 'EternalRecurrence.Equilibrium.observable_great_year_without_micro' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Equilibrium.observable_great_year_without_micro
 
 end EternalRecurrence

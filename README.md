@@ -41,6 +41,7 @@ So the left column proves Nietzsche's claim and the right column shows what repl
 | Argument | `great_year_iff_finite_states` | With an infinite past and a fixed law, the great year holds exactly when the world takes only finitely many states. | This project's model | Proved |
 | [Continuous time](EternalRecurrence/ContinuousTime.lean) | `finite_world_cannot_flow` | A world of finitely many separate states cannot change continuously; with infinitely many it can (`infinitely_many_states_can_flow`). | Classical (connectedness) | Proved |
 | Continuous time | `no_zeno` | If no arrangement lasts less than some fixed time, infinitely many arrangements take infinitely long. | Classical | Proved |
+| [Equilibrium](EternalRecurrence/Equilibrium.lean) | `no_heat_death` | Under the first five premises, a world not in equilibrium now never settles into one for good. "Never at rest" alone does not give this (`equilibrium_with_motion`); finitely many arrangements are needed (`heat_death_without_finite_arrangements`). | This project's model | Proved |
 | Continuous time | `clock_recurrence_of_lawful_tempo` | Finitely many states, a law, and a tempo fixed by each arrangement: the world recurs exactly in clock time. Without repeating durations it need not (`clock_needs_repeating_durations`). | This project's model | Proved |
 | Argument | `finite_states_need_law`, `finite_states_need_infinite_past` | Without the law, or without the infinite past, finitely many states need not give a great year. | This project's model | Proved |
 | Argument | `possible_states_need_not_occur` | The six premises do not imply that every possible state occurs. | This project's model | Proved |
@@ -101,7 +102,9 @@ The asymmetry has a source: the law runs forward, each state fixing the next one
 
 **One step is a hidden premise.** Nietzsche infers "finitely many states" from "a fixed quantity of force". That does not follow. The premise used here is only as strong as his own wording in 11[202], where the combinations "of this force" are "determinate and not infinite": it constrains the amounts of force the world actually has, and says nothing about other amounts. `needs_finite_arrangements` gives a world whose force never changes, with infinitely many states, where nothing returns. This is where Simmel's objection lands.
 
-**The premises answer the physics of his day.** The fixed quantity of force is the first law of thermodynamics: energy is neither created nor destroyed. Rudolf Clausius (1865) put the two laws together as "the energy of the world is constant; the entropy of the world tends to a maximum". The second sentence predicts a final equilibrium, the heat death of the universe, and that is what "never at rest" denies. Nietzsche answers it by name in 14[188]: if mechanism cannot escape the final state that "Thompson" (William Thomson, Lord Kelvin) drew from it, mechanism is refuted; and if the world could reach an equilibrium, "this state would have to have been reached. But it has not been reached." Conservation alone does not give finitely many states, though: a fixed amount of energy can be spread over a continuum of arrangements. That gap is the hidden premise above.
+**The premises answer the physics of his day.** The fixed quantity of force is the first law of thermodynamics: energy is neither created nor destroyed. Rudolf Clausius (1865) put the two laws together as "the energy of the world is constant; the entropy of the world tends to a maximum". The second sentence predicts a final equilibrium, the heat death of the universe. Nietzsche answers it by name in 14[188]: if mechanism cannot escape the final state that "Thompson" (William Thomson, Lord Kelvin) drew from it, mechanism is refuted; and if the world could reach an equilibrium, "this state would have to have been reached. But it has not been reached." Conservation alone does not give finitely many states, though: a fixed amount of energy can be spread over a continuum of arrangements. That gap is the hidden premise above.
+
+**Standstill is not heat death; recurrence answers it anyway.** Nietzsche's equilibrium is a standstill: the world "nie einen Augenblick der Ruhe" has (never has a moment of rest, 11[148]). Heat death is something else: a uniform temperature while the molecules keep moving and the energy is all still there. So "never at rest" does not answer Thomson. All six premises and the whole conclusion hold in a world whose temperature never changes (`equilibrium_with_motion`), and a world that never rests can settle into a final equilibrium if it has infinitely many states (`heat_death_without_finite_arrangements`). What answers Thomson is recurrence. If the world returns exactly and is in equilibrium from some moment on, then every earlier moment, coming round again after it, was in equilibrium too (`final_state_was_always`). The present is not, so no final equilibrium is ever reached (`no_heat_death`). That is his own sentence, "Der augenblickliche Zustand widerspricht der Annahme" (the present state contradicts the assumption, 11[245]), read at the level of the whole. The answers behind it were worked out by MARKUS-LEARNING and formalized with Claude.
 
 **The infinite past does real work.** With only an infinite future, a finite world may have a first stretch that never comes back. With an infinite past there is no first stretch, so *every* moment returns. Nietzsche's remark that a final state "would already have been reached" (11[190]: "if standstill were possible, it would have happened") uses the same premise.
 
@@ -153,6 +156,7 @@ EternalRecurrence/
   Tier3.lean                   Poincaré recurrence
   Tier4.lean                   worlds run by chance
   Tier5.lean                   quantum recurrence
+  Equilibrium.lean             standstill vs heat death; recurrence rules out a final equilibrium
   ContinuousTime.lean          clock time: why ticks, no Zeno, recurrence in clock time
   Axioms.lean                  tests what each theorem rests on
 docs/QuantumRecurrence.md      the quantum story in words
@@ -214,6 +218,12 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 'EternalRecurrence.ContinuousTime.clock_period_of_repeating_durations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.ContinuousTime.clock_recurrence_of_lawful_tempo' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.ContinuousTime.clock_needs_repeating_durations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Equilibrium.equilibrium_with_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Equilibrium.final_state_was_always' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Equilibrium.no_heat_death' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Equilibrium.heat_death_without_finite_arrangements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.Equilibrium.observable_great_year' depends on axioms: [propext]
+'EternalRecurrence.Equilibrium.observable_great_year_without_micro' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.sqrt_two_wheels_never_realign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_sqrt_iff_no_square_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.irrational_wheel_never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -269,7 +279,7 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 - P. Bocchieri and A. Loinger, "Quantum Recurrence Theorem", *Physical Review* 107, 337–338 (1957), [doi:10.1103/PhysRev.107.337](https://doi.org/10.1103/PhysRev.107.337).
 - [Mathlib](https://github.com/leanprover-community/mathlib4), the Lean community's mathematical library.
 
-The proofs were written with Claude and checked by Lean. The argument settling the two infinite-future cells (`great_year_without_infinite_future`, `never_at_rest_without_infinite_future`) was worked out by MARKUS-LEARNING and formalized with Claude, as were the window argument in `great_year_iff_finite_states` and the answers behind `ContinuousTime.lean`.
+The proofs were written with Claude and checked by Lean. The argument settling the two infinite-future cells (`great_year_without_infinite_future`, `never_at_rest_without_infinite_future`) was worked out by MARKUS-LEARNING and formalized with Claude, as were the window argument in `great_year_iff_finite_states` and the answers behind `ContinuousTime.lean` and `no_heat_death`.
 
 ## Citing
 
