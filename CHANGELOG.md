@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (2026-12-13)
+
+- **A narrower second premise.** `FiniteArrangements` now asks only that the amounts of force the world actually has be arranged in finitely many ways, as in 11[202] ("of this force"). Before, it asked this of every possible amount. Every theorem now assumes less, so each covers more worlds; the premise table is unchanged. MARKUS-LEARNING chose to keep it a separate premise from the fixed quantity of force, so that the gap between the two (Simmel's objection) stays visible.
+- **Fidelity to Nietzsche's words.** Every premise and every part of the conclusion in `Argument.lean` now quotes the German of the fragment it formalizes, with a translation, checked against the eKGWB: 11[190], 11[202], 11[245] and 14[188], *The Gay Science* §109 and *Thus Spoke Zarathustra* III. The module docstring and the README list the model's interpretive choices with the words that support each: a state is a total arrangement ("Gesammtlage"); moments count successive arrangements, not seconds (11[245]); force is one quantity; the law is necessity, not a law of nature (§109).
+- **Scope.** The README now says the project reconstructs the argument in the notebooks, read alongside the published works; it makes no claim about Nietzsche's doctrine.
+- **Context.** The README sets the premises against the thermodynamics Nietzsche was answering: Clausius's two laws, and Thomson's heat death, which 14[188] names. It also notes that 11[245] itself claims only that *actual* states recur, which is what the premises give.
+- **Breaking change.** `FiniteArrangements` now takes the moments and the history as well: `FiniteArrangements T w force`. `finiteArrangements_of_forall` turns the old premise into the new one.
+
 ## 0.3.0 (2026-12-13)
 
 The premise table is complete.

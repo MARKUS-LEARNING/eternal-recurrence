@@ -11,13 +11,18 @@ import EternalRecurrence.Tier1
 /-!
 # Nietzsche's argument, premise by premise
 
-In his notebooks of 1881 (fragments 11[202], on a fixed quantity of force and finitely many states,
-and 11[190] and 11[245], on equilibrium; eKGWB `NF-1881,11[202]` and so on), and again in spring
-1888 (note 14[188], eKGWB `NF-1888,14[188]`, published as *The Will to Power* §1066), Nietzsche
-argues roughly like this: the quantity of force in the world is fixed; so it has only finitely many
-arrangements; time is infinite, behind us as well as ahead; each arrangement determines the next;
-and the world has not come to rest, though it has had forever to do so. Therefore every moment
-returns, again and again.
+This file reconstructs the argument for the eternal recurrence in Nietzsche's notebooks: chiefly
+fragments 11[202], 11[190] and 11[245] of 1881, and note 14[188] of spring 1888 (*The Will to
+Power* §1066). It is the argument of those notes, read alongside his published works. It makes no
+claim about whether the recurrence was his settled doctrine. Fragment numbers are those of the
+digital critical edition, eKGWB (`NF-1881,11[202]` and so on), and every premise and every part
+of the conclusion below quotes the words of his that it formalizes. Translations are this
+project's own.
+
+In outline: the quantity of force in the world is fixed; so it has only finitely many
+arrangements; time is infinite, behind us as well as ahead; each arrangement gives birth to the
+next; and the world has not come to rest, though it has had forever to do so. Therefore every
+moment returns, again and again.
 
 This file writes each premise as a separate Lean hypothesis and proves the conclusion from exactly
 those six. It then drops them **one at a time**. For each dropped premise it exhibits a world in
@@ -25,14 +30,32 @@ which the other five hold and the conclusion fails, and it settles, for most par
 conclusion, whether that part still follows from the other five.
 Finally it tests Nietzsche's stronger claim, that every *possible* arrangement occurs.
 
-## The model
+## The model, and the choices it makes
 
-* Moments are integers, `t : ℤ`, so that "before" can go on forever, not just "after".
+Nietzsche's notes leave some things open that a formal model has to fix. Each choice is listed
+with the words of his that support it.
+
+* **A state is a total arrangement.** `w : ℤ → S` is the history: `w t` is the state of the whole
+  world at moment `t`. This is his "Gesammtlage aller Kräfte" (11[202]), the total arrangement of
+  all forces, not the state of some part of the world.
+* **Moments count successive arrangements.** Moments are integers, `t : ℤ`. Read `t` as counting
+  total arrangements in their order, not as seconds: in 11[245] "alles Werden" (all becoming)
+  moves "in der Wiederholung einer bestimmten Zahl vollkommen gleicher Zustände" (in the repetition
+  of a determinate number of perfectly identical states). With only finitely many arrangements
+  there is nothing between one arrangement and the next, so the world passes from one to another.
+  How long each arrangement lasts in clock time is not modelled. Integers rather than natural
+  numbers, so that "before" can go on forever, not just "after".
+* **Force is one quantity per state.** `force : S → ℝ` is how much force a state contains.
+  Nietzsche does not say what kind of quantity force is. The model uses only that each state has
+  an amount of force and that the world's amount stays fixed, and a real number is the simplest
+  way to say that.
+* **The law is necessity, not a law of nature.** Determinism is one fixed rule `f` taking each
+  state to the next. In *The Gay Science* §109 Nietzsche refuses to say "dass es Gesetze in der
+  Natur gebe" (that there are laws in nature): "Es giebt nur Nothwendigkeiten" (there are only
+  necessities). `f` says no more than that: the present state necessarily fixes the next one.
 * `T : Set ℤ` is the set of moments that actually exist. With an infinite past and an infinite
   future, `T` is all of `ℤ` (`all_of_time`). `T` is kept as a parameter so that those two
   premises can be dropped.
-* `w : ℤ → S` is the history: `w t` is the state of the world at moment `t`.
-* `force : S → ℝ` is how much force a state contains.
 
 ## The conclusion, in three parts
 
@@ -40,11 +63,13 @@ Finally it tests Nietzsche's stronger claim, that every *possible* arrangement o
 * `ReturnsForever`: every moment comes back after any given time, so infinitely often.
 * `NeverAtRest`: the world never stands still.
 
-## What the model adds
+## Where the model departs from his inferences
 
-Nietzsche passes from "fixed force" to "finitely many arrangements" as if it were obvious. It is
-not: a fixed quantity can still be arranged in infinitely many ways. So that inference is listed
-here as a premise of its own, `FiniteArrangements`.
+In 11[202] Nietzsche passes from "fixed force" to "finitely many arrangements" with a "Folglich"
+(consequently). That does not follow: a fixed quantity can still be arranged in infinitely many
+ways (`needs_finite_arrangements`). So it is a premise of its own here, `FiniteArrangements`,
+stated only as strongly as his own words. His further claim that every *possible* arrangement
+occurs does not follow either; see the last section.
 
 Time moves in discrete ticks here, as in Tiers 0, 1 and 4. Tiers 2 and 3 keep discrete ticks but
 drop the finiteness of the state space.
@@ -59,42 +84,87 @@ variable {S : Type*}
 /-! ## The six premises -/
 
 /-- **Premise 1, fixed force.** The world's total force has one fixed value `c` at every moment.
-This is 11[202]'s "the measure of all force is determinate". -/
+
+11[202]: "Das Maaß der All-Kraft ist bestimmt, nichts „Unendliches“" (the measure of the
+all-force is determinate, nothing "infinite"), and "die Kraft ist ewig gleich" (the force is
+eternally the same). 14[188]: the world as a "bestimmte Größe von Kraft" (a determinate quantity
+of force). -/
 def FixedForce (T : Set ℤ) (w : ℤ → S) (force : S → ℝ) : Prop :=
   ∃ c, ∀ t ∈ T, force (w t) = c
 
-/-- **Premise 2, finitely many arrangements.** A given amount of force can be arranged in only
-finitely many ways. -/
-def FiniteArrangements (force : S → ℝ) : Prop :=
-  ∀ c, {s | force s = c}.Finite
+/-- **Premise 2, finitely many arrangements.** Each amount of force the world actually has can be
+arranged in only finitely many ways. Amounts of force the world never has are left unconstrained.
 
-/-- **Premise 3, infinite past.** Before every moment there was another. -/
+11[202]: "die Zahl der Lagen Veränderungen Combinationen und Entwicklungen dieser Kraft" (the
+number of positions, changes, combinations and developments of this force) is "bestimmt und nicht
+unendlich" (determinate and not infinite). 14[188]: "eine berechenbare Zahl von Combinationen" (a
+calculable number of combinations). Nietzsche derives this from premise 1; here it is a premise of
+its own, because it does not follow (`needs_finite_arrangements`). -/
+def FiniteArrangements (T : Set ℤ) (w : ℤ → S) (force : S → ℝ) : Prop :=
+  ∀ c, (∃ t ∈ T, force (w t) = c) → {s | force s = c}.Finite
+
+/-- The premise as stated before version 0.4.0, for every amount of force, implies the present
+one. So every theorem here also holds under the older, stronger premise. -/
+theorem finiteArrangements_of_forall {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
+    (h : ∀ c, {s | force s = c}.Finite) : FiniteArrangements T w force :=
+  fun c _ => h c
+
+/-- **Premise 3, infinite past.** Before every moment there was another.
+
+11[202]: "bis diesen Augenblick ist schon eine Unendlichkeit abgelaufen" (up to this moment an
+infinity has already elapsed). 14[188] defends this against Dühring as a correct "regressus in
+infinitum". -/
 def InfinitePast (T : Set ℤ) : Prop := ∀ t ∈ T, t - 1 ∈ T
 
-/-- **Premise 4, infinite future.** After every moment there is another. -/
+/-- **Premise 4, infinite future.** After every moment there is another.
+
+11[202]: "die Zeit, in der das All seine Kraft übt, [ist] unendlich" (the time in which the
+universe exerts its force is infinite), and the force is "ewig thätig" (eternally active). -/
 def InfiniteFuture (T : Set ℤ) : Prop := ∀ t ∈ T, t + 1 ∈ T
 
-/-- **Premise 5, determinism.** One fixed rule `f` turns each state into the next. -/
+/-- **Premise 5, determinism.** One fixed rule `f` turns each state into the next.
+
+Nietzsche uses this without stating it. In 11[202], if the present development is a repetition,
+then so are "die, welche sie gebar und die, welche aus ihr entsteht" (the one that gave birth to
+it and the one that arises from it); 11[245] argues the same of "der, der ihn gebar" (the state
+that gave birth to it). That step needs each state to fix its successor. The rule is necessity in
+the sense of *The Gay Science* §109, not a law of nature: see the module docstring. -/
 def Deterministic (T : Set ℤ) (w : ℤ → S) : Prop :=
   ∃ f : S → S, ∀ t ∈ T, t + 1 ∈ T → w (t + 1) = f (w t)
 
-/-- **Premise 6, no equilibrium reached yet.** At some moment ("now") the world still changes. -/
+/-- **Premise 6, no equilibrium reached yet.** At some moment ("now") the world still changes.
+
+11[245]: "Der augenblickliche Zustand widerspricht der Annahme" (the present state contradicts the
+assumption) that an equilibrium of force was ever reached. -/
 def StillMoving (T : Set ℤ) (w : ℤ → S) : Prop :=
   ∃ now ∈ T, now + 1 ∈ T ∧ w (now + 1) ≠ w now
 
 /-! ## The conclusion -/
 
 /-- **A great year.** There is a period `p > 0` after which each moment shows the same state
-again, wherever the clock runs that far. -/
+again, wherever the clock runs that far.
+
+11[202]: "Alles ist unzählige Male dagewesen, insofern die Gesammtlage aller Kräfte immer
+wiederkehrt" (everything has been here countless times, insofar as the total arrangement of all
+forces always returns). The name is from *Thus Spoke Zarathustra* III, "Der Genesende": "ein
+grosses Jahr des Werdens" (a great year of becoming), which turns over like an hourglass. -/
 def GreatYear (T : Set ℤ) (w : ℤ → S) : Prop :=
   ∃ p, 0 < p ∧ ∀ t ∈ T, t + p ∈ T → w (t + p) = w t
 
 /-- **Every moment returns forever.** However late a time `N` you name, each moment's state occurs
-again after it. -/
+again after it.
+
+11[245]: the present state will be here "ein zweites drittes Mal" (a second, a third time),
+"unzählige Male, vorwärts — und rückwärts" (countless times, forwards and backwards). This is the
+forward half; `returns_backward_forever` is the backward half. -/
 def ReturnsForever (T : Set ℤ) (w : ℤ → S) : Prop :=
   ∀ t ∈ T, ∀ N : ℤ, ∃ t' ∈ T, N < t' ∧ w t' = w t
 
 /-- **The world never comes to rest**, at any moment, past or future.
+
+11[190]: "Wäre der Stillstand möglich, so wäre er eingetreten!" (if standstill were possible, it
+would have occurred!). 11[245]: "Wäre ein Gleichgewicht der Kraft irgendwann einmal erreicht
+worden, so dauerte es noch" (had an equilibrium of force ever been reached, it would still last).
 
 Literally: no moment shows the same state as the moment before it. This is Nietzsche's sense of
 "rest", a world that has stopped changing. It is not physical equilibrium, where the parts can
@@ -187,7 +257,7 @@ a final state, if it were possible, would already have been reached.
 whatever the modeller counts as a state. Lean checks the step from premises to conclusion. It says
 nothing about whether our universe satisfies the premises. -/
 theorem nietzsche_argument {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
-    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
+    (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (h_future : InfiniteFuture T)
     (h_det : Deterministic T w) (h_moving : StillMoving T w) :
     Recurrence T w := by
@@ -197,7 +267,7 @@ theorem nietzsche_argument {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
   have hf : ∀ t, w (t + 1) = f (w t) := fun t => hf t (hT t) (hT _)
   obtain ⟨c, hc⟩ := h_force
   have hfin : (Set.range w).Finite :=
-    (h_arr c).subset (by rintro _ ⟨t, rfl⟩; exact hc t (hT t))
+    (h_arr c ⟨now, hnow, hc now hnow⟩).subset (by rintro _ ⟨t, rfl⟩; exact hc t (hT t))
   obtain ⟨p, hp, hret⟩ := loop_of_finite_range hf hfin
   have hper : Periodic w p := hret
   refine ⟨⟨p, hp, fun t _ _ => hret t⟩, fun t _ N => ?_, fun t _ _ hrest => hmove ?_⟩
@@ -218,7 +288,7 @@ theorem nietzsche_argument {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
 /-- "Not once but countless times": under the six premises each moment recurs after every whole
 number `r` of great years, forwards (`r > 0`) and backwards (`r < 0`). -/
 theorem countless_times {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
-    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
+    (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (h_future : InfiniteFuture T)
     (h_det : Deterministic T w) (h_moving : StillMoving T w) :
     ∃ p, 0 < p ∧ ∀ t r : ℤ, w (t + r * p) = w t := by
@@ -263,7 +333,7 @@ private theorem counting_no_return :
 returns, though the world never rests. -/
 theorem needs_fixed_force :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
-      ¬ FixedForce T w force ∧ FiniteArrangements force ∧ InfinitePast T ∧ InfiniteFuture T ∧
+      ¬ FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
       Deterministic T w ∧ StillMoving T w ∧
       ¬ GreatYear T w ∧ ¬ ReturnsForever T w ∧ NeverAtRest T w := by
   refine ⟨Set.univ, id, fun s => s, ?_, ?_, fun _ _ => trivial, fun _ _ => trivial,
@@ -273,7 +343,7 @@ theorem needs_fixed_force :
     have h1 := hc 1 trivial
     simp at h0 h1
     linarith
-  · intro c
+  · intro c _
     refine Set.Subsingleton.finite fun a ha b hb => ?_
     exact_mod_cast (show (a : ℝ) = b from ha.trans hb.symm)
 
@@ -282,7 +352,7 @@ same force. A fixed force alone does not give recurrence: this is the gap in Nie
 "fixed force" to "finitely many states". -/
 theorem needs_finite_arrangements :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
-      FixedForce T w force ∧ ¬ FiniteArrangements force ∧ InfinitePast T ∧ InfiniteFuture T ∧
+      FixedForce T w force ∧ ¬ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
       Deterministic T w ∧ StillMoving T w ∧
       ¬ GreatYear T w ∧ ¬ ReturnsForever T w ∧ NeverAtRest T w := by
   refine ⟨Set.univ, id, fun _ => 0, ⟨0, fun _ _ => rfl⟩, ?_, fun _ _ => trivial,
@@ -293,15 +363,15 @@ theorem needs_finite_arrangements :
 
 /-- With a single amount of force, the two force premises are automatic for a finite state space. -/
 private theorem finite_states_premises {S : Type*} [Finite S] (T : Set ℤ) (w : ℤ → S) :
-    FixedForce T w (fun _ => 0) ∧ FiniteArrangements (fun _ : S => (0 : ℝ)) :=
-  ⟨⟨0, fun _ _ => rfl⟩, fun _ => Set.toFinite _⟩
+    FixedForce T w (fun _ => 0) ∧ FiniteArrangements T w (fun _ : S => (0 : ℝ)) :=
+  ⟨⟨0, fun _ _ => rfl⟩, fun _ _ => Set.toFinite _⟩
 
 /-- **Without an infinite past.** Time starts at `0` in state `false`, and the rule sends every
 state to `true`. The first moment is a preamble that never returns, and the world then runs down
 to rest. Every part of the conclusion fails. -/
 theorem needs_infinite_past :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
-      FixedForce T w force ∧ FiniteArrangements force ∧ ¬ InfinitePast T ∧ InfiniteFuture T ∧
+      FixedForce T w force ∧ FiniteArrangements T w force ∧ ¬ InfinitePast T ∧ InfiniteFuture T ∧
       Deterministic T w ∧ StillMoving T w ∧
       ¬ GreatYear T w ∧ ¬ ReturnsForever T w ∧ ¬ NeverAtRest T w := by
   refine ⟨{t | 0 ≤ t}, fun t => decide (1 ≤ t), fun _ => 0, (finite_states_premises _ _).1,
@@ -325,7 +395,7 @@ states forever, so it has a great year of two ticks and never rests. But a momen
 has no time left in which to return. -/
 theorem needs_infinite_future :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
-      FixedForce T w force ∧ FiniteArrangements force ∧ InfinitePast T ∧ ¬ InfiniteFuture T ∧
+      FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ ¬ InfiniteFuture T ∧
       Deterministic T w ∧ StillMoving T w ∧
       GreatYear T w ∧ ¬ ReturnsForever T w ∧ NeverAtRest T w := by
   refine ⟨{t | t ≤ 0}, fun t => decide (t % 2 = 0), fun _ => 0, (finite_states_premises _ _).1,
@@ -347,7 +417,7 @@ theorem needs_infinite_future :
 `true` at moment `0`. The flash never returns. -/
 theorem needs_determinism :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
-      FixedForce T w force ∧ FiniteArrangements force ∧ InfinitePast T ∧ InfiniteFuture T ∧
+      FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
       ¬ Deterministic T w ∧ StillMoving T w ∧
       ¬ GreatYear T w ∧ ¬ ReturnsForever T w ∧ ¬ NeverAtRest T w := by
   refine ⟨Set.univ, fun t => decide (t = 0), fun _ => 0, (finite_states_premises _ _).1,
@@ -372,7 +442,7 @@ premises. Every moment does "return", but only because nothing ever happens. Thi
 makes the recurrence a genuine cycle. -/
 theorem needs_still_moving :
     ∃ (T : Set ℤ) (w : ℤ → Bool) (force : Bool → ℝ),
-      FixedForce T w force ∧ FiniteArrangements force ∧ InfinitePast T ∧ InfiniteFuture T ∧
+      FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
       Deterministic T w ∧ ¬ StillMoving T w ∧
       GreatYear T w ∧ ReturnsForever T w ∧ ¬ NeverAtRest T w := by
   refine ⟨Set.univ, fun _ => true, fun _ => 0, (finite_states_premises _ _).1,
@@ -433,7 +503,7 @@ state's force equal to the state itself. Each amount of force has one arrangemen
 four premises hold, and yet the world rests from `0` on. -/
 theorem rest_without_fixed_force :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
-      ¬ FixedForce T w force ∧ FiniteArrangements force ∧ InfinitePast T ∧ InfiniteFuture T ∧
+      ¬ FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
       Deterministic T w ∧ StillMoving T w ∧ ¬ NeverAtRest T w := by
   obtain ⟨h3, h4, h5, h6, h7⟩ := count_to_zero_premises
   refine ⟨Set.univ, fun t => min t 0, fun s => s, ?_, ?_, h3, h4, h5, h6, h7⟩
@@ -442,7 +512,7 @@ theorem rest_without_fixed_force :
     have h1 := hc (-1) trivial
     norm_num at h0 h1
     linarith
-  · intro c
+  · intro c _
     refine (Set.finite_singleton ⌊c⌋).subset ?_
     rintro s (hs : (s : ℝ) = c)
     simp [← hs]
@@ -452,7 +522,7 @@ now with no force at all in any state: force is fixed, but the amount `0` has in
 arrangements. -/
 theorem rest_without_finite_arrangements :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
-      FixedForce T w force ∧ ¬ FiniteArrangements force ∧ InfinitePast T ∧ InfiniteFuture T ∧
+      FixedForce T w force ∧ ¬ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
       Deterministic T w ∧ StillMoving T w ∧ ¬ NeverAtRest T w := by
   obtain ⟨h3, h4, h5, h6, h7⟩ := count_to_zero_premises
   refine ⟨Set.univ, fun t => min t 0, fun _ => 0, ⟨0, fun _ _ => rfl⟩, ?_, h3, h4, h5, h6, h7⟩
@@ -463,7 +533,7 @@ theorem rest_without_finite_arrangements :
 `nietzsche_argument`. If it is not, it never changes, so every moment returns at once. Only "never
 at rest" is lost (`needs_still_moving`). -/
 theorem returns_without_still_moving {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
-    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
+    (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (h_future : InfiniteFuture T) (h_det : Deterministic T w) :
     GreatYear T w ∧ ReturnsForever T w := by
   by_cases hm : StillMoving T w
@@ -527,7 +597,7 @@ private theorem run_of_infinitePast {T : Set ℤ} {w : ℤ → S} {f : S → S}
 you name, and the law brings `s` back to itself after `p > 0` steps. The first part is the
 infinite pigeonhole principle: infinitely many past moments, finitely many arrangements. -/
 private theorem recurring_loop {T : Set ℤ} {w : ℤ → S} {force : S → ℝ} {f : S → S}
-    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
+    (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (hf : ∀ t ∈ T, t + 1 ∈ T → w (t + 1) = f (w t))
     (hne : T.Nonempty) :
     ∃ s, (∀ N : ℤ, ∃ a ∈ T, a < N ∧ w a = s) ∧ ∃ p : ℕ, 0 < p ∧ f^[p] s = s := by
@@ -536,7 +606,7 @@ private theorem recurring_loop {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
   have hback : ∀ k : ℕ, now - k ∈ T :=
     fun k => mem_of_le_of_infinitePast h_past hnow _ (by omega)
   -- Each past moment is a letter, posted to the mailbox of its state.
-  have : Finite {s // force s = c} := (h_arr c).to_subtype
+  have : Finite {s // force s = c} := (h_arr c ⟨now, hnow, hc now hnow⟩).to_subtype
   let letter : ℕ → {s // force s = c} := fun k => ⟨w (now - k), hc _ (hback k)⟩
   obtain ⟨s, hs⟩ := Finite.exists_infinite_fiber letter
   have hocc : ∀ N : ℤ, ∃ a ∈ T, a < N ∧ w a = s.1 := by
@@ -566,7 +636,7 @@ future nor "not yet at rest" is assumed. Some state recurs ever further back in 
 backwards: they repeat earlier moments rather than later ones (`returns_backward_forever`). With
 no moments at all (`T = ∅`) the statement holds trivially. -/
 theorem great_year_without_infinite_future {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
-    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
+    (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (h_det : Deterministic T w) : GreatYear T w := by
   obtain ⟨f, hf⟩ := h_det
   rcases T.eq_empty_or_nonempty with hT | hne
@@ -598,7 +668,7 @@ the world been able to stand still for one moment, all becoming would long since
 *Where it is narrower.* "At rest" means no change from one moment to the next (`NeverAtRest`),
 not physical equilibrium. -/
 theorem never_at_rest_without_infinite_future {T : Set ℤ} {w : ℤ → S} {force : S → ℝ}
-    (h_force : FixedForce T w force) (h_arr : FiniteArrangements force)
+    (h_force : FixedForce T w force) (h_arr : FiniteArrangements T w force)
     (h_past : InfinitePast T) (h_det : Deterministic T w) (h_moving : StillMoving T w) :
     NeverAtRest T w := by
   obtain ⟨f, hf⟩ := h_det
@@ -656,9 +726,18 @@ theorem returns_backward_forever {T : Set ℤ} {w : ℤ → S} (h_past : Infinit
 
 /-! ## The stronger claim: every possible arrangement
 
-In the 1888 note 14[188] (*The Will to Power* §1066) Nietzsche goes further: in infinite time
-*every possible* combination of the world's force must be realised, and realised infinitely often.
-That does not follow from the six premises (`possible_states_need_not_occur`).
+In 11[202] Nietzsche goes further: "alle möglichen Entwicklungen müssen schon dagewesen sein"
+(all possible developments must already have been here). The 1888 note 14[188] (*The Will to
+Power* §1066) says the same: "In einer unendlichen Zeit würde jede mögliche Combination irgendwann
+einmal erreicht sein" (in an infinite time every possible combination would at some point be
+reached), and reached infinitely often. That does not follow from the six premises
+(`possible_states_need_not_occur`).
+
+His own notes are divided here. In 11[245] he claims only that "alle wirklichen Zustände" (all
+actual states) must already have had their like, and since equilibrium is thinkable but never
+occurred, "ist die Zahl der Möglichkeiten größer als die der Wirklichkeiten" (the number of
+possibilities is greater than that of actualities). That weaker claim is exactly what the six
+premises do give.
 
 A premise that does rescue it is a law leading from each possible arrangement to every other
 (`LawConnectsAllStates`). But that premise is very strong. Together with a fixed quantity of force
@@ -687,7 +766,7 @@ alternates between two states forever. The third arrangement is possible, holds 
 and never occurs. -/
 theorem possible_states_need_not_occur :
     ∃ (T : Set ℤ) (w : ℤ → Fin 3) (force : Fin 3 → ℝ),
-      FixedForce T w force ∧ FiniteArrangements force ∧ InfinitePast T ∧ InfiniteFuture T ∧
+      FixedForce T w force ∧ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
       Deterministic T w ∧ StillMoving T w ∧ ¬ EveryPossibleStateOccurs T w force := by
   refine ⟨Set.univ, fun t => if t % 2 = 0 then 0 else 1, fun _ => 0,
     (finite_states_premises _ _).1, (finite_states_premises (S := Fin 3) Set.univ fun _ => 0).2,
