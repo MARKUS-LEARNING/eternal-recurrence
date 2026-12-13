@@ -33,7 +33,7 @@ jobs:
           for m in EternalRecurrence.Audit EternalRecurrence.Tier0 EternalRecurrence.Tier1 \
               EternalRecurrence.Argument EternalRecurrence.Tier2 EternalRecurrence.Tier3 \
               EternalRecurrence.Tier4 EternalRecurrence.Tier5 EternalRecurrence.ContinuousTime \
-              EternalRecurrence.Axioms; do
+              EternalRecurrence.Equilibrium EternalRecurrence.Axioms; do
             echo "::group::$m"
             lake env leanchecker "$m"
             echo "::endgroup::"

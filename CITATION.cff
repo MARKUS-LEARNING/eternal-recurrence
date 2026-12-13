@@ -4,7 +4,7 @@ title: "Eternal Recurrence, checked in Lean"
 abstract: >-
   The argument for eternal recurrence in Nietzsche's notebooks of 1881–1888, each premise stated as strongly as his own words, Simmel's objection, and their modern
   descendants (Poincaré recurrence, recurrence of Markov chains, quantum recurrence),
-  formalized in Lean 4 with Mathlib. The proofs were written with Claude and checked by Lean. The argument settling the two infinite-future cells, the window argument showing that the great year is exactly a finite world, and the answers behind the continuous-time results were worked out by MARKUS-LEARNING and formalized with Claude.
+  formalized in Lean 4 with Mathlib. The proofs were written with Claude and checked by Lean. The argument settling the two infinite-future cells, the window argument showing that the great year is exactly a finite world, the answers behind the continuous-time results, and the answers behind the equilibrium result were worked out by MARKUS-LEARNING and formalized with Claude.
 type: software
 authors:
   - name: "MARKUS-LEARNING"

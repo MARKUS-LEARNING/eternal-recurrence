@@ -60,7 +60,7 @@ If time is something the world exists in, "die Zeit, in der das All seine Kraft 
 
 Both failures are *proved*: each comes with a world in which his premises hold and the inferred claim fails.
 
-1. **From fixed force to finitely many arrangements.** In 11[202] the second follows from the first with a "Folglich" (consequently). It does not follow: a fixed quantity can be arranged in infinitely many ways, and then nothing need return (`needs_finite_arrangements`). This is where Georg Simmel's objection lands. The project keeps it as a premise of its own, stated as strongly as his words and no more.
+1. **From fixed force to finitely many arrangements.** In 11[202] the second follows from the first with a "Folglich" (consequently). It does not follow: a fixed quantity can be arranged in infinitely many ways, and then nothing need return (`needs_finite_arrangements`). The premise is needed for his deduction, not for recurrence as such: with infinitely many possible arrangements a world can still recur exactly (`recurrence_without_finite_arrangements`), as a harmonic oscillator does. What recurrence needs, given a law and an infinite past, is finitely many actual states (`great_year_iff_finite_states`). This is where Georg Simmel's objection lands. The project keeps it as a premise of its own, stated as strongly as his words and no more.
 2. **From the actual to the possible.** 11[202] says "alle möglichen Entwicklungen müssen schon dagewesen sein" (all possible developments must already have been here), and 14[188] says every possible combination is reached infinitely often. The six premises do not give this (`possible_states_need_not_occur`). A premise that does give it is so strong that it makes four of the six unnecessary (`every_possible_state_recurs`).
 
 ## The notes against each other
@@ -71,7 +71,22 @@ The 1881 notes are not of one mind about the possible and the actual. 11[245] cl
 
 ## The physics he was answering
 
-The fixed quantity of force is the first law of thermodynamics. Rudolf Clausius (1865) put the two laws together: the energy of the world is constant; the entropy of the world tends to a maximum. The second predicts a final equilibrium, the heat death of the universe. "Never at rest" denies it, and 14[188] answers it by name: if mechanism cannot escape the final state ("Finalzustand") that "Thompson" (William Thomson, Lord Kelvin) drew from it, then mechanism is refuted; and if the world could reach an equilibrium, "so müßte dieser Zustand erreicht sein. Aber er ist nicht erreicht" (this state would have to have been reached; but it has not been reached).
+The fixed quantity of force is the first law of thermodynamics. Rudolf Clausius (1865) put the two laws together: the energy of the world is constant; the entropy of the world tends to a maximum. The second predicts a final equilibrium, the heat death of the universe. 14[188] answers it by name: if mechanism cannot escape the final state ("Finalzustand") that "Thompson" (William Thomson, Lord Kelvin) drew from it, then mechanism is refuted; and if the world could reach an equilibrium, "so müßte dieser Zustand erreicht sein. Aber er ist nicht erreicht" (this state would have to have been reached; but it has not been reached).
+
+Whether Nietzsche's argument answers Thomson depends on what his "Gleichgewicht" means, and the project does not settle that by definition (`Equilibrium.lean`). Three concepts are kept apart: a mechanical standstill (the complete arrangement stops changing), a macroscopic equilibrium (a condition of the whole holds while the parts move: Thomson's heat death), and the final state Nietzsche targets. The 1881 notes tie equilibrium to rest and standstill (11[148], 11[190], *direct*); 11[150] denies that the dead is the motionless (*inference*); 14[188] widens the target to any state with "die Dauer, die Unveränderlichkeit, das Ein-für-alle-Mal" (*inference*). Whether the target includes macroscopic equilibrium is *contested*.
+
+What is *proved* holds on every reading. `NeverAtRest` alone cannot tell a macroscopic equilibrium from a standstill (`never_at_rest_compatible_with_equilibrium`). Under the first five premises, any condition of the complete arrangement that fails now is never established for good (`no_permanent_equilibrium_from_non_equilibrium`), through the great year (`great_year_of_first_five`, `state_condition_always_of_permanent`). The present-state premise is 11[245]'s "Der augenblickliche Zustand widerspricht der Annahme", read at the level of whichever condition is meant: *interpretive*. It is not a claim that heat death is physically impossible.
+
+Each premise of that theorem is needed:
+
+| Premise removed | Countermodel | What fails | Physically meaningful? |
+|---|---|---|---|
+| Fixed force | `permanent_equilibrium_without_fixed_force` | each state carries its own amount of force, so premise 2 holds with one arrangement per amount; the world settles | No: merely consistent. Premise 2 works only with premise 1 |
+| Finitely many arrangements | `permanent_equilibrium_without_finite_arrangements` | a restless world with infinitely many states settles into equilibrium | Yes: this is heat death's own case |
+| Infinite past | `permanent_equilibrium_without_infinite_past` | a world with a beginning runs down | Yes: a world with a beginning running down, as the second law predicts |
+| Infinite future | `permanent_equilibrium_without_infinite_future` | time ends at an equilibrium moment | No: "permanent" is trivial at a last moment |
+| A law | `permanent_equilibrium_without_determinism` | the world changes once and for all | Yes, if becoming has no necessity, against FW §109 |
+| Not in equilibrium now | `never_at_rest_compatible_with_equilibrium` | the world is in equilibrium throughout, yet never at rest | Yes: molecules in uniform temperature |
 
 ## Rival readings
 
