@@ -168,8 +168,8 @@ worden, so dauerte es noch" (had an equilibrium of force ever been reached, it w
 
 Literally: no moment shows the same state as the moment before it. This is Nietzsche's sense of
 "rest", a world that has stopped changing. It is not physical equilibrium, where the parts can
-keep moving while the whole looks still. `Equilibrium.lean` draws that distinction and shows that
-recurrence, not this premise, rules out a final equilibrium of the whole. -/
+keep moving while the whole looks still. `Equilibrium.lean` keeps the two apart, and shows that
+this premise alone cannot tell them apart. -/
 def NeverAtRest (T : Set ℤ) (w : ℤ → S) : Prop :=
   ∀ t ∈ T, t + 1 ∈ T → w (t + 1) ≠ w t
 
@@ -349,7 +349,12 @@ theorem needs_fixed_force :
 
 /-- **Without finitely many arrangements.** The same counting world, but every state holds the
 same force. A fixed force alone does not give recurrence: this is the gap in Nietzsche's step from
-"fixed force" to "finitely many states". -/
+"fixed force" to "finitely many states".
+
+*Scope.* This shows premise 2 is needed for *this deduction*: the other five premises do not give
+the conclusion. It does not show that recurrence needs finitely many possible arrangements; it
+does not (`recurrence_without_finite_arrangements`). What recurrence needs, given the law and the
+infinite past, is finitely many *actual* states (`great_year_iff_finite_states`). -/
 theorem needs_finite_arrangements :
     ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
       FixedForce T w force ∧ ¬ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
@@ -360,6 +365,29 @@ theorem needs_finite_arrangements :
     counting_no_return⟩
   intro h
   exact Set.infinite_univ (α := ℤ) (by simpa using h 0)
+
+/-- **Recurrence without finitely many arrangements.** Premise 2 is sufficient for the
+conclusion, given the others, but not necessary. Here every integer is a possible arrangement at
+the one amount of force, so premise 2 fails, yet the world alternates between two of them and the
+whole conclusion holds.
+
+*How it matches.* A conserved quantity with infinitely many arrangements at its level, and an
+exact return: the situation of a harmonic oscillator, whose fixed energy allows a continuum of
+positions and momenta and which returns exactly once a period. Nietzsche's route to recurrence
+runs through finitely many possible arrangements; it is not the only route. -/
+theorem recurrence_without_finite_arrangements :
+    ∃ (T : Set ℤ) (w : ℤ → ℤ) (force : ℤ → ℝ),
+      FixedForce T w force ∧ ¬ FiniteArrangements T w force ∧ InfinitePast T ∧ InfiniteFuture T ∧
+      Deterministic T w ∧ StillMoving T w ∧ Recurrence T w := by
+  have hper : Periodic (fun t : ℤ => t % 2) 2 := fun t => by simp
+  refine ⟨Set.univ, fun t => t % 2, fun _ => 0, ⟨0, fun _ _ => rfl⟩, ?_, fun _ _ => trivial,
+    fun _ _ => trivial, ⟨fun s => 1 - s, fun t _ _ => by simp only; omega⟩,
+    ⟨0, trivial, trivial, by simp⟩,
+    ⟨2, two_pos, fun t _ _ => hper t⟩, fun t _ N => ?_, fun t _ _ => by simp only; omega⟩
+  · intro h
+    exact Set.infinite_univ (α := ℤ) (by simpa using h 0 ⟨0, trivial, rfl⟩)
+  · obtain ⟨t', ht', he⟩ := returns_after_of_periodic two_pos hper t N
+    exact ⟨t', trivial, ht', he⟩
 
 /-- With a single amount of force, the two force premises are automatic for a finite state space. -/
 private theorem finite_states_premises {S : Type*} [Finite S] (T : Set ℤ) (w : ℤ → S) :

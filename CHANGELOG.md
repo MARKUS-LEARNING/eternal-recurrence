@@ -6,12 +6,14 @@
   - Every declaration in every project module, helper lemmas and definitions included, is checked through its whole dependency closure against `propext`, `Classical.choice` and `Quot.sound`. A `sorry`, or an axiom declared anywhere and used even indirectly, fails the build. `lake build --wfail` and `leanchecker` do not reject declared axioms, so this closes a gap in the trust boundary.
   - Negative tests in `test/AuditFixture`: an axiom planted in one helper module and a `sorry` in another must be caught in a third module that only imports them. CI builds them.
   - An audit trail, `docs/AxiomReport.txt`: every declaration with the axioms in its closure. CI regenerates it with `scripts/AxiomReport.lean` and fails if the committed copy differs.
-- **Equilibrium.** New module `Equilibrium.lean`, separating Nietzsche's standstill from Thomson's heat death. The answers behind `final_state_was_always` and `no_heat_death` were worked out by MARKUS-LEARNING and formalized with Claude.
-  - `equilibrium_with_motion`: all six premises and the conclusion hold in a world whose temperature never changes, so "never at rest" alone does not answer heat death.
-  - `final_state_was_always`, `no_heat_death`: under the first five premises, a world not in macroscopic equilibrium now never settles into one for good (11[245], "Der augenblickliche Zustand widerspricht der Annahme").
-  - `heat_death_without_finite_arrangements`: with infinitely many states, a restless world can reach a final equilibrium.
+- **Equilibrium.** New module `Equilibrium.lean`. It keeps three concepts apart: a mechanical standstill, a macroscopic equilibrium such as Thomson's heat death, and the final state Nietzsche argues against. Which of these he targets is left open, with the evidence and a confidence level for each passage (11[148], 11[150], 11[190], 11[245], 14[188]). The answers behind `state_condition_always_of_permanent` and `no_permanent_equilibrium_from_non_equilibrium` were worked out by MARKUS-LEARNING and formalized with Claude.
+  - `never_at_rest_compatible_with_equilibrium`: `NeverAtRest` alone cannot distinguish a macroscopic equilibrium from a standstill.
+  - `state_condition_always_of_permanent`: with a great year, a condition of the complete arrangement that holds from some moment on holds at every moment. Stated for conditions of the state only.
+  - `great_year_of_first_five`, `no_permanent_equilibrium_from_non_equilibrium`: under the first five premises, a condition that fails now is never established for good. Not a claim that heat death is physically impossible.
+  - One countermodel for each premise (`permanent_equilibrium_without_fixed_force`, `…_finite_arrangements`, `…_infinite_past`, `…_infinite_future`, `…_determinism`), each marked physically meaningful or merely consistent in `docs/Premises.md`.
   - `observable_great_year`, `observable_great_year_without_micro`: returns of the arrangements give returns of every quantity read off them, not conversely.
   - The README and `docs/Premises.md` no longer say that "never at rest" denies heat death.
+- **Sufficient, not necessary.** `recurrence_without_finite_arrangements`: finitely many possible arrangements suffice for the conclusion, given the other premises, but are not necessary for it. `needs_finite_arrangements` is now documented as showing the premise is needed for Nietzsche's deduction only.
 
 ## 0.6.0 (2026-12-13)
 
