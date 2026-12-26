@@ -27,6 +27,8 @@ In *The City of God* XII.13 (chapter 14 in the Latin numbering), finished in the
 - **The beginning.** In XI.6 the world was made "not in time, but simultaneously with time" (*non est mundus factus in tempore, sed cum tempore*). So there is no earlier moment, not even an empty one.
 - **The end.** In XII.20 he argues that happiness which must be lost again is not true happiness. The final state has to last.
 
+The mosaic ceiling of the Florence Baptistery (13th to early 14th century) puts both ends of this history in one dome, from the Genesis stories to the Last Judgment: [photograph by MatthiasKabel](https://commons.wikimedia.org/wiki/File:Florence_baptistery_ceiling_mosaic_7247px.jpg), Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). The rings are again circles in space, not cycles in time.
+
 These are arguments from faith and about happiness. They are not a refutation of the notebook argument, which came more than fourteen centuries later.
 
 ## The world in Lean
