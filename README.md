@@ -65,6 +65,7 @@ Each tier below asks a different question from Nietzsche's: what happens without
 - **Tier 3** is what survives that objection: Poincaré's approximate recurrence.
 - **Tier 4** replaces necessity by chance.
 - **Tier 5** is quantum recurrence. A finite-dimensional Hilbert space has finitely many energy levels but still infinitely many possible states, a continuum of them, so the return is approximate, not Nietzsche's exact return.
+- **Tier 6** asks what the tiers share. Replace "the same state" by any relation the law preserves, and one pigeonhole argument gives Nietzsche's great year, Dirichlet's approximation theorem and quantum recurrence, with a bound on the period. Poincaré recurrence and Markov chains are not cases of it.
 - **The oscillator** is the physical counterpart of `recurrence_without_finite_arrangements`. A mass on a spring conserves its energy, obeys an autonomous law and has infinitely many states of each energy, yet returns exactly. So finitely many arrangements are one route to Nietzsche's conclusion, not a necessity of it. Observed at ticks, it has a great year exactly when the tick is a rational fraction of the period: `great_year_iff_finite_states` in a physical system.
 
 | Tier | Theorem | In words | Mathematics | Lean proof |
@@ -84,6 +85,13 @@ Each tier below asks a different question from Nietzsche's: what happens without
 | 4 | `swap_chain_periodic` | Chance does not rule out a loop: an irreducible chain can be exactly periodic. | Classical | Proved |
 | [5](EternalRecurrence/Tier5.lean) | `quantum_recurrence` | A quantum system with a finite-dimensional space of states (so finitely many energy levels) nearly returns to its starting state infinitely often. | Classical (Bocchieri and Loinger, 1957) | Proved |
 | 5 | Infinitely many energy levels | Bocchieri and Loinger's full 1957 theorem. | Classical (Bocchieri and Loinger, 1957) | Not formalized; see the [note](docs/QuantumRecurrence.md) |
+| [6](EternalRecurrence/Tier6.lean) | `great_year_of_relation` | If time has no beginning, the law preserves a relation, and `N` boxes sort the states into related ones, one period of at most `N` relates every moment to the one that much later. | Known ingredients; no exact match found in a short literature search | Proved |
+| 6 | `great_year_le_card`, `approximate_great_year`, `quantum_great_year` | Three cases: a great year no longer than the number of actual states; an approximate one no longer than the number of boxes; and one period that serves every moment of a finite-dimensional quantum history. | Classical ingredients | Proved |
+| 6 | `dirichlet` | One multiplier `p ≤ Mⁿ` brings `n` real numbers within `1/M` of whole numbers. | Classical (Dirichlet, 1842) | Proved, as a case of `great_year_of_relation` |
+| 6 | `great_years_iff_totallyBounded` | Under a law that never pulls states apart: finitely many boxes suffice at every scale if and only if approximate great years occur with bounded gaps at every scale. | Essentially Bochner's criterion for almost periodic functions | Proved |
+| 6 | `lossless_of_infinite_past` | Under such a law, a totally bounded history without beginning or end loses nothing: every distance is kept. | Close to known results on non-expansive maps | Proved |
+| 6 | `compact_world_without_recurrence` | `x ↦ x²` on `[0, 1]`: compact, lawful and without beginning, yet it never comes close to repeating. | Classical | Proved |
+| 6 | `finite_iff_every_lawful_history_recurs` | A set is finite exactly when every lawful history in it, without beginning or end, has a great year. | Elementary | Proved |
 | [Oscillator](EternalRecurrence/Oscillator.lean) | `flow_solves`, `energy_flow`, `flow_periodic` | A mass on a spring: the explicit motion solves Newton's equation, conserves energy, and returns exactly after `2π/ω`. | Classical | Proved |
 | Oscillator | `energy_level_infinite`, `orbit_infinite` | Each positive energy has infinitely many states, and the motion passes continuously through infinitely many of them. | Classical | Proved |
 | Oscillator | `sampled_great_year_of_rational`, `sampled_no_great_year_of_irrational` | Observed every `τ` seconds: a great year if `ωτ/2π` is rational, none if it is irrational. | Classical | Proved |
@@ -193,6 +201,7 @@ EternalRecurrence/
   Tier3.lean                   Poincaré recurrence
   Tier4.lean                   worlds run by chance
   Tier5.lean                   quantum recurrence
+  Tier6.lean                   one theorem under the tiers: a relation the law preserves
   Equilibrium.lean             standstill vs constant macrostate; no permanent condition reached
   Oscillator.lean              a mass on a spring: exact return with infinitely many states
   ContinuousTime.lean          clock time: what ticks assume, Zeno, recurrence in clock time
@@ -308,6 +317,15 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 'EternalRecurrence.markov_chain_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.swap_chain_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.quantum_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.OneTheorem.great_year_of_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.OneTheorem.great_year_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.OneTheorem.dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.OneTheorem.great_years_iff_totallyBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.OneTheorem.approximate_great_year' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.OneTheorem.lossless_of_infinite_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.OneTheorem.compact_world_without_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.OneTheorem.finite_iff_every_lawful_history_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EternalRecurrence.OneTheorem.quantum_great_year' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Oscillator.flow_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Oscillator.energy_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EternalRecurrence.Oscillator.flow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
