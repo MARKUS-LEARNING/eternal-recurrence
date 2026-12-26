@@ -11,6 +11,7 @@ import EternalRecurrence.Tier2
 import EternalRecurrence.Tier3
 import EternalRecurrence.Tier4
 import EternalRecurrence.Tier5
+import EternalRecurrence.Tier6
 import EternalRecurrence.ContinuousTime
 import EternalRecurrence.Equilibrium
 import EternalRecurrence.Oscillator
@@ -279,6 +280,48 @@ use only Lean's three standard axioms. -/
 /-- info: 'EternalRecurrence.quantum_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms quantum_recurrence
+
+/-! ## Tier6 -/
+
+/-- info: 'EternalRecurrence.OneTheorem.great_year_of_relation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OneTheorem.great_year_of_relation
+
+/-- info: 'EternalRecurrence.OneTheorem.great_year_le_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OneTheorem.great_year_le_card
+
+/-- info: 'EternalRecurrence.OneTheorem.dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OneTheorem.dirichlet
+
+/-- info: 'EternalRecurrence.OneTheorem.great_years_iff_totallyBounded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OneTheorem.great_years_iff_totallyBounded
+
+/-- info: 'EternalRecurrence.OneTheorem.approximate_great_year' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OneTheorem.approximate_great_year
+
+/-- info: 'EternalRecurrence.OneTheorem.lossless_of_infinite_past' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OneTheorem.lossless_of_infinite_past
+
+/-- info: 'EternalRecurrence.OneTheorem.compact_world_without_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms OneTheorem.compact_world_without_recurrence
+
+/-- info: 'EternalRecurrence.OneTheorem.finite_iff_every_lawful_history_recurs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms OneTheorem.finite_iff_every_lawful_history_recurs
+
+/-- info: 'EternalRecurrence.OneTheorem.quantum_great_year' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OneTheorem.quantum_great_year
 
 /-- info: 'EternalRecurrence.ContinuousTime.finite_world_cannot_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

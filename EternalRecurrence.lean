@@ -6,6 +6,7 @@ import EternalRecurrence.Tier2
 import EternalRecurrence.Tier3
 import EternalRecurrence.Tier4
 import EternalRecurrence.Tier5
+import EternalRecurrence.Tier6
 import EternalRecurrence.ContinuousTime
 import EternalRecurrence.Equilibrium
 import EternalRecurrence.Oscillator
