@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Augustine's rival picture.** New note `docs/OnceForAll.md`: *The City of God* XII.13 beside `permanent_condition_without_infinite_past`. Denying the infinite past alone leaves room for events that happen once and a condition that lasts for good. No Lean changes.
+
 - **A guided abstract on GitHub Pages** (`site/`). A visual, interactive tour of the project: the premise switchboard (every combination of the six premises, each answer named by its theorem), a finite world's loop, the autonomy countermodel, possible, admissible and actual states, Simmel's wheels with Poincaré's near returns, the sampled oscillator, clock time and equilibrium, the claim register, and the checks. The page reads the claim register and the axiom report from the repository at build time, loads nothing from other sites, and its German quotations are covered by `scripts/check_quotes.py`. `og.png` is the social card, rendered from `site/card.html`.
 
 - **PR F: premise 2 and continuous paths.** Corrections from an outside review.

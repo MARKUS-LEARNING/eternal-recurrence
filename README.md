@@ -201,6 +201,7 @@ EternalRecurrence/
 docs/Premises.md               each premise beside Nietzsche's words; rival readings
 docs/TextualFoundations.md     each premise's passages, in context, and what they establish
 docs/ClaimRegister.md          every headline theorem's hypotheses, with their status
+docs/OnceForAll.md             Augustine's rival picture, and the premise where it parts from Nietzsche's
 docs/QuantumRecurrence.md      the quantum story in words
 docs/KindsOfRecurrence.md      the senses of "return", and which imply which
 docs/AxiomReport.txt           every declaration and the axioms it rests on
@@ -347,6 +348,7 @@ The three axioms are Lean's standard ones: `propext` (equivalent statements are 
 - Nietzsche, *The Gay Science* §341 (1882), the published, hypothetical form of the thought, and §109, on necessity rather than laws of nature (eKGWB `FW`, [on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/FW)).
 - Nietzsche, *Thus Spoke Zarathustra* III, "The Convalescent" (1884), for the "great year of becoming" (eKGWB `Za-III`, [on Nietzsche Source](http://www.nietzschesource.org/texts/eKGWB/Za-III)).
 - Rudolf Clausius, "Über verschiedene für die Anwendung bequeme Formen der Hauptgleichungen der mechanischen Wärmetheorie", *Annalen der Physik und Chemie* 125 (1865), 353–400. William Thomson, "On a Universal Tendency in Nature to the Dissipation of Mechanical Energy", *Philosophical Magazine* 4 (1852), 304–306.
+- Augustine, *The City of God* XII.13, against the cycles of the philosophers: [docs/OnceForAll.md](docs/OnceForAll.md) sets him beside `permanent_condition_without_infinite_past`.
 - Each premise beside Nietzsche's words, with KSA citations and the rival readings (Löwith, Danto, Soll, Magnus, Nehamas, Clark, Loeb): [docs/Premises.md](docs/Premises.md).
 - Related work: Paul E. Oppenheimer and Edward N. Zalta, "A Computationally-Discovered Simplification of the Ontological Argument", *Australasian Journal of Philosophy* 89 (2011), 333–349; Christoph Benzmüller and Bruno Woltzenlogel Paleo, "Automating Gödel's Ontological Proof of God's Existence with Higher-order Automated Theorem Provers", *ECAI 2014*, Frontiers in Artificial Intelligence and Applications 263, 93–98, [doi:10.3233/978-1-61499-419-0-93](https://doi.org/10.3233/978-1-61499-419-0-93).
 - Secondary literature: Neil Sinhababu, [*Nietzsche on the Eternal Recurrence*](https://doi.org/10.1017/9781009443180) (Cambridge Elements, 2024), a recent survey; Paul S. Loeb, *The Death of Nietzsche's Zarathustra* (Cambridge University Press, 2010), a reading of the eternal recurrence in *Thus Spoke Zarathustra*; Joe Krueger, "Nietzschean Recurrence as a Cosmological Hypothesis", *Journal of the History of Philosophy* 16 (1978), 435–444.
