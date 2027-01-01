@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # Installs the pinned Lean, downloads Mathlib's prebuilt cache, and builds.
       # --wfail turns any warning, including an unfinished proof or a style lint, into a failure.
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         with:
           build-args: "--wfail"
       - name: Tier 0 stands alone, without Mathlib
